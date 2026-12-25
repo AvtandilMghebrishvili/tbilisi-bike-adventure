@@ -12,7 +12,7 @@ const GONE = [[789.6, 553.1], [799.8, 546.7], [799.5, 553.6], [794.2, 550.7], [8
 // houses whose middle lies here give way (looked up by middle of the generated house, radius small enough to touch no neighbour)
 const HOMES = [[789.6, 553.1, 1.4], [794, 551, 3.2], [799.8, 546.7, 1], [799.5, 553.6, 1], [825.6, 502.4, 2.5], [825.4, 513.8, 4.2], [825.4, 523.3, 1.2], [829.1, 523.6, 1.2], [857.7, 536.1, 2], [814.1, 520.2, 1.5], [805.8, 527, 2.6], [808.5, 535.5, 2.2], [817, 532.6, 2], [748.5, 586, 11.3], [774, 672, 6], [718.9, 688.9, 3], [791, 586.5, 4]].map(([x, z, r]) => [...LL(x, z), r]);
 // The plane trees that stood before the Orbeliani front go: from the square one sees the tiles (u across the front, v out from it)
-export const clear = { *[Symbol.iterator]() { if (W.t) fell((x, z) => { const a = 3 * PI / 4, dx = x - 748.5, dz = z - 586, u = dx * cos(a) - dz * sin(a), v = dx * sin(a) + dz * cos(a); return v > 4 && v < 30 && abs(u) < 11.5; }); yield* HOMES; } };
+export const clear = { *[Symbol.iterator]() { if (W.t) fell((x, z) => { const a = 3 * PI / 4, dx = x - 748.5, dz = z - 586, u = dx * cos(a) - dz * sin(a), v = dx * sin(a) + dz * cos(a); return v > 4 && v < 30 && abs(u) < 11.5; }, [[748.5, 586, 33]]); yield* HOMES; } };
 
 const BR = [.335, .20, .135], brick = (g, k = 1, fl = .35) => { g.mat(S.brick, 0, fl, false); g.c = BR.map(v => v * k); return g; }, cop = (g, k = 1) => { g.mat(S.ashlar, 0, .2, false); g.c = [.23 * k, .215 * k, .19 * k]; return g; };
 const turn = O => { let a = 0; for (let i = 0; i < O.length; i++) { const p = O[i], q = O[(i + 1) % O.length]; a += p[0] * q[1] - q[0] * p[1]; } return a > 0 ? O.slice().reverse() : O; };   // so that every wall runs left to right seen from outside

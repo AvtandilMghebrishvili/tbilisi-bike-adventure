@@ -17,6 +17,14 @@
 ## Measuring
 `node tools/speed.mjs out scenes.json [quality] [WxH]`: calls and triangles per part, main picture and each ring. A scene with `"ref": 1` also saves `-a` (as played) and `-b` (nothing left out) of the same moment. `LIVE=1 LIST=40` measures megabytes at the cover and in the ride.
 
+`node --max-old-space-size=6000 tools/count.mjs scenes.json mid` counts the same without a browser (all rings at once, mean and worst of 40 riding pictures; `LIST=30` the dearest parts). Budget while riding at mid: 450 calls, 2.2 M triangles.
+
+## Wave 5
+- cull.js `flock(mesh, key)`: instanced meshes of one kind from all tiles become one mesh, filled with the 25 m cells in view. Numbers must not change after they are handed in. It holds a mesh only while it is in the scene.
+- landmarks.js: every module's static opaque meshes are sorted into cells by themselves. A geometry whose index is rewritten later needs `geometry.userData.own = 1`.
+- main.js `adapt()` calls `spare(0..3)`: at low frame rates small far parts go first.
+- `nearest()` and `free()` compare squares; loops over all houses or trees in `prepare` cost everybody start-up time, use `W.bFirst` / `W.tFirst`.
+
 ## Asks
 1. **world.js** (3 MB off the first load): `import { unpack } from './unpack.js'` and in `load()` make it `const bin = async n => unpack((await inflate(await read('data/' + n, on))).buffer);`. It reads both kinds. Then `python3 tools/pack_data.py buildings roads ground trees` (5.14→3.68, 2.17→1.55, 1.24→0.76, 1.67→1.17 MB; checked bit for bit), after every build_world.py.
 2. **bike.js, green.js, detail/grand.js, landmarks**: `new GLTFLoader().parseAsync(await packed('models/x.bin'), 'models/')` from unpack.js instead of loadAsync, then `python3 tools/pack_data.py x.glb`: bike 1.85→0.52, bike_rider 0.78→0.53, hands 0.50→0.40, tree-all 1.31→0.71, grand-kit 0.95→0.17, lm-nari-mother 0.52→0.30, lm-church-king 0.46→0.29, lm-free 0.29→0.16 MB.

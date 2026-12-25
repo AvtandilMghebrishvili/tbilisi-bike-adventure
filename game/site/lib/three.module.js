@@ -6410,11 +6410,31 @@ class WebGLUniforms {
 
 }
 
+// ride: vec3( x, 0, 0 ) next to vec3( 1, 0, x ) in one shader gives Chrome's translator for Direct3D two functions of the same name; the shader then
+// never compiles, and is tried again at every draw. Whole numbers inside vecN( ) become 0. and 1., which means the same everywhere.
+function wholeNumbers( s ) {
+
+	let out = '', from = 0; const R = /\bvec[234]\(/g;
+	for ( let m; m = R.exec( s ); ) {
+
+		let i = R.lastIndex, depth = 0, a = i; const args = [];
+		for ( ; i < s.length; i ++ ) { const c = s.charCodeAt( i ); if ( c === 40 ) depth ++; else if ( c === 41 ) { if ( depth -- === 0 ) break; } else if ( c === 44 && depth === 0 ) { args.push( a, i ); a = i + 1; } }
+		args.push( a, i );
+		for ( let k = 0; k < args.length; k += 2 ) if ( args[ k + 1 ] - args[ k ] < 8 && /^\s*-?\d+\s*$/.test( s.slice( args[ k ], args[ k + 1 ] ) ) ) { spots.push( args[ k + 1 ] ); }
+
+	}
+
+	spots.sort( ( a, b ) => a - b ); for ( const p of spots ) { let q = p; while ( s.charCodeAt( q - 1 ) <= 32 ) q --; out += s.slice( from, q ) + '.'; from = q; } spots.length = 0;
+	return out + s.slice( from );
+
+}
+const spots = [];
+
 function WebGLShader( gl, type, string ) {
 
 	const shader = gl.createShader( type );
 
-	gl.shaderSource( shader, string );
+	gl.shaderSource( shader, wholeNumbers( string ) );
 	gl.compileShader( shader );
 
 	return shader;
@@ -9778,6 +9798,7 @@ function WebGLShadowMap( renderer, objects, capabilities ) {
 
 				object.modelViewMatrix.multiplyMatrices( shadowCamera.matrixWorldInverse, object.matrixWorld );
 
+				if ( renderer.patient && ! renderer.patient.fits( object.geometry ) ) return; // ride: so many megabytes a frame
 				const geometry = objects.update( object );
 				const material = object.material;
 
@@ -17479,6 +17500,8 @@ class WebGLRenderer {
 
 			const program = setProgram( camera, scene, geometry, material, object );
 
+			if ( program === null ) return; // ride: not compiled yet, see setProgram
+
 			state.setMaterial( material, frontFaceCW );
 
 			//
@@ -18183,6 +18206,7 @@ class WebGLRenderer {
 
 						}
 
+						if ( _this.patient && ! _this.patient.fits( object.geometry ) ) return; // ride
 						const geometry = objects.update( object );
 						const material = object.material;
 
@@ -18200,6 +18224,7 @@ class WebGLRenderer {
 
 					if ( ! object.frustumCulled || object.intersectsFrustum( frustum ) ) {
 
+						if ( _this.patient && ! _this.patient.fits( object.geometry ) ) return; // ride
 						const geometry = objects.update( object );
 						const material = object.material;
 
@@ -18534,6 +18559,9 @@ class WebGLRenderer {
 
 			} else {
 
+				// ride: no more new programs this frame; one that another material already has is welcome
+				if ( _this.patient && programCache.programs.length >= _this.patient.limit && ! programCache.programs.some( p => p.cacheKey === programCacheKey ) ) return null;
+
 				parameters.uniforms = programCache.getUniforms( material );
 
 				// Use node builder for node materials if available
@@ -18615,6 +18643,7 @@ class WebGLRenderer {
 			if ( program === undefined ) {
 
 				program = getProgram( material, scene, object );
+				if ( program === null ) return null;
 
 				materialProperties.programVariants.set( programVariantKey, program );
 
@@ -18837,9 +18866,21 @@ class WebGLRenderer {
 
 			let program = materialProperties.currentProgram;
 
+			// ride: with renderer.patient = { max, held } a frame starts at most max new programs, and nothing is drawn with a program
+			// the browser is still compiling (that would stop the graphics process until it is done; Direct3D takes seconds)
+			const patient = _this.patient;
+
 			if ( needsProgramChange === true || needsProgramVariant === true ) {
 
 				program = ( needsProgramVariant === true ) ? getProgramVariant( material, scene, object, colorSpace, toneMapping ) : getProgram( material, scene, object );
+
+				if ( program === null ) {
+
+					materialProperties.__version = - 1;
+					patient.held ++;
+					return null;
+
+				}
 
 				// notify the node builder that the program has changed so uniforms and update nodes can
 				// be cached and triggered.
@@ -18854,6 +18895,13 @@ class WebGLRenderer {
 			let refreshProgram = false;
 			let refreshMaterial = false;
 			let refreshLights = false;
+
+			if ( patient && program.isReady() === false ) {
+
+				patient.held ++;
+				return null;
+
+			}
 
 			const p_uniforms = program.getUniforms(),
 				m_uniforms = materialProperties.uniforms;

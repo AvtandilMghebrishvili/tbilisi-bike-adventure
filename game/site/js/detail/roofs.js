@@ -326,7 +326,7 @@ export class FarRoofs {
       for (const r of R1) r.s = Math.max(r[2], r[3]) / 4.5; for (const r of R2) r.s = Math.max(r[2], r[3], r[6] * .7); for (const r of R1.concat(R2).sort((a, b) => b.s - a.s)) all.push(r);
     } from[nt2] = all.length;
     const N = all.length, A = new Float32Array(N * 4), Bb = new Float32Array(N * 3), H = new Float32Array(N * 2), C = new Uint8Array(N * 4), Z = new Float32Array(N); all.forEach((r, i) => { A[i * 4] = r[0]; A[i * 4 + 1] = r[1]; A[i * 4 + 2] = r[2]; A[i * 4 + 3] = r[3]; Bb[i * 3] = r[4]; Bb[i * 3 + 1] = r[5]; Bb[i * 3 + 2] = r[6]; H[i * 2] = r[7]; H[i * 2 + 1] = r[8]; C[i * 4] = r[9] >> 16; C[i * 4 + 1] = r[9] >> 8; C[i * 4 + 2] = r[9]; C[i * 4 + 3] = r[10]; Z[i] = r.s; });
-    const base = new T.BufferGeometry(); base.setIndex(I); base.setAttribute('position', pos); base.setAttribute('aFace', fa); this.pack = new Pack(base, { iA: [A, 4], iB: [Bb, 3], iH: [H, 2], iC: [C, 4, true] }, from, Z, i => [all[i][5] - 1, all[i][5] + all[i][6]], m, dep, { skip: t => fine.d[t] > 0 }); this.g = this.pack.g; this.g.name = 'farRoofs'; scene.add(this.g);
+    const base = new T.BufferGeometry(); base.setIndex(I); base.setAttribute('position', pos); base.setAttribute('aFace', fa); this.pack = new Pack(base, { iA: [A, 4], iB: [Bb, 3], iH: [H, 2], iC: [C, 4, true] }, from, Z, i => [all[i][5] - 1, all[i][5] + all[i][6]], m, dep, { skip: t => fine.d[t] > 0 }); all.length = 0; /* only the numbers stay */ this.g = this.pack.g; this.g.name = 'farRoofs'; scene.add(this.g);
   }
   lod() { } // cull.js decides
 }

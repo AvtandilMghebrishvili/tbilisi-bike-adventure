@@ -36,7 +36,7 @@ const KIND = {
 };
 const BY_TRADE = { 1: ['rest'], 2: ['wine'], 3: ['cafe', 'cafe', 'sweet'], 4: ['salon'], 5: ['clothes', 'clothes', 'shoes'], 6: ['hotel'], 7: ['home'], 8: ['grocery', 'grocery', 'fruit'], 9: ['clinic'], 10: ['flower', 'gifts', 'books'], 11: ['tech'], 12: ['money', 'money', 'pawn'], 13: ['pharm'], 14: ['bread'], 15: ['auto'] };
 const NAMES = []; for (const k in KIND) KIND[k][5] = KIND[k][4].map(n => NAMES.push(n) - 1);
-const SUBS = ['თბილისი · TBILISI', 'KHINKALI · KHACHAPURI', 'COFFEE · CAKES', 'WINE · CHACHA', 'BREAD FROM THE CLAY OVEN', 'FRUIT · VEGETABLES', 'OPEN · ღიაა', 'CLOTHES · SHOES'], SUB0 = NAMES.length; NAMES.push(...SUBS);
+const SUBS = ['თბილისი · TBILISI', 'KHINKALI · KHACHAPURI', 'COFFEE · CAKES', 'WINE · CHACHA', 'BREAD FROM THE CLAY OVEN', 'FRUIT · VEGETABLES', 'OPEN · ღიაა', 'CLOTHES · SHOES'], SUB0 = NAMES.length; NAMES.push(...SUBS); const BLANK = NAMES.push(' ') - 1; // a board without a name
 export const signCount = SUB0;
 const COLS = 4, ROWS = 36, MW = 4096, MH = 4096, CH = 112, EXT = new Float32Array(NAMES.length).fill(.7);
 
@@ -261,7 +261,7 @@ function sign(b, id, x0, x1, y0, y1, z, bg, fg, style, em = 255, fill = .74) {
 }
 /* s: {w,H,t,s}; frames are set by the caller, y=0 is the shop floor, dn = how far the pavement drops below it, av = free pavement depth */
 function shop(s, dn, av, posts, pool) {
-  const { w, H } = s, r = k => hsh(s.s + 17, k), pick = (a, k) => a[r(k) * a.length | 0], kn = pick(BY_TRADE[s.t] || BY_TRADE[5], 1), K = KIND[kn], nm = pick(K[5], 2), hw = w / 2, modern = ['grocery', 'tech', 'money', 'pharm', 'clinic', 'pawn', 'auto'].includes(kn) ? r(3) < .8 : kn === 'books' || kn === 'wine' || kn === 'flower' ? r(3) < .12 : r(3) < .38;
+  const { w, H } = s, r = k => hsh(s.s + 17, k), pick = (a, k) => a[r(k) * a.length | 0], kn = pick(BY_TRADE[s.t] || BY_TRADE[5], 1), K = KIND[kn], nm = s.br !== undefined ? BLANK : pick(K[5], 2) /* its real name hangs over it (avenues.js) */, hw = w / 2, modern = ['grocery', 'tech', 'money', 'pharm', 'clinic', 'pawn', 'auto'].includes(kn) ? r(3) < .8 : kn === 'books' || kn === 'wine' || kn === 'flower' ? r(3) < .12 : r(3) < .38;
   const [fc, lc] = kn === 'pharm' ? [0x0f5a3c, 0xffffff] : pick(FRAME, 4), metal = modern ? 3 : 0, zf = .32, zg = .25, fH = modern ? .62 + r(5) * .2 : .5 + r(5) * .12, top = H, fy = top - fH - (modern ? 0 : .14), riser = K[1][0] === 'fig' ? .22 : modern ? .16 + r(6) * .3 : .5 + r(6) * .14, pw = modern ? .1 : .24, fr = modern ? .05 : .075;
   const frame = (h = fc, rg = modern ? 110 : 150) => A.col(h).mode(metal, 0, rg), op = fy, room = RI[K[0]];
   // the room, seen through the opening
@@ -300,7 +300,7 @@ function shop(s, dn, av, posts, pool) {
     const y1 = dh, kh = modern ? .2 : .62, z0 = zg - .05, z1 = zg + .02; A.box(x0 + .05, x0 + .05 + st, .03, y1, z0, z1, 13).box(x1 - .05 - st, x1 - .05, .03, y1, z0, z1, 13).box(x0 + .05, x1 - .05, .03, kh, z0, z1, 17).box(x0 + .05, x1 - .05, y1 - st, y1, z0, z1, 33); if (!modern) A.box(x0 + .22, x1 - .22, .14, kh - .1, z1, z1 + .014, 29); else A.col(0x9a9fa2).mode(3, 0, 80).box(x0 + .06, x1 - .06, .04, .18, z1, z1 + .004, 1);
     glass(x0 + .05, x1 - .05, kh, y1, zg - .015); if (op - dh > .2) glass(x0, x1, dh + .08, op, zg); A.stamp(modern ? PF.handle : PF.knob, (side || 1) > 0 ? x0 + .1 : x1 - .1, modern ? .85 : 1.02, z1); A.mode(6, 40).txt(dx - .15, dx + .15, 1.38, 1.68, zg - .012, r(18) < .5 ? TXT.hours : TXT.hours2); }
   // head: fascia with the name
-  const cloth = pick(CLOTH, 21), awn = !modern && r(22) < .62 || modern && r(22) < .22 || ['fruit', 'cafe'].includes(kn), style = kn === 'pharm' ? 2 : modern ? (r(23) < .68 ? 2 : 1) : r(23) < .5 ? 1 : 0;
+  const cloth = pick(CLOTH, 21), awn = s.br !== undefined && r(22) < .8 ? false : !modern && r(22) < .62 || modern && r(22) < .22 || ['fruit', 'cafe'].includes(kn), style = kn === 'pharm' ? 2 : modern ? (r(23) < .68 ? 2 : 1) : r(23) < .5 ? 1 : 0;
   if (modern) { const [bg, fg] = kn === 'pharm' ? [0x0d8a50, 0xffffff] : style === 2 ? pick(LIGHTBOX, 24) : [fc, lc], z = zf + .12; A.col(style === 2 ? 0xb9bcbd : fc).mode(3, 0, 110).box(-hw - .04, hw + .04, fy - .02, top + .02, 0, z, 60); sign(A, nm, -hw, hw, fy + .02, top - .02, z + .002, bg, fg, style, 255, .5); A.col(style === 2 ? 0xc4c7c8 : fc).mode(3, 0, 100); A.box(-hw - .04, hw + .04, fy - .02, fy + .02, z - .02, z + .02, 49).box(-hw - .04, hw + .04, top - .02, top + .02, z - .02, z + .02, 49).box(-hw - .04, -hw, fy + .02, top - .02, z - .02, z + .02, 13).box(hw, hw + .04, fy + .02, top - .02, z - .02, z + .02, 13); }
   else {
     frame().box(-hw - .02, hw + .02, fy, top - .14, 0, zf + .02, 60); const bx = r(25) < .3 && w > 4 ? hw * .62 : hw - .02, neon = r(28) < .14, [bg, fg] = neon ? [0x181a1d, pick(NEON, 46)] : r(26) < .25 ? pick(FRAME, 27) : [fc, lc]; sign(A, nm, -bx, bx, fy + .05, top - .19, zf + .024, bg, fg, neon ? 3 : style, 255, .6); frame(); if (bx < hw - .1) A.flat(-hw, -bx, fy + .05, top - .19, zf + .022).flat(bx, hw, fy + .05, top - .19, zf + .022);
@@ -311,14 +311,14 @@ function shop(s, dn, av, posts, pool) {
     const ya = fy + (modern ? -.03 : .02), za = zf + (modern ? .12 : .05), out = Math.min(1.35, Math.max(.7, av - .5)), dr = .3 + out * .28, x0 = -hw + .05, x1 = hw - .05, n = Math.max(3, Math.round((x1 - x0) / .32)), sc = r(30) < .5, z1 = za + out, y1 = ya - dr; const stripe = r(31) < .55; A.col(cloth[0]).second(cloth[1], stripe ? 32 : 0).mode(1, 45, 235);
     const m = 3; for (let j = 0; j < m; j++) { const a = j / m, b = (j + 1) / m, sg = t => ya - dr * t - .05 * Math.sin(t * 3.14), z = t => za + out * t; A.quad([x0, sg(b), z(b)], [x1, sg(b), z(b)], [x1, sg(a), z(a)], [x0, sg(a), z(a)], x0, -b * 1.4, x1, -a * 1.4); A.k[3] = 140; A.quad([x1, sg(b) - .012, z(b)], [x0, sg(b) - .012, z(b)], [x0, sg(a) - .012, z(a)], [x1, sg(a) - .012, z(a)], x1, -b * 1.4, x0, -a * 1.4); A.k[3] = 255; }
     if (sc) for (let i = 0; i < n; i++) { const a = x0 + (x1 - x0) * i / n, b = x0 + (x1 - x0) * (i + 1) / n, c = (a + b) / 2, d = (b - a) / 2; A.flat(a, b, y1 - .12, y1, z1); A.quad([a + d * .35, y1 - .19, z1], [b - d * .35, y1 - .19, z1], [b, y1 - .12, z1], [a, y1 - .12, z1], a, -.19, b, -.12); }
-    else { sign(A, r(32) < .5 ? SUB0 : nm, x0, x1, y1 - .24, y1, z1, cloth[0], cloth[1], 0, 60, .5); }
+    else { sign(A, r(32) < .5 && s.br === undefined ? SUB0 : nm, x0, x1, y1 - .24, y1, z1, cloth[0], cloth[1], 0, 60, .5); }
     A.col(cloth[0], 130).second(0).mode(1, 30, 235); A.quad([x1, y1 - .19, z1 - .004], [x0, y1 - .19, z1 - .004], [x0, y1, z1 - .004], [x1, y1, z1 - .004], 0, 0, w, .2); A.k[3] = 230; for (const x of [x0, x1]) { const a = [x, y1, z1], b = [x, ya, za], c = [x, y1 - .1, za]; A.tri(a, c, b).tri(c, a, b); }
     B.col(0x9a9fa2).mode(3, 0, 110); for (const x of [x0 + .04, x1 - .04]) B.tube([[x, ya - .55, zf], [x, y1 + .02, z1 - .03]], .013, 4);
   }
   // signs that stand out over the pavement
   const ex = r(33) < .5 ? -1 : 1, py = Math.min(top - .1, 3.1);
   if (kn === 'pharm') { const x = ex * (hw - .25), z = zf + .62, y = Math.max(2.55, top - .75), a = .2, l = .5; B.col(STEEL).mode(3, 0, 110).box(x - .02, x + .02, y - .03, y + .03, 0, z - .2, 61); B.col(0x0c6a3e).mode(3, 0, 120).box(x - .06, x + .06, y - l, y + l, z - a, z + a, 63).box(x - .06, x + .06, y - a, y + a, z - l, z + l, 63); const c = TXT.cross; for (const e of [-1, 1]) for (const [Y, Z] of [[l, a], [a, l]]) { const q = v => c[0] + c[2] * (.5 + v / 1.04), t = v => 1 - c[1] - c[3] * (.5 - v / 1.04), X = x + e * .064; B.mode(6, 255); B.quad([X, y - Y, z + e * Z], [X, y - Y, z - e * Z], [X, y + Y, z - e * Z], [X, y + Y, z + e * Z], q(-Z), t(-Y), q(Z), t(Y)); } pool.push([x, y, z, 0x30ff90]); }
-  else if (r(34) < .3) { // tall light box with the name running down
+  else if (r(34) < .3 && s.br === undefined) { // tall light box with the name running down
     const [bg, fg] = pick(LIGHTBOX, 35), h = 2.3, bw = .52, y0 = Math.max(2.7, top - .1), x = ex * (hw - .16), z = zf + .28; B.col(0x54585a).mode(3, 0, 110).box(x - .08, x + .08, y0 - .02, y0 + h + .02, z - .02, z + bw + .02, 63).box(x - .02, x + .02, y0 + .25, y0 + .3, 0, z, 61).box(x - .02, x + .02, y0 + h - .3, y0 + h - .25, 0, z, 61);
     const cw = Math.min(h * .92 / EXT[nm], bw * .5 / (62 / 1024)), ch = cw * CH / 1024; B.col(bg).second(fg, 40).mode(4, 255, 2, nm); for (const e of [-1, 1]) { const X = x + e * .083, n = B.n; B.quad([X, y0, z + (e < 0 ? 0 : bw)], [X, y0, z + (e < 0 ? bw : 0)], [X, y0 + h, z + (e < 0 ? bw : 0)], [X, y0 + h, z + (e < 0 ? 0 : bw)]); const u0 = .5 - h / 2 / cw, u1 = .5 + h / 2 / cw, v0 = .5 - bw / 2 / ch, v1 = .5 + bw / 2 / ch; B.U.set([u1, v0, u1, v1, u0, v1, u0, v0], n * 2); }
   } else if (r(34) < .72) { const x = ex * (hw - .14), z = zf + .2, y = Math.max(2.5, fy - .05), d = .56, c = icon(K[2]); B.col(0x1d2022).mode(3, 0, 110).tube([[x, y + d + .1, 0], [x, y + d + .1, z + d]], .012, 4).tube([[x, y + d + .42, 0], [x, y + d + .3, z * .6], [x, y + d + .1, z + d * .6]], .009, 4).box(x - .025, x + .025, y - .01, y + d + .01, z - .01, z + d + .01, 63).box(x - .006, x + .006, y + d, y + d + .1, z + .06, z + .08, 13).box(x - .006, x + .006, y + d, y + d + .1, z + d - .08, z + d - .06, 13); B.mode(6, 70); for (const e of [-1, 1]) { const X = x + e * .027, a = e < 0 ? z : z + d, b = e < 0 ? z + d : z; B.quad([X, y, a], [X, y, b], [X, y + d, b], [X, y + d, a], c[0], 1 - c[1] - c[3], c[0] + c[2], 1 - c[1]); } }
@@ -440,12 +440,12 @@ function terrace(b, cx, cy, cz, hgt, posts) { // x along the street, z towards i
 function* build(bays, group, cx, cy, cz, hgt, clear) {
   A.reset(); B.reset(); G.reset(); const posts = [], mine = []; let n = 0;
   for (const b of bays) { if (n++ % 6 === 5) yield; cafe = mine; if (b.terr) { terrace(b, cx, cy, cz, hgt, posts); continue; }
-    const tx = b.nz, tz = -b.nx, hw = b.w / 2, gh = (u, d = .5) => hgt(b.x + tx * u + b.nx * d, b.z + tz * u + b.nz * d), g = [-1, -.5, 0, .5, 1].map(a => gh(a * (hw + .5), 1)), lo = Math.min(...g), hi = Math.max(...g), fl = Math.min(hi + .05, lo + .8), dn = fl - lo; let H = b.y + b.H0 - fl; H = H < 2.75 ? 2.75 : H > 4.3 ? 4.3 : H;
+    const tx = b.nz, tz = -b.nx, hw = b.w / 2, gh = (u, d = .5) => hgt(b.x + tx * u + b.nx * d, b.z + tz * u + b.nz * d), g = [-1, -.5, 0, .5, 1].map(a => gh(a * (hw + .5), 1)), lo = Math.min(...g), hi = Math.max(...g), fl = Math.min(hi + .05, lo + .8), dn = fl - lo; let H = b.y + b.H0 - fl; H = H < 2.75 ? 2.75 : H > 4.3 ? 4.3 : H; b.fl = fl; b.HH = H;
     for (const q of [A, B, G]) q.frame(b.x - cx, fl - cy, b.z - cz, b.nx, b.nz); const P = [], pool = [], gm = x => gh(x, .5) - fl;
     for (const [u, k] of b.pier || []) A.col(b.col).mode(10, 0, 0, b.lay || 0).box(u - k / 2, u + k / 2, -dn - .3, H, 0, .2, 29);
     if (b.door) { for (const q of [A, B, G]) q.oy = b.y + b.door.y0 - cy; entry(0, 0, b.door.w, b.door.h, .02, b.s, { gl: gh(0, .5) - b.y - b.door.y0, av: clear(b), trim: mixHex(b.col, 0xe6dcc8, .6) }, P, pool); }
     else if (b.t === 0) dwelling(b, H, dn, clear(b), gm, P, pool);
-    else shop({ sit: (u, d, L) => chairs(b, u, d, L), w: b.w, H, t: b.t, s: b.s, c: b.c, gl: a => { const i = (a + 1) * 2, j = Math.max(0, Math.min(3, i | 0)); return g[j] + (g[j + 1] - g[j]) * (i - j) - fl; } }, dn, clear(b), P, pool);
+    else shop({ sit: (u, d, L) => chairs(b, u, d, L), w: b.w, H, t: b.t, s: b.s, c: b.c, br: b.br, gl: a => { const i = (a + 1) * 2, j = Math.max(0, Math.min(3, i | 0)); return g[j] + (g[j + 1] - g[j]) * (i - j) - fl; } }, dn, clear(b), P, pool);
     for (const [u, d, r] of P) posts.push([b.x + tx * u + b.nx * d, b.z + tz * u + b.nz * d, r]);
     for (const [x, y, z, c = 0xffc070] of pool) { G.col(c, 150).mode(2); const s = c === 0xffc070 ? .34 : .95; for (const [ax, az] of c === 0xffc070 ? [[1, 0]] : [[0, 1], [0, -1]]) G.quad([x - ax * s, y - s, z - az * s], [x + ax * s, y - s, z + az * s], [x + ax * s, y + s, z + az * s], [x - ax * s, y + s, z - az * s], -1, -1, 1, 1); }
   }
@@ -465,10 +465,10 @@ export function* steps(id, group, out) {
     row.forEach((q, j) => { const sd = h.seed + e.j * 31 + j * 7, r = k => hsh(sd, k), b = { x: q.x, z: q.z, y: h.y, nx: e.nx, nz: e.nz, w: W1 - .24, s: q.s ? q.s.s : sd, H0: Math.min(H0, h.H - .1), col, lay, hk: h.k, pier: [[-W1 / 2 + .05, .24]].concat(j === n - 1 ? [[W1 / 2 - .05, .24]] : []) }; if (q.s) { b.t = q.s.t; b.c = r(82) < .04; } else if (j === home || r(83) < .16) { b.t = 0; b.pier = null; } else { b.t = SPARE[r(84) * SPARE.length | 0]; b.c = r(85) < .16; } bays.push(b); });
   }
   for (const s of out.signs) if (!used.has(s)) bays.push({ ...s, y: s.y - 3.05, H0: 3.1, col: 0xcbbfa8 });
-  terraces(id, out, bays);
+  W.brand?.(id, bays); terraces(id, out, bays);
   if (!bays.length) return; let cy = 0; for (const b of bays) cy += b.y / bays.length;
   const posts = yield* build(bays, group, x0, cy, z0, W.h, b => { const r = nearest(b.x + b.nx * 1.5, b.z + b.nz * 1.5, 14, e => !e.tu && !e.br && e.c < 12); return r ? Math.max(0, r.d + 1.5 - r.e.w / 2 - .25) : 4; });
-  (W.cafe ||= new Map()).set(id, posts.cafe); if (!out.shopPosts) { out.shopPosts = 1; (out.posts ||= []).push(...posts); }
+  W.brandPut?.(group, bays); (W.cafe ||= new Map()).set(id, posts.cafe); if (!out.shopPosts) { out.shopPosts = 1; (out.posts ||= []).push(...posts); }
 }
 
 export async function lab({ scene, p, tex }) {

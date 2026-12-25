@@ -1,0 +1,5 @@
+# w8-tsu: University building I, its garden, Varaziskhevi
+- Code: `site/js/landmarks/w8tsu.js` (id `university`, taken out of `stadium.js`; slopes and wall taken out of `vakeplaces.js`). Widths and the re-centred line of Varaziskhevi: `lanes.js` (edges 31919, 31629, 31619, 31620, `SHIFT`). Grey setts laid across the street: `ground.js`, `sw` (cobbled street with kerbs and pk 0).
+- `VAR` in `w8tsu.js` is the street's middle as the game bends it; change it together with `SHIFT`.
+- From OpenStreetMap (ODbL): outline, alleys, fences, stairs, ramps, places of busts, seven lanes one way uphill, surface sett. From looking at Mapillary and Commons photographs (no pixels used): the front (five bays, three oak doors, paired arches, no columns), gate posts, four-globe lamps, seated Javakhishvili, planes at both kerbs, boards over the street, cars at both kerbs.
+- Guessed: sides and back of the building, courts, storey heights (to about half a metre), likeness of the busts, single trees and bushes, both restaurants' details, colours on the boards.

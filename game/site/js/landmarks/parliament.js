@@ -1,4 +1,4 @@
-// The Parliament of Georgia and, across 9 April street, the First Gymnasium. Built by tools/lm_parl_build.mjs into models/lm-parl*.bin; notes/lm_parliament.md.
+// The Parliament of Georgia and, across 9 April street, the Palace of Youth; and the poets Ilia and Akaki before the First Gymnasium (w9rust.js). Built by tools/lm_parl_build.mjs into models/lm-parl*.bin; notes/lm_parliament.md.
 import { raw as fetchRaw } from '../unpack.js';
 import * as T from '../../lib/three.module.js';
 import { shared } from '../sky.js';
@@ -97,11 +97,11 @@ function spray() {
   const o = new T.Mesh(g, m); o.renderOrder = 3; return o;
 }
 
-const LV = -8; // ground at the memorial stone
+const LV = -11.43; // ground at the memorial stone, on the forecourt as it lies since wave 9 (G(17, 14) of the build script)
 const parts = []; let planted = false, scene = null, land = null;
 function assemble(tex) {
   const g = new T.Group(), mat = stone(tex); g.position.set(O[0], Y0, O[1]); g.rotation.y = TH;
-  for (const [name, x, z, r] of [['lm-parl', 0, -60, 330], ['lm-parl-gym', -100, 0, 260]]) { const q = { name, x: wx(x, z), z: wz(x, z), r, far: null, near: null, asked: false }; parts.push(q); q.ready = mesh(`models/${name}-far.bin`).then(geo => { q.far = new T.Mesh(geo, mat); q.far.castShadow = q.far.receiveShadow = true; q.far.visible = !q.near; g.add(q.far); }); }
+  for (const [name, x, z, r] of [['lm-parl', 0, -60, 330], ['lm-parl-gym', -100, 0, 260], ['lm-parl-poets', 97.1, 6.2, 150]]) { const q = { name, x: wx(x, z), z: wz(x, z), r, far: null, near: null, asked: false }; parts.push(q); q.ready = mesh(`models/${name}-far.bin`).then(geo => { q.far = new T.Mesh(geo, mat); q.far.castShadow = q.far.receiveShadow = true; q.far.visible = !q.near; g.add(q.far); }); }
   const ex = new T.Group(); ex.add(cloth([[-11.13, 3.1, 9.5, 2.5, 1.65, 0], [11.27, 3.1, 9.5, 2.5, 1.65, 1], [.05, 37.3, -3.35, 3, 2, 0], [16.93, LV + .95, 14.03, 1.5, .5, 3, 0, .23], [-2.65, -1.0, .04, 1.1, .36, 2], [2.65, -1.0, .04, 1.1, .36, 2]]), spray()); g.add(ex); parts[0].extra = ex;
   parts.near = q => { q.asked = true; return mesh(`models/${q.name}.bin`).then(geo => { q.near = new T.Mesh(geo, mat); q.near.castShadow = q.near.receiveShadow = true; q.near.visible = false; g.add(q.near); }).catch(e => { console.error(e); setTimeout(() => q.asked = false, 8000); }); };
   parts[0].group = g; return g;
@@ -122,8 +122,8 @@ export function build(ctx) {
   ctx.place('parliament', wx(0, 14), wz(0, 14), ctx.W.h(wx(0, 14), wz(0, 14)));
   // solid outline: straight walls just inside the real ones
   const post = (x, z, r) => ctx.solids.push([wx(x, z), wz(x, z), r]), line = (x0, z0, x1, z1, r = 1.3) => stopWall(ctx.solids, [wx(x0, z0), wz(x0, z0)], [wx(x1, z1), wz(x1, z1)], r);
-  line(40.8, 0, 40.8, -49.5); line(39.7, -49.5, 39.7, -114); line(41.9, -116, 41.9, -131); line(-40.8, 0, -40.8, -49.5); line(-39.4, -49.5, -39.4, -114); line(-41.9, -116, -41.9, -131); line(-41, -131.2, 41, -131.2); line(-39, 4.1, -13.5, 4.1); line(13.5, 4.1, 39, 4.1); line(-10.8, 7.2, 10.8, 7.2, 1.2); post(-40.8, 1, 1.4); post(40.8, 1, 1.4);
-  line(-137.8, 12.8, -129.7, 12.8); line(-128.4, 9.1, -72.4, 9.1); line(-72, 12.9, -63.5, 12.9); line(-63.5, 12, -63.5, -27.4); line(-63.5, -27.4, -137.8, -26.4); line(-137.8, 12, -137.8, -26); post(-100.4, 17.6, 2.3); post(17, 14, 1.9); for (const x of [-11.2, 11.2]) post(x, 9.5, .3); for (const [a, b] of PLANT) line(a + 1, 25.2, b - 1, 25.2, 1.1);
+  line(40.8, 0, 40.8, -49.5); line(39.7, -49.5, 39.7, -114); line(41.9, -116, 41.9, -131); line(-40.8, 0, -40.8, -49.5); line(-39.4, -49.5, -39.4, -114); line(-41.9, -116, -41.9, -131); line(-41, -131.2, 41, -131.2); line(-39, 4.1, -13.5, 4.1); line(13.5, 4.1, 39, 4.1); line(-10.8, 17.6, 10.8, 17.6, 1.2); for (const e of [-1, 1]) line(e * 11.6, 5, e * 11.6, 13.4, 1.2); post(-40.8, 1, 1.4); post(40.8, 1, 1.4);
+  line(-137.8, 12.8, -129.7, 12.8); line(-128.4, 9.1, -72.4, 9.1); line(-72, 12.9, -63.5, 12.9); line(-63.5, 12, -63.5, -27.4); line(-63.5, -27.4, -137.8, -26.4); line(-137.8, 12, -137.8, -26); post(97.1, 6.2, 2.9); post(17, 14, 1.9); for (const x of [-11.2, 11.2]) post(x, 9.5, .3); for (const [a, b] of PLANT) line(a + 1, 25.2, b - 1, 25.2, 1.1);
 }
 const eye = new T.Vector3();
 export function update(t) { }

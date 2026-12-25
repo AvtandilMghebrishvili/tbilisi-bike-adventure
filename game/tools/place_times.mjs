@@ -1,0 +1,5 @@
+// How long each landmark module takes at the start (clearing its place, building its far shape): node place_times.mjs
+import { open } from './lib.mjs'; const o = await open('credits.json', 1100, 640), p = o.p;
+await p.route(/js\/landmarks\.js/, async r => { const q = await r.fetch(); let s = await q.text(); s = s.replace('for (const m of MODS) for (const [lon, lat, r] of m.clear) {', 'globalThis.__c = []; for (const m of MODS) { const t9 = performance.now(); const c9 = [...m.clear]; (globalThis.__k ||= new Map()).set(m, c9); __c.push([m.ids[0] || "place" + MODS.indexOf(m), performance.now() - t9]); }  for (const m of MODS) for (const [lon, lat, r] of __k.get(m)) {'); await r.fulfill({ response: q, body: s }); });
+await p.goto(new URL('/?q=mid', p.url()).href); await p.waitForFunction(() => window.game, null, { timeout: 250000, polling: 1500 });
+console.log(await p.evaluate(() => { const f = L => 'sum ' + Math.round(L.reduce((a, q) => a + q[1], 0)) + ' ms: ' + L.sort((a, b) => b[1] - a[1]).slice(0, 22).map(q => q[0] + ' ' + Math.round(q[1])).join(', '); return 'clear ' + f(__c) + '\nbuild ' + f(Object.entries(game.marks.ms)); })); await o.close();

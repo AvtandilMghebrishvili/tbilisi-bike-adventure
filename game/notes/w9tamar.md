@@ -1,0 +1,14 @@
+# w9tamar: Tamarashvili descent, Wissol junction, Cityzen building site (`landmarks/w9tamar.js`)
+- The empty field west of Tamarashvili Avenue under University Street (x -4845..-4655, z -2930..-2640) is the site of Cityzen Central Park, OSM relation 14117996. The Hippodrome proper is across the avenue (relation 1723955, Central Park works since October 2025) and is not touched here.
+- Block outlines, fence and site road: OpenStreetMap (ODbL). Photos were only looked at.
+- Published: four blocks A-D of 16, 19, 22, 16 storeys (skyscrapercenter.com/complex/6275); A, B, C under construction, due end of 2026 (korter.ge/en/cityzen-tbilisi); block E, 42 storeys by Zaha Hadid Architects, at the corner of University Street, 2028, 250 old trees kept (designboom 13-03-2025, zha.com).
+- Guessed: which outline is which block; all stages; SOUTH stands at 11 of 19 storeys to show formwork, though the real blocks A-C look topped out; the pit's place, size and depth; the gate to the avenue; cranes, cabins, lorries, heaps; colours of the hoarding; folded fronts of TALL (plain in the map).
+- `BLOCKS`: y ground level, n of N storeys, low north end, f first open storey, dress clad storeys, forms shutters on top. To let the site grow, raise n and f.
+- Generated houses 87322, 89127, 89130, 89133 and sheds 89131, 89132 are cleared. Trees: `W.treeless` over blocks, pit and hoarding; a belt and garden are planted.
+- About 97k triangles near, 26k far (the far one is heavier than the old 5k rule), 7 meshes; walls and rounds for collisions.
+- Junction: `even()` lays street heights in BOX on local planes, then `restand`. `W.noStop` / `W.noZebra`: no stop bars, arrows or zebras where the gorge road leaves and joins (none in OSM or street photos).
+- `ground.js` `laps()`: the edge line of a one-way road (c < 3) stops where it would run over another road's asphalt. City-wide.
+- `reliefplaces.js`: its old board fence along this field is gone, the hoarding replaces it.
+- Left: the avenue is still steep across the junction, as the hill is; the gorge road is 10.1 m wide with three lanes marked, OSM says two.
+- Left: an older iron rail still stands before the hoarding on both streets and crosses half of the open gate at GATE; it is not in fences.bin after `fenceSkip`, `W.noFence` does not touch it, its source was not found.
+- Look: `node tools/look.mjs out js/landmarks/w9tamar.js spec.json`, `"p":{"near":1}` for the near version.

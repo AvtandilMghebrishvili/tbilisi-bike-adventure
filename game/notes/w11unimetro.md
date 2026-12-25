@@ -1,0 +1,9 @@
+# w11unimetro: Sokhumi Square, "State University" metro (`landmarks/w11unimetro.js`)
+- **Facts.** OpenStreetMap: four stairs with their curved outlines and way down, two 5 x 5 m glass lids .3 m high (skylights of the hall below, not kiosks) on the west island, Fresco (6 m high), Monolith Group (5 storeys, green glass), 34 Anjaparidze Street = `building=construction`, 15 storeys with a 5-storey wing, checked on 7 June 2026; parking between the carriageways south of the square; mapped zebras. Two photographs on Wikimedia Commons (looked at only): "Tbilisi Metro Station State University 2" (north-east stair, 2017) and "Sokhumi square" (Fresco, Monolith, island).
+- **Stair**: `stair(k, near, drop)`; mouth at z = 0, down to +z; the pit itself (hole, walls, wells) comes from `Site.pit` in metro.js, only its drawing is replaced. `ARCH` is the table of arches of the glass shell; `shell(u, t)` a point on it.
+- The station left metro.js (`SITES.univ`); its site is pushed to `others`, so `metroOff`, `wells()` and trees work as before. The old house rows stay in `OLD` there.
+- One sheet of letters (1024²), with a second one on black for the night; one mesh for all signs, one for all glass.
+- `W.noZebra`: only the mapped crossings remain. `W.fenceSkip`: the generated fence of the building site.
+- **Guessed**: how far the building at no. 34 has got (11 storeys walled, 4 dressed), its colours, crane, hoist, gate, boards; stalls and benches by Fresco; the back of Monolith; fence and two pines behind the northern stair (a pine and a fence are in the photo, their exact place is not); the look of the three other stairs (taken to be like the one photographed).
+- The second shell behind it (2 Anjaparidze 1st Lane, "Zygma Saburtalo", 20 storeys) is a real building site too and is left as it was.
+- **Beds** (`BEDS`): the three hedged beds of the square are grass with 54 upright bushes in rows; the number and height of the bushes are guessed.

@@ -5,6 +5,7 @@ import { W, TS, along, deckY, edgeY, rand, tileOf } from './world.js';
 import { shared } from './sky.js';
 import { cover, PATIENT } from './textures.js';
 import { packed } from './unpack.js';
+import { seen } from './cull.js';
 const o4 = [0, 0, 0, 0], clamp = (x, a, b) => Math.min(b, Math.max(a, x)), wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 // L, w: length and half width without mirrors. go, st: how often it drives and stands at the kerb. Half of Tbilisi's cars are hybrids, crossovers and old German saloons.
 const MODELS = [
@@ -18,11 +19,11 @@ const YELLOW = new T.Color(0xe8ae14), GREEN = new T.Color(0x2e8a3e), BLUE = new 
 const paintOf = (k, r, r2) => k === BUS ? (r < .6 ? GREEN : BLUE) : k === MINI ? (r < .55 ? YELLOW : WHITE) : k === VAN || k === TRUCK ? (r < .75 ? WHITE : PAINT[r2 * PAINT.length | 0]) : PAINT[r * PAINT.length | 0];
 const isTaxi = (k, r, r2) => (k === 0 || k === 4 || k === 6) && r2 < .3;
 // Streets where people park, and how far from the middle the parked row stands (half on the pavement where it is narrow)
-const kerbs = e => !!e.park || !(e.br || e.tu || e.c < 3 || e.c > 5 || e.L < 24 || e.w < (e.ow ? 4.4 : 6)), kerbAt = e => e.w / 2 - 1.02 + clamp((8.8 - e.w) * .7, 0, 1);
+const kerbs = e => !!e.park || !(e.vg || e.br || e.tu || e.c < 3 || e.c > 5 || e.L < 24 || e.w < (e.ow ? 4.4 : 6)), kerbAt = e => e.w / 2 - 1.02 + clamp((8.8 - e.w) * .7, 0, 1);
 // How far out a bike may ride without scraping along the parked row
 export const besideParked = e => kerbs(e) ? kerbAt(e) - 1.65 : 9;
 // Distance from the middle of the street: as many lanes as fit, each car keeps to its own
-const lane = (c, half, room) => { const w = c.e.w; if (c.e.park) { const r = w - 2.2; return c.e.ow ? (c.seed < .5 ? .25 : .75) * r - w / 2 : 2.9; } if (c.e.ow) { const n = Math.max(1, Math.min(4, Math.floor(w / 3.1))), l = w / n; return n < 2 ? clamp(w * .22, Math.min(0, half + .15 - w / 2), room) : clamp((Math.floor(c.seed * n) + .5) * l - w / 2, -w / 2 + half + .3, Math.max(0, room)); }
+const lane = (c, half, room) => { const w = c.e.w; if (c.e.mid) { /* Chavchavadze: buses keep to the lane beyond the middle, cars between it and the cycle lane */ if (c.k === BUS) return -c.e.cf; const lo = -w / 2 + 3.5, hi = w / 2 - (c.e.bk ? 1.9 : .25), n = Math.max(1, Math.round((hi - lo) / 3.3)); return lo + (Math.floor(c.seed * n) + .5) * (hi - lo) / n; } if (c.e.park) { const r = w - 2.2; return c.e.ow ? (c.seed < .5 ? .25 : .75) * r - w / 2 : 2.9; } if (c.e.ow) { const n = Math.max(1, Math.min(4, Math.floor(w / 3.1))), l = w / n; return n < 2 ? clamp(w * .22, Math.min(0, half + .15 - w / 2), room) : clamp((Math.floor(c.seed * n) + .5) * l - w / 2, -w / 2 + half + .3, Math.max(0, room)); }
   const n = Math.max(1, Math.min(3, Math.floor((w / 2 - .2) / 3))); return n < 2 ? Math.min(w / 4 + .2, 3, Math.max(half + .1, room)) : Math.min(w / 2 / n * (Math.floor(c.seed * n) + .5), Math.max(half + .1, room)); };
 const touch = (a, b) => { const dx = b.x - a.x, dz = b.z - a.z, s = Math.sin(a.a), k = Math.cos(a.a), A = MODELS[a.k], B = MODELS[b.k], t = Math.abs(Math.cos(a.a - b.a)), l = B.L / 2 * t + B.w * (1 - t), w = B.w * t + B.L / 2 * (1 - t); return Math.abs(dx * s + dz * k) < A.L / 2 + l + .15 && Math.abs(dx * k - dz * s) < A.w + w + .1; };
 export const LOD = { low: { near: 3, d: [13, 45], cars: 50, parked: 80, cast: 40 }, mid: { near: 6, d: [18, 55], cars: 105, parked: 130, cast: 55 }, high: { near: 10, d: [25, 75], cars: 120, parked: 150, cast: 80 }, max: { near: 16, d: [36, 110], cars: 140, parked: 180, cast: 110 } };
@@ -186,10 +187,12 @@ export class Cars {
     for (let j = tj - 1; j <= tj + 1; j++) for (let i = ti - 1; i <= ti + 1; i++) for (const e of W.tileEdges[j * W.TX + i] || []) {
       if (!kerbs(e) || seen.has(e)) continue; seen.add(e);
       for (const sd of e.ow || e.w < 8 ? [1] : [1, -1]) {
-        const r = this.R = rand(e.i * 7 + sd), full = clamp((.25 + r() * .75) * this.density, 0, .92), u = kerbAt(e) * sd; let s = 10 + r() * 5, row = r() < full;
+        const r = this.R = rand(e.i * 7 + sd), full = clamp((e.full || .25 + r() * .75) * this.density, 0, .92), u = kerbAt(e) * sd; let s = 10 + r() * 5, row = r() < full;
         while (s < e.L - 11) { const k = pick(r(), 'st'), m = MODELS[k]; row = r() < .8 ? row : r() < full; if (!row) { s += 5.2; continue; } s += m.L / 2; along(e, s, o4); const q = u + (r() - .5) * .22 - Math.max(0, m.w - .95) * sd, x = o4[0] - o4[3] * q, z = o4[1] + o4[2] * q, back = r() < .06 ? -1 : 1, c = this.car(k, { x, z, a: Math.atan2(o4[2] * sd * back, o4[3] * sd * back) + (r() - .5) * .07 }); c.d = Math.hypot(x - p.x, z - p.z); s += m.L / 2 + .55 + r() * r() * 2.2; if (c.d < 210 && s < e.L - 8 && !W.docks.some(d => d.e === e && Math.abs(d.s - s + m.L / 2) < 6.5 && Math.abs(d.x - x) + Math.abs(d.z - z) < 9) && !out.some(o => touch(o, c)) && !W.house?.(x + o4[3] * m.w * sd, z - o4[2] * m.w * sd) && !W.house?.(x, z) && !W.house?.(x - o4[3] * m.w * sd, z + o4[2] * m.w * sd)) { c.no = r() * 1024 | 0; c.spin = r() * 6; c.st = r() < .3 ? (r() - .5) * .9 : 0; c.hz = r() < .012; out.push(c); } }
       }
     }
+    // marked car parks: W.lots = [{ x, z, a, s }], s a number of its own so that the same car always stands there
+    for (const q of [...W.lots || [], ...W.bayCars?.(p) || []]) { const d = Math.hypot(q.x - p.x, q.z - p.z); if (d > 210) continue; const r = this.R = rand(q.s), k0 = pick(r(), 'st'), c = this.car(q.k ?? k0, { x: q.x, z: q.z, a: q.a }); c.d = d; if (MODELS[c.k].L > 5.4 && q.k === undefined) continue; c.no = r() * 1024 | 0; c.spin = r() * 6; c.st = r() < .3 ? (r() - .5) * .9 : 0; out.push(c); }
     this.R = R; out.sort(near); if (out.length > this.level.parked) out.length = this.level.parked; for (const c of out) { c.y = W.h(c.x, c.z); c.tilt = this.slope(c); } this.parked = out;
   }
   slope(c) { const h = MODELS[c.k].L * .3, e = c.e; if (e?.br) { const a = clamp(c.s - h, 0, e.L), b = clamp(c.s + h, 0, e.L), want = -Math.atan2(deckY(e, b) - deckY(e, a), b - a || 1) * c.dir; return c.tilt + (want - c.tilt) * .2; } const sx = Math.sin(c.a) * h, sz = Math.cos(c.a) * h; return -Math.atan2(W.h(c.x + sx, c.z + sz) - W.h(c.x - sx, c.z - sz), 2 * h); }
@@ -216,9 +219,10 @@ export class Cars {
     for (const m of [this.under, this.beam, this.sign]) { m.visible = m.count > 0; m.instanceMatrix.needsUpdate = true; } this.sign.material.emissiveIntensity = .1 + shared.uNight.value * 1.1; const g = this.glow; g.setDrawRange(0, this.glows); g.attributes.position.needsUpdate = g.attributes.aC.needsUpdate = true;
   }
   draw(p) {
-    if (!this.sets.length) return; const A = this.all, Q = this.level, lit = shared.uNight.value > .1, t = this.t || 0; A.length = 0; for (const c of this.list) A.push(c); for (const c of this.parked) A.push(c); for (const c of A) c.d = Math.hypot(c.x - p.x, c.z - p.z, (c.y || 0) - (p.y || 0)); A.sort(near); this.begin(); let n = 0;
+    if (!this.sets.length) return; const A = this.all, Q = this.level, lit = shared.uNight.value > .1, t = this.t || 0; A.length = 0; for (const c of this.list) A.push(c); for (const c of this.parked) A.push(c); for (const c of A) c.d = Math.hypot(c.x - p.x, c.z - p.z, (c.y || 0) - (p.y || 0)); A.sort(near); this.begin(); let n = 0, mid = 0;
     for (const c of A) {
-      const l = c.d < Q.d[0] && n < Q.near ? (n++, 0) : c.d < Q.d[1] ? 1 : 2; let L = 0; if (c.e) { c.tilt = this.slope(c); const on = (t * 1.45 + c.seed) % 1 < .55; L = 16 | (lit || c.k === BUS ? 1 : 0) | (c.br ? 2 : 0) | (on && c.bl ? c.bl > 0 ? 4 : 8 : 0); } else if (c.hz && (t * 1.45 + c.seed) % 1 < .55) L = 12;
+      if (c.d > 9 && !seen(c.x, (c.y || 0) + .8, c.z, MODELS[c.k].L / 2 + 1.5)) continue; // behind the rider or behind a house
+      const l = c.d < Q.d[0] && n < Q.near ? (n++, 0) : c.d < Q.d[1] && mid < Q.near * 4 ? (mid++, 1) : 2; /* in a full car park not every one of them */ let L = 0; if (c.e) { c.tilt = this.slope(c); const on = (t * 1.45 + c.seed) % 1 < .55; L = 16 | (lit || c.k === BUS ? 1 : 0) | (c.br ? 2 : 0) | (on && c.bl ? c.bl > 0 ? 4 : 8 : 0); } else if (c.hz && (t * 1.45 + c.seed) % 1 < .55) L = 12;
       this.put(c, l, L, p);
     } this.end();
   }

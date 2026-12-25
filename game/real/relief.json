@@ -1,0 +1,191 @@
+[
+{
+"at": [
+44.785704,
+41.695827
+],
+"k": 7,
+"col": "#d6cfbf",
+"h": 7.5,
+"shop": 0,
+"why": "low technical building of the tower; footprint and one storey from the map, look guessed"
+},
+{
+"at": [
+44.785837,
+41.695457
+],
+"k": 7,
+"col": "#cdc6b6",
+"h": 4.2,
+"shop": 0,
+"why": "outbuilding of the tower, map; look guessed"
+},
+{
+"at": [
+44.785641,
+41.695531
+],
+"k": 7,
+"col": "#cdc6b6",
+"h": 4.2,
+"shop": 0,
+"why": "outbuilding of the tower, map; look guessed"
+},
+{
+"at": [
+44.786181,
+41.696048
+],
+"k": 7,
+"col": "#cdc6b6",
+"h": 4.2,
+"shop": 0,
+"why": "outbuilding of the tower, map; look guessed"
+},
+{
+"at": [
+44.78575,
+41.696207
+],
+"k": 7,
+"col": "#cdc6b6",
+"h": 4.2,
+"shop": 0,
+"why": "outbuilding of the tower, map; look guessed"
+},
+{
+"at": [
+44.785288,
+41.696163
+],
+"k": 7,
+"col": "#cdc6b6",
+"h": 4.2,
+"shop": 0,
+"why": "outbuilding of the tower, map; look guessed"
+},
+{
+"at": [
+44.7864,
+41.695708
+],
+"k": 7,
+"col": "#d9d3c4",
+"h": 6,
+"shop": 0,
+"why": "upper cable car station"
+},
+{
+"at": [
+44.784552,
+41.695517
+],
+"drop": 1,
+"why": "shed on the levelled yard"
+},
+{
+"at": [
+44.785175,
+41.695999
+],
+"drop": 1,
+"why": "shed on the levelled yard"
+},
+{
+"at": [
+44.78555,
+41.695485
+],
+"drop": 1,
+"why": "shed on the levelled yard"
+},
+{
+"at": [
+44.747032,
+41.71819
+],
+"k": 7,
+"col": "#a9a69e",
+"h": 7,
+"shop": 0,
+"why": "mapped as a social centre on waste ground; nothing taller than the pines is seen from the street (2024 panoramas), so two storeys, not fifteen"
+},
+{
+"at": [
+44.784646,
+41.695318
+],
+"k": 7,
+"col": "#cdc6b6",
+"h": 3.6,
+"shop": 0,
+"why": "service house by the tower fence, map; look guessed"
+},
+{
+"at": [
+44.784525,
+41.695979
+],
+"k": 7,
+"col": "#cdc6b6",
+"h": 3.6,
+"shop": 0,
+"why": "service house by the tower fence, map; look guessed"
+},
+{
+"at": [
+44.784433,
+41.695556
+],
+"k": 7,
+"col": "#cdc6b6",
+"h": 3.6,
+"shop": 0,
+"why": "service house by the tower fence, map; look guessed"
+},
+{
+"at": [
+44.784177,
+41.695408
+],
+"k": 7,
+"col": "#cdc6b6",
+"h": 3.6,
+"shop": 0,
+"why": "service house by the tower fence, map; look guessed"
+},
+{
+"at": [
+44.784261,
+41.695588
+],
+"k": 7,
+"col": "#cdc6b6",
+"h": 3.6,
+"shop": 0,
+"why": "service house by the tower fence, map; look guessed"
+},
+{
+"at": [
+44.784898,
+41.695246
+],
+"k": 7,
+"col": "#cdc6b6",
+"h": 3.6,
+"shop": 0,
+"why": "service house by the tower fence, map; look guessed"
+},
+{
+"at": [
+44.785127,
+41.695228
+],
+"k": 7,
+"col": "#cdc6b6",
+"h": 3.6,
+"shop": 0,
+"why": "service house by the tower fence, map; look guessed"
+}
+]

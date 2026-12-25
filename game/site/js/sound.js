@@ -1,5 +1,5 @@
 // All sound: recordings (site/snd, made by tools/sound_build.py) placed round the rider's head. What feeds it: notes/sound.md
-const HOUR = { sunrise: 6.5, morning: 9, midday: 13, afternoon: 16, late: 19, dusk: 20.6, night: 23.5 }, C340 = 340, clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, near = (d, a, b) => clamp((b - d) / (b - a));
+const HOUR = { sunrise: 6.5, morning: 9, midday: 13, afternoon: 16, late: 18.6, dusk: 20, night: 23.5 }, C340 = 340, clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, near = (d, a, b) => clamp((b - d) / (b - a));
 const BEDS = ['avenue', 'quarter', 'night', 'yard', 'park', 'river', 'crickets', 'hills', 'murmur', 'cafe'], RIDE = ['rush', 'asphalt', 'cobbles', 'gravel', 'chain', 'free1', 'free2', 'free3', 'skid'];
 // Kinds of cars.js by number: 10 van, 11 marshrutka, 12 lorry, 13 bus, 0 electric; anything else has a petrol engine
 const HEAVY = k => k === 13 || k === 12, DIESEL = k => k === 10 || k === 11;
@@ -14,7 +14,7 @@ export class Sound {
     const c = this.c = this.o.ctx || new A({ latencyHint: 'interactive' }), g = (v, to) => { const n = c.createGain(); n.gain.value = v; n.connect(to); return n; };
     // everything → volume → gentle levelling → a soft ceiling, so no pile-up of horns and bells can clip
     const top = c.createWaveShaper(), N = 2049, cv = new Float32Array(N); for (let i = 0; i < N; i++) { const x = i / (N - 1) * 2 - 1, a = Math.abs(x); cv[i] = Math.sign(x) * (a < .7 ? a : .7 + .25 * Math.tanh((a - .7) / .25)); } top.curve = cv; top.connect(c.destination);
-    const l = c.createDynamicsCompressor(); l.threshold.value = -16; l.knee.value = 12; l.ratio.value = 4; l.attack.value = .004; l.release.value = .22; l.connect(top); this.out = g(this.vol, l); this.bus = { bed: g(.5, this.out), bike: g(.8, this.out), world: g(1, this.out), ui: g(.6, this.out) };
+    const l = c.createDynamicsCompressor(); l.threshold.value = -16; l.knee.value = 12; l.ratio.value = 4; l.attack.value = .004; l.release.value = .22; l.connect(top); this.out = g(this.vol, l); this.bus = { bed: g(.5, this.out), bike: g(.8, this.out), world: g(1, this.out), ui: g(.6, this.out), voice: g(this.talkVol ?? .8, this.out) };
     if (!this.o.ctx) document.addEventListener('visibilitychange', () => document.hidden ? c.suspend() : c.resume());
     this.load(); if (!this.o.ctx) import('./music.js').then(m => { this.music = new m.Music(this); this.radio(); }, () => { }); import('./world.js').then(m => this.W = m, () => { });
   }
@@ -29,6 +29,21 @@ export class Sound {
   // tune: { on, vol }, kept until the sound has woken up
   radio(q = this.tuned) { this.tuned = q; if (q && this.music) this.music.radio(!!q.on, q.vol); }
   set(v) { this.vol = v; if (this.out) this.out.gain.setTargetAtTime(v, this.c.currentTime, .05); }
+
+  /* ---------- the flying cart: made here, no recordings ---------- */
+  // Air through five boards (noise that beats with the blades), wind that grows with speed, and dry wood that creaks when the frame is loaded. s: the cart, or null for silence
+  cart(dt, s) {
+    const c = this.c; if (!c || !s && !this.K) return; const t = c.currentTime; if (!this.K) {
+      const N = c.sampleRate * 2, b = c.createBuffer(1, N, c.sampleRate), d = b.getChannelData(0); let p = 0; for (let i = 0; i < N; i++) { const w = this.R() * 2 - 1; p = p * .94 + w * .06; d[i] = w * .35 + p * 1.6; } const g = (v, to) => { const n = c.createGain(); n.gain.value = v; n.connect(to); return n; }, f = (type, hz, q, to) => { const n = c.createBiquadFilter(); n.type = type; n.frequency.value = hz; n.Q.value = q; n.connect(to); return n; }, src = to => { const n = c.createBufferSource(); n.buffer = b; n.loop = true; n.connect(to); n.start(t, this.R()); return n; };
+      const K = this.K = { out: g(0, this.bus.bike), n: 0, load: 0, next: 1 }; K.beat = g(.0, K.out); K.pf = f('lowpass', 420, 1.1, K.beat); src(K.pf); K.wind = g(0, K.out); K.wf = f('bandpass', 500, .6, K.wind); src(K.wf); K.rf = f('lowpass', 190, .8, K.road = g(0, K.out)); src(K.rf); K.osc = c.createOscillator(); K.osc.type = 'sawtooth'; K.osc.frequency.value = 5; K.depth = g(0, K.beat.gain); K.osc.connect(K.depth); K.osc.start(t); K.f = f; K.g = g;
+    }
+    const K = this.K; K.out.gain.setTargetAtTime(s ? .9 : 0, t, .12); if (!s) return; const v = Math.abs(s.v), r = s.rps; K.osc.frequency.setTargetAtTime(Math.max(1, r * 5), t, .1); const a = clamp(r / 5) * .55; K.beat.gain.setTargetAtTime(a * .55, t, .15); K.depth.gain.setTargetAtTime(a * .5, t, .15); K.pf.frequency.setTargetAtTime(240 + r * 90, t, .2);
+    K.wind.gain.setTargetAtTime(Math.min(.5, v * v * .00032 + (s.air ? .05 : 0)), t, .3); K.wf.frequency.setTargetAtTime(300 + v * 16 + Math.sin(this.t * .7) * 60, t, .3); K.road.gain.setTargetAtTime(s.air ? 0 : clamp(v / 9) * .7, t, .08);
+    K.load += ((Math.abs(s.k.climb) * .5 + Math.abs(s.bank) * .9 + Math.abs(s.susV) * .5 + (s.air ? .15 : clamp(v / 8) * .6)) - K.load) * Math.min(1, dt * 3); if ((K.next -= dt * (.25 + K.load * 1.6)) < 0) { K.next = .35 + this.R() * 1.5; this.creak(.05 + clamp(K.load) * .12); }
+  }
+  // A board that sticks and slips: a row of clicks that runs up or down through two hollow resonances
+  creak(v) { const c = this.c, K = this.K, t = c.currentTime + .01, d = .16 + this.R() * .34, o = c.createOscillator(), e = K.g(0, K.out), f1 = K.f('bandpass', 480 + this.R() * 520, 7, e), f2 = K.f('bandpass', 1300 + this.R() * 900, 9, e), f0 = 32 + this.R() * 46; o.type = 'sawtooth'; o.frequency.setValueAtTime(f0, t); o.frequency.linearRampToValueAtTime(f0 * (.7 + this.R() * .9), t + d * .6); o.frequency.linearRampToValueAtTime(f0 * .8, t + d); o.connect(f1); o.connect(f2); e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(v * 6, t + d * .25); e.gain.linearRampToValueAtTime(v * 3, t + d * .7); e.gain.linearRampToValueAtTime(0, t + d); o.start(t); o.stop(t + d + .02); o.onended = () => e.disconnect(); }
+  cartKnock(v) { if (!this.K) return; const c = this.c, K = this.K, t = c.currentTime; for (const [hz, q, w] of [[95, 3, 1], [230, 6, .6], [610, 9, .3]]) { const e = K.g(0, K.out), f = K.f('bandpass', hz * (.9 + this.R() * .2), q, e), n = c.createBufferSource(); n.buffer = this.noise ||= (() => { const b = c.createBuffer(1, 4800, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < 4800; i++) d[i] = (this.R() * 2 - 1) * Math.exp(-i / 900); return b; })(); n.connect(f); e.gain.setValueAtTime(v * w * 3.4, t); e.gain.exponentialRampToValueAtTime(.001, t + .35); n.start(t); n.onended = () => e.disconnect(); } this.creak(v * .14); }
 
   /* ---------- the two ways to play ---------- */
   source(n, rate = 1) { const m = this.man[n], s = this.c.createBufferSource(); s.buffer = this.buf[n]; s.playbackRate.value = rate; if (m.l) { s.loop = true; s.loopStart = m.m; s.loopEnd = m.m + m.l; } return s; }
@@ -49,6 +64,15 @@ export class Sound {
     else if (pan && c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = pan; g.connect(p); p.connect(this.bus[bus]); end.push(p); } else g.connect(this.bus[bus]);
     g.gain.value = v * (1 - .45 * o); s.onended = () => { g.disconnect(); for (const e of end) e.disconnect(); }; s.start(c.currentTime + at + d / C340); return s;
   }
+
+  // A person speaks: q = { f file, a from, d long } of snd/voices.json. The voice goes along with who = { x, z }; y: height of the mouth. Gives back how long it lasts, 0 when it cannot be heard yet
+  say(q, who, v = 1, { ref = 3, rate = 1, at = 0, y = 1.55 } = {}) {
+    const b = this.buf[q.f], c = this.c; if (!c) return 0; if (!b) { this.need(q.f); return 0; } const s = c.createBufferSource(), g = c.createGain(), f = c.createBiquadFilter(), p = this.panner(ref, true), T = this.talk ||= [], o = this.hidden(who.x, who.z), d = Math.hypot(who.x - this.pose.x, who.z - this.pose.z);
+    s.buffer = b; s.playbackRate.value = rate; f.type = 'lowpass'; f.Q.value = .3; f.frequency.value = this.dull(d, o); g.gain.value = v * (1 - .45 * o); this.put(p, who.x, y, who.z); s.connect(g); g.connect(f); f.connect(p); p.connect(this.bus.voice); const e = { s, g, p, who, y }; T.push(e); s.onended = () => { g.disconnect(); f.disconnect(); p.disconnect(); const i = T.indexOf(e); if (i >= 0) T.splice(i, 1); }; s.start(c.currentTime + at, q.a, q.d); return q.d / rate + at;
+  }
+  // He breaks off
+  quiet(who) { for (const e of this.talk || []) if (e.who === who) { e.g.gain.setTargetAtTime(0, this.c.currentTime, .03); e.s.stop(this.c.currentTime + .15); } }
+  voices(v) { this.talkVol = v; if (this.bus) this.bus.voice.gain.setTargetAtTime(v, this.c.currentTime, .05); }
 
   /* ---------- what the game calls ---------- */
   bell() { this.one(['bell1', 'bell3', 'bell2'][this.bn++ % 3], .55, { bus: 'bike', rate: .98 + this.R() * .04 }); }
@@ -95,7 +119,8 @@ export class Sound {
     if (!this.c || !this.man) return; const c = this.c, w = s.scene || {}, k = Math.abs(s.v || 0), e = this.env, P = this.pose, B = this.bus, N = this.next; this.t += dt; const t = this.t;
     // where the ears are: the camera when given, else x, z, a
     const m = w.eye?.matrixWorld?.elements; if (m) { P.x = m[12]; P.z = m[14]; const l = Math.hypot(m[8], m[10]) || 1; P.fx = -m[8] / l; P.fz = -m[10] / l; } else if (w.x !== undefined) { P.x = w.x; P.z = w.z; P.fx = Math.sin(w.a || 0); P.fz = Math.cos(w.a || 0); } P.h = 1.6;
-    const H = w.hour, hr = typeof H === 'number' ? H : H ? HOUR[H.id || H] ?? 13 : 13, high = Math.max(0, w.h || 0), up = s.fly ? near(high, 60, 420) : 1, night = hr > 21.5 || hr < 5.5 ? 1 : hr > 20 ? (hr - 20) / 1.5 : hr < 7 ? (7 - hr) / 1.5 : 0, day = 1 - night, riding = !s.fly;
+    const H = w.hour, hr = typeof H === 'number' ? H : H ? H.clock ?? HOUR[H.id || H] ?? 13 : 13, high = Math.max(0, w.h || 0), up = s.fly ? near(high, 60, 420) : 1, night = hr > 21.5 || hr < 5.5 ? 1 : hr > 20 ? (hr - 20) / 1.5 : hr < 7 ? (7 - hr) / 1.5 : 0, day = 1 - night, riding = !s.fly;
+    if (this.talk) for (const e of this.talk) this.put(e.p, e.who.x, e.y, e.who.z, c.currentTime);
     this.hour = hr; if (t >= N.look) { N.look = t + .5; this.look(w); }
 
     // — city beds: weights by place and hour, evened so the sum stays about as loud —
@@ -108,11 +133,18 @@ export class Sound {
     const roll = riding && !s.air ? 1 : 0, cob = +(s.cobbles ?? w.cobbles ?? e.cob ?? 0), r = s.rough ? 1 : 0, g = roll * clamp(k / 7); const pr = clamp(.62 + k * .055, .6, 1.45);
     this.loop('asphalt', 'asphalt', B.bike, g * .3 * (1 - r) * (1 - cob * .8), pr); this.loop('cobbles', 'cobbles', B.bike, g * .5 * cob * (1 - r), pr); this.loop('gravel', 'gravel', B.bike, g * .42 * r, pr);
     this.loop('rush', 'rush', B.bike, s.fly ? .1 : Math.min(.55, k * k * .0032), clamp(.75 + k * .035, .75, 1.4), .25); this.loop('skid', 'skid', B.bike, roll * clamp(s.skid || 0) * clamp(k / 3) * .4, .92 + k * .012, .03);
-    const pedal = s.gas > 0 && k > .4 && roll ? 1 : 0; this.loop('chain', 'chain', B.bike, pedal * (.07 + .012 * Math.min(k, 8)), clamp(.6 + k * .07, .6, 1.3), .08);
-    const f = !pedal && riding && k > .7 ? k * 6.4 : 0, F = [[14, 'free1'], [30, 'free2'], [58, 'free3']]; for (let i = 0; i < 3; i++) { const v = f && (i === 0 ? f < 21 : i === 1 ? f >= 21 && f < 42 : f >= 42) ? .2 : 0; this.loop(F[i][1], F[i][1], B.bike, v, f ? clamp(f / F[i][0], .5, 1.5) : 1, .05); }
+    this.hum(s.motor && !s.fly, k, s.gas || 0); const pedal = s.gas > 0 && k > .4 && roll && !s.motor ? 1 : 0; this.loop('chain', 'chain', B.bike, pedal * (.07 + .012 * Math.min(k, 8)), clamp(.6 + k * .07, .6, 1.3), .08);
+    const f = !pedal && riding && k > .7 && !s.motor ? k * 6.4 : 0, F = [[14, 'free1'], [30, 'free2'], [58, 'free3']]; for (let i = 0; i < 3; i++) { const v = f && (i === 0 ? f < 21 : i === 1 ? f >= 21 && f < 42 : f >= 42) ? .2 : 0; this.loop(F[i][1], F[i][1], B.bike, v, f ? clamp(f / F[i][0], .5, 1.5) : 1, .05); }
     if ((s.brake || 0) > .5 && k > 4 && !this.braked) { this.braked = 1; if (this.R() < .45) this.brake(k / 12); } if (!s.brake) this.braked = 0;
 
     this.music?.update(dt, night, high); this.traffic(dt, w.cars, up, k, hr, night); this.life(dt, w, hr, night, up, k);
+  }
+
+  // The electric bike: three soft tones that rise with the wheels, a little louder when pulling. Made only when that bike is ridden, let go when it is left
+  hum(on, k, gas) {
+    const c = this.c, t = c.currentTime; let m = this.mot; if (!on) { if (m) { this.mot = null; m.g.gain.setTargetAtTime(0, t, .08); for (const o of m.o) o.stop(t + .6); setTimeout(() => m.g.disconnect(), 900); } return; }
+    if (!m) { const g = c.createGain(), f = c.createBiquadFilter(); f.type = 'lowpass'; f.Q.value = .5; f.connect(g); g.connect(this.bus.bike); g.gain.value = 0; m = this.mot = { g, f, o: [['triangle', .55], ['sine', .32], ['sawtooth', .07]].map(([type, v]) => { const o = c.createOscillator(), a = c.createGain(); o.type = type; a.gain.value = v; o.connect(a); a.connect(f); o.start(); return o; }) }; }
+    const w = 62 + k * 13; [1, 2.01, 5.98].forEach((r, i) => m.o[i].frequency.setTargetAtTime(w * r, t, .07)); m.f.frequency.setTargetAtTime(320 + k * 55 + gas * 350, t, .1); m.g.gain.setTargetAtTime(clamp(k / 2.5 + gas * .3) * (.045 + .075 * gas), t, .12);
   }
 
   /* ---------- traffic: the six nearest cars get a voice ---------- */

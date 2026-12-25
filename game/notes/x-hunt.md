@@ -1,0 +1,8 @@
+# x-hunt: every generated house against the open map
+- `tools/hunt/`: `extract.py` (cached OSM of 24 Dec), `HUNT=0 node compare.mjs`, `HUNT=0 node gen.mjs` → `site/data/hunt.json` (160 kB, 55 kB gzipped). Read by `hunted()` in world.js before the photographs, so real/*.json always wins. It names houses by number and is ignored if buildings.bin is made anew: run the two again.
+- Rules: canopy, tank, grandstand, tomb, bridge, underground, pulled down, building site → no house. Seen only by a machine and lying in a grave field, pitch, water, street, car park, building ground, or a speck at the kerb or in a park → no house. Use from tags (school, hospital, public, trade, hotel, industry, flats). Height from levels or height when wrong by more than 16 % / 2.2 m.
+- `W.let`: houses with a mapped shop in or at them; buildings.js invents shopfronts only there now.
+- `landmarks/plainthings.js`: stations, open roofs, frames, tanks, stands; one body per km², names of stations are one draw call.
+- `tools/hunt/top60.json`: ranked list of named buildings by main roads, with what each was corrected from. `real/x-hunt.json`: 40 read off photographs.
+**Guessed**: how far a building site has got (the map says only "construction", tag edited since 2025; storeys from the tag or the old height), hoardings, block walls; 65-odd canopies the map has only as a point (14 x 8 m along the road); price poles, colours of small brands; stations of other names say „საწვავი“.
+**Not done**: about 12,000 machine-seen houses near main roads that the map neither confirms nor denies; ground floors of most of the list, where no usable photograph exists.

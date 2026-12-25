@@ -1,0 +1,21 @@
+[
+{"at":[44.789225,41.704878],"k":2,"col":"#9c5b48","h":12.6,"fronts":[[44.78934,41.70501]],"note":"no 6, three storeys of red brick"},
+{"at":[44.78906,41.70498],"k":2,"col":"#bdbcb2","h":13,"fronts":[[44.78914,41.70515]],"note":"no 8, pale grey, three storeys"},
+{"at":[44.788835,41.705095],"k":2,"col":"#a9a693","h":9.6,"fronts":[[44.78894,41.70524]],"note":"no 10, two storeys, arched openings"},
+{"at":[44.78944,41.70442],"k":1,"col":"#a06a55","h":14.5,"shop":0,"note":"brick house up on the terrace"},
+{"at":[44.789325,41.704785],"k":1,"col":"#8d7f6e","h":4.4,"fronts":[[44.78945,41.7048]],"note":"low cafe under the wall"},
+{"at":[44.78982,41.70501],"k":2,"col":"#86857b","h":8.8,"note":"no 7, two storeys"},
+{"at":[44.78956,41.705185],"k":2,"col":"#84888a","h":12.5,"note":"no 9, three storeys, dark grey"},
+{"at":[44.789275,41.70537],"k":2,"col":"#aab0b3","h":9,"note":"no 11, two storeys, pale grey"},
+{"at":[44.789065,41.70551],"k":2,"col":"#c4b596","h":12.6,"note":"no 13, cream, three storeys"},
+{"at":[44.788885,41.70561],"k":2,"col":"#6f665c","h":15.5,"note":"no 15, map says five storeys now"},
+{"at":[44.78875,41.70569],"k":2,"col":"#cdb0a2","h":9,"note":"no 17, pink, two storeys"},
+{"at":[44.788575,41.7058],"k":2,"col":"#77827f","h":9,"note":"no 19, dark grey-green, two storeys"},
+{"at":[44.788205,41.70604],"k":3,"col":"#c49a5c","h":14.5,"note":"no 21, ochre, four storeys"},
+{"at":[44.787798,41.706355],"k":2,"col":"#c9a05e","h":14.5,"note":"no 23, ochre, wide arches"},
+{"at":[44.78746,41.70651],"k":2,"col":"#d8d2c6","h":12.5,"note":"no 25, white with dark red bands"},
+{"at":[44.787225,41.706105],"k":3,"col":"#d9d3c5","h":19.5,"note":"no 20, white stone"},
+{"at":[44.786985,41.706265],"k":3,"col":"#d9d3c5","h":19.5,"note":"no 22"},
+{"at":[44.786755,41.706395],"k":3,"col":"#d9d3c5","h":19.5,"note":"no 24"},
+{"at":[44.787137,41.705205],"k":5,"col":"#9b948a","h":4.5,"shop":0,"note":"low link behind Rooms"}
+]

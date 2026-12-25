@@ -1,0 +1,18 @@
+[
+{"at": [44.77432, 41.72659], "k": 4, "h": 22, "col": "#b06a4c", "shop": 0, "why": "25 Shartava: brick-red block with white balconies, not an old tiled house (photographs of 2018)"},
+{"at": [44.77409, 41.72672], "k": 4, "h": 10.5, "col": "#dcd9d0", "shop": 0, "why": "27 Shartava: white, four storeys above the street"},
+{"at": [44.77399, 41.72692], "k": 4, "h": 13.5, "col": "#b7b3aa", "shop": 0, "why": "foot of the tower at 29 Shartava"},
+{"at": [44.77653, 41.72578], "k": 7, "h": 8.5, "col": "#c8c1b1", "shop": 0, "why": "former upper station of the cable car, two storeys"},
+{"at": [44.77723, 41.72524], "drop": 1, "why": "filling station: built in landmarks/saakadze.js"},
+{"at": [44.77734, 41.72567], "k": 7, "h": 4.6, "col": "#2b3f78", "shop": 0, "why": "one-storey row of car shops with a blue band"},
+{"at": [44.77836, 41.72513], "k": 4, "h": 21, "col": "#dde1e2", "shop": 0},
+{"at": [44.77898, 41.72496], "k": 4, "h": 22, "col": "#4b6377", "shop": 1},
+{"at": [44.77915, 41.72546], "k": 4, "h": 18, "col": "#57514b", "shop": 0},
+{"at": [44.779, 41.7256], "k": 4, "h": 19, "col": "#d8d5cd", "shop": 0},
+{"at": [44.77528, 41.7258], "k": 4, "h": 72, "col": "#d9cfb2", "shop": 0, "why": "City Hall, 22 storeys"},
+{"at": [44.77554, 41.72444], "k": 3, "h": 52, "col": "#cba654", "why": "yellow tower, 16 storeys"},
+{"at": [44.77481, 41.72525], "k": 3, "h": 16.5, "col": "#cfb55e"},
+{"at": [44.77435, 41.72566], "k": 3, "h": 16.5, "col": "#d8d1be"},
+{"at": [44.77502, 41.72645], "k": 3, "h": 45, "col": "#dbd6c7"},
+{"at": [44.7777, 41.72486], "k": 7, "h": 33, "col": "#b3b6b2", "shop": 0, "why": "Technical University, 10 storeys"}
+]

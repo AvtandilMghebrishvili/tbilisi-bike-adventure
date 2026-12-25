@@ -1,0 +1,825 @@
+[
+{
+"n": 1,
+"name": "Megaline",
+"at": [
+44.783267,
+41.729896
+],
+"tags": {
+"building": "retail",
+"shop": "department_store"
+},
+"by": "photo"
+},
+{
+"n": 2,
+"name": "Tbilisi Mall",
+"at": [
+44.772623,
+41.816528
+],
+"tags": {
+"building": "retail",
+"building:levels": "7",
+"shop": "mall"
+},
+"by": "photo"
+},
+{
+"n": 3,
+"name": "Office of FC Tskhumi Sokhumi",
+"at": [
+44.763303,
+41.724566
+],
+"tags": {
+"building": "apartments",
+"building:levels": "13",
+"office": "company"
+},
+"by": "map tags"
+},
+{
+"n": 4,
+"name": "GameLounge",
+"at": [
+44.776969,
+41.715117
+],
+"tags": {
+"building": "apartments",
+"building:levels": "14",
+"amenity": "internet_cafe"
+},
+"by": "map tags"
+},
+{
+"n": 5,
+"name": "History of Tbilisi",
+"at": [
+44.803617,
+41.70749
+],
+"tags": {
+"building": "apartments",
+"tourism": "hotel"
+},
+"by": "map tags"
+},
+{
+"n": 6,
+"name": "Hualing Tbilisi Sea Plaza",
+"at": [
+44.859726,
+41.708523
+],
+"tags": {
+"building": "retail",
+"building:levels": "4",
+"shop": "mall"
+},
+"by": "photo"
+},
+{
+"n": 7,
+"name": "Radisson RED",
+"at": [
+44.800263,
+41.705079
+],
+"tags": {
+"building": "hotel",
+"building:levels": "5",
+"tourism": "hotel"
+},
+"by": "map tags"
+},
+{
+"n": 8,
+"name": "Hilton Garden Inn",
+"at": [
+44.757738,
+41.710816
+],
+"tags": {
+"building": "commercial",
+"tourism": "hotel"
+},
+"by": "photo"
+},
+{
+"n": 9,
+"name": "Irakli Charkviani",
+"at": [
+44.782151,
+41.709797
+],
+"tags": {
+"building": "apartments",
+"building:levels": "10",
+"tourism": "artwork"
+},
+"by": "map tags"
+},
+{
+"n": 10,
+"name": "Hilton Garden Inn Tbilisi Riverview",
+"at": [
+44.824793,
+41.684771
+],
+"tags": {
+"building": "hotel",
+"building:levels": "14",
+"tourism": "hotel"
+},
+"by": "photo"
+},
+{
+"n": 11,
+"name": "Cellfie",
+"at": [
+44.797282,
+41.709042
+],
+"tags": {
+"building": "yes",
+"building:levels": "5",
+"office": "telecommunication"
+},
+"by": "map tags"
+},
+{
+"n": 12,
+"name": "Jo.Ha.Ku. Family Center in Tbilisi",
+"at": [
+44.76764,
+41.701092
+],
+"tags": {
+"building": "apartments",
+"building:levels": "8",
+"amenity": "kindergarten"
+},
+"by": "photo"
+},
+{
+"n": 13,
+"name": "University of Georgia",
+"at": [
+44.77914,
+41.724612
+],
+"tags": {
+"building": "yes",
+"building:levels": "9",
+"amenity": "university"
+},
+"by": "photo"
+},
+{
+"n": 14,
+"name": "Paragraph Tbilisi",
+"at": [
+44.801237,
+41.695122
+],
+"tags": {
+"building": "commercial",
+"building:levels": "12",
+"tourism": "hotel"
+},
+"by": "map tags"
+},
+{
+"n": 15,
+"name": "Novotel",
+"at": [
+44.815887,
+41.694031
+],
+"tags": {
+"building": "hotel",
+"building:levels": "5",
+"tourism": "hotel"
+},
+"by": "photo"
+},
+{
+"n": 16,
+"name": "Sorini",
+"at": [
+44.771129,
+41.725088
+],
+"tags": {
+"building": "apartments",
+"building:levels": "9",
+"amenity": "ice_cream"
+},
+"by": "map tags"
+},
+{
+"n": 17,
+"name": "Ivane Javakhishvili Tbilisi State University, Building 8",
+"at": [
+44.771521,
+41.709475
+],
+"tags": {
+"building": "university",
+"building:levels": "4"
+},
+"by": "photo"
+},
+{
+"n": 18,
+"name": "Afisha",
+"at": [
+44.784296,
+41.707807
+],
+"tags": {
+"building": "hotel",
+"building:levels": "8",
+"tourism": "hotel"
+},
+"by": "map tags"
+},
+{
+"n": 19,
+"name": "Public School #77 named after Grigol Kobakhidze",
+"at": [
+44.819392,
+41.693474
+],
+"tags": {
+"building": "school",
+"building:levels": "5",
+"amenity": "school"
+},
+"by": "map tags"
+},
+{
+"n": 20,
+"name": "Bellino",
+"at": [
+44.760713,
+41.719511
+],
+"tags": {
+"building": "apartments",
+"office": "company"
+},
+"by": "map tags"
+},
+{
+"n": 21,
+"name": "Simple steps",
+"at": [
+44.765235,
+41.72131
+],
+"tags": {
+"building": "apartments",
+"office": "company"
+},
+"by": "photo"
+},
+{
+"n": 22,
+"name": "Silknet",
+"at": [
+44.772777,
+41.722279
+],
+"tags": {
+"building": "residential",
+"building:levels": "9",
+"office": "telecommunication"
+},
+"by": "map tags"
+},
+{
+"n": 23,
+"name": "Holiday Inn",
+"at": [
+44.777697,
+41.719132
+],
+"tags": {
+"building": "yes",
+"building:levels": "20",
+"tourism": "hotel"
+},
+"by": "photo"
+},
+{
+"n": 24,
+"name": "TBC Insurance",
+"at": [
+44.746624,
+41.723851
+],
+"tags": {
+"building": "apartments",
+"building:levels": "16",
+"office": "insurance"
+},
+"by": "map tags"
+},
+{
+"n": 25,
+"name": "Advertising Compan",
+"at": [
+44.781875,
+41.729236
+],
+"tags": {
+"building": "retail",
+"office": "advertising_agency"
+},
+"by": "photo"
+},
+{
+"n": 26,
+"name": "Georgian-American High School",
+"at": [
+44.793407,
+41.73769
+],
+"tags": {
+"building": "school",
+"amenity": "school"
+},
+"by": "photo"
+},
+{
+"n": 27,
+"name": "Tolia",
+"at": [
+44.776534,
+41.723231
+],
+"tags": {
+"building": "apartments",
+"building:levels": "17",
+"amenity": "ice_cream"
+},
+"by": "photo"
+},
+{
+"n": 28,
+"name": "Tbilisi Open University",
+"at": [
+44.741669,
+41.719068
+],
+"tags": {
+"building": "university",
+"building:levels": "8",
+"amenity": "university"
+},
+"by": "map tags"
+},
+{
+"n": 29,
+"name": "AGV Czech Republic Ltd.",
+"at": [
+44.768482,
+41.725566
+],
+"tags": {
+"building": "office",
+"building:levels": "5",
+"office": "yes"
+},
+"by": "map tags"
+},
+{
+"n": 30,
+"name": "Public School #195",
+"at": [
+44.769236,
+41.714724
+],
+"tags": {
+"building": "yes",
+"building:levels": "4",
+"amenity": "school"
+},
+"by": "map tags"
+},
+{
+"n": 31,
+"name": "NG Print",
+"at": [
+44.820242,
+41.689892
+],
+"tags": {
+"building": "apartments",
+"building:levels": "11",
+"office": "advertising_agency"
+},
+"by": "map tags"
+},
+{
+"n": 32,
+"name": "Rodos",
+"at": [
+44.776949,
+41.717491
+],
+"tags": {
+"building": "commercial",
+"building:levels": "7",
+"office": "estate_agent"
+},
+"by": "map tags"
+},
+{
+"n": 33,
+"name": "ქეთის სახლი",
+"at": [
+44.764091,
+41.720395
+],
+"tags": {
+"building": "apartments",
+"building:levels": "9",
+"tourism": "guest_house"
+},
+"by": "map tags"
+},
+{
+"n": 34,
+"name": "Enterprise Georgia",
+"at": [
+44.794941,
+41.708054
+],
+"tags": {
+"building": "yes",
+"building:levels": "4",
+"office": "government"
+},
+"by": "map tags"
+},
+{
+"n": 35,
+"name": "UNHCR",
+"at": [
+44.768788,
+41.726078
+],
+"tags": {
+"building": "office",
+"building:levels": "4",
+"office": "ngo"
+},
+"by": "map tags"
+},
+{
+"n": 36,
+"name": "State Employment Support Agency",
+"at": [
+44.7505,
+41.728402
+],
+"tags": {
+"building": "government",
+"office": "government"
+},
+"by": "map tags"
+},
+{
+"n": 37,
+"name": "Public School #21",
+"at": [
+44.780026,
+41.707444
+],
+"tags": {
+"building": "school",
+"building:levels": "5",
+"amenity": "school"
+},
+"by": "map tags"
+},
+{
+"n": 38,
+"name": "Public School #61",
+"at": [
+44.776605,
+41.717931
+],
+"tags": {
+"building": "school",
+"building:levels": "3",
+"amenity": "school"
+},
+"by": "map tags"
+},
+{
+"n": 39,
+"name": "Socar Energy Georgia",
+"at": [
+44.825292,
+41.684492
+],
+"tags": {
+"building": "yes",
+"office": "company"
+},
+"by": "photo"
+},
+{
+"n": 40,
+"name": "VGcompani",
+"at": [
+44.892955,
+41.671349
+],
+"tags": {
+"building": "industrial",
+"office": "company"
+},
+"by": "map tags"
+},
+{
+"n": 41,
+"name": "Apple Cozy",
+"at": [
+44.783409,
+41.719487
+],
+"tags": {
+"building": "apartments",
+"building:levels": "17",
+"tourism": "hotel"
+},
+"by": "map tags"
+},
+{
+"n": 42,
+"name": "Legalese Georgia",
+"at": [
+44.805827,
+41.710713
+],
+"tags": {
+"building": "apartments",
+"building:levels": "5",
+"office": "lawyer"
+},
+"by": "map tags"
+},
+{
+"n": 43,
+"name": "Holiday Inn Express",
+"at": [
+44.816905,
+41.692209
+],
+"tags": {
+"building": "hotel",
+"building:levels": "6",
+"tourism": "hotel"
+},
+"by": "photo"
+},
+{
+"n": 44,
+"name": "Business Center Atrium",
+"at": [
+44.780411,
+41.725417
+],
+"tags": {
+"building": "office",
+"building:levels": "8"
+},
+"by": "photo"
+},
+{
+"n": 45,
+"name": "Ministry of culture and monument protection of Georgia",
+"at": [
+44.80566,
+41.698034
+],
+"tags": {
+"building": "office",
+"building:levels": "8",
+"office": "government"
+},
+"by": "photo"
+},
+{
+"n": 46,
+"name": "Demas Home Fittings",
+"at": [
+44.801436,
+41.702027
+],
+"tags": {
+"building": "retail",
+"building:levels": "4",
+"shop": "doityourself"
+},
+"by": "map tags"
+},
+{
+"n": 47,
+"name": "Theatre of Music and Drama",
+"at": [
+44.788274,
+41.72072
+],
+"tags": {
+"building": "yes",
+"building:levels": "3",
+"amenity": "theatre"
+},
+"by": "map tags"
+},
+{
+"n": 48,
+"name": "Kindergarten #25",
+"at": [
+44.801143,
+41.727107
+],
+"tags": {
+"building": "kindergarten",
+"amenity": "kindergarten"
+},
+"by": "map tags"
+},
+{
+"n": 49,
+"name": "SVET",
+"at": [
+44.769006,
+41.732748
+],
+"tags": {
+"building": "yes",
+"building:levels": "9",
+"office": "yes"
+},
+"by": "photo"
+},
+{
+"n": 50,
+"name": "Indigo Cars",
+"at": [
+44.820899,
+41.692256
+],
+"tags": {
+"building": "apartments",
+"building:levels": "6",
+"office": "company"
+},
+"by": "map tags"
+},
+{
+"n": 51,
+"name": "Vakhtang Salaridze Concert Hall",
+"at": [
+44.778673,
+41.77073
+],
+"tags": {
+"building": "apartments",
+"building:levels": "22",
+"amenity": "concert_hall"
+},
+"by": "photo"
+},
+{
+"n": 52,
+"name": "Growth",
+"at": [
+44.716082,
+41.72477
+],
+"tags": {
+"building": "apartments",
+"building:levels": "9",
+"tourism": "artwork"
+},
+"by": "map tags"
+},
+{
+"n": 53,
+"name": "Public School #165",
+"at": [
+44.760058,
+41.709601
+],
+"tags": {
+"building": "school",
+"building:levels": "4",
+"amenity": "school"
+},
+"by": "map tags"
+},
+{
+"n": 54,
+"name": "Public School #26",
+"at": [
+44.812722,
+41.708256
+],
+"tags": {
+"building": "school",
+"building:levels": "4",
+"amenity": "school"
+},
+"by": "map tags"
+},
+{
+"n": 55,
+"name": "Green Budapest",
+"at": [
+44.762628,
+41.728762
+],
+"tags": {
+"building": "residential",
+"building:levels": "23"
+},
+"by": "map tags"
+},
+{
+"n": 56,
+"name": "Public School #86",
+"at": [
+44.821523,
+41.70205
+],
+"tags": {
+"building": "school",
+"amenity": "school"
+},
+"by": "map tags"
+},
+{
+"n": 57,
+"name": "Sherlock",
+"at": [
+44.805844,
+41.692247
+],
+"tags": {
+"building": "construction",
+"building:levels": "7",
+"tourism": "hotel"
+},
+"by": "map tags"
+},
+{
+"n": 58,
+"name": "Iliauni Building C",
+"at": [
+44.770901,
+41.708407
+],
+"tags": {
+"building": "university",
+"building:levels": "4"
+},
+"by": "map tags"
+},
+{
+"n": 59,
+"name": "Former Hotel London",
+"at": [
+44.801851,
+41.700258
+],
+"tags": {
+"building": "hotel",
+"building:levels": "4"
+},
+"by": "photo"
+},
+{
+"n": 60,
+"name": "Dadiani Gaming",
+"at": [
+44.800394,
+41.72321
+],
+"tags": {
+"building": "apartments",
+"building:levels": "12",
+"amenity": "internet_cafe"
+},
+"by": "photo"
+}
+]

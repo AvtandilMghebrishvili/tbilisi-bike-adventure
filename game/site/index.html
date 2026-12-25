@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>ბორბალი: თბილისი ველოსიპედით</title>
-<meta name="claude:search" content="Borbali, a 3D bike ride through the whole of Tbilisi in the browser. Fly over the city, click any street to land on a bike, then ride among real streets, houses, hills, bridges and landmarks with traffic and passers-by. Open-world cycling game, city simulator, first-person ride, Georgian and English.">
+<title>თბილისის ველოთავგადასავალი</title>
+<meta name="claude:search" content="Tbilisi Bike Adventure, a 3D bike ride through the whole of Tbilisi in the browser. Fly over the city, click any street to land on a bike, then ride among real streets, houses, hills, bridges and landmarks with traffic and passers-by. Open-world cycling game, city simulator, first-person ride, Georgian and English.">
 <link rel="stylesheet" href="ui.css">
 </head>
 <body data-mode="load" data-menu="">
@@ -18,7 +18,13 @@
 <div id="btns" class="hud r f">
 <button id="b-walk" class="ro" data-label-en="Get off or on" aria-label="ჩამოსვლა ან შეჯდომა"><svg viewBox="0 0 24 24"><use href="#i-walk"/></svg></button>
 <button id="b-bell" class="ro" data-label-en="Bell" aria-label="ზარი"><svg viewBox="0 0 24 24"><use href="#i-bell"/></svg></button>
+<button id="b-view" class="ro" data-label-en="First or third person" aria-label="საიდან უყურებ"><svg viewBox="0 0 24 24"><use href="#i-view"/></svg></button>
+<button id="b-radio" data-label-en="Radio" aria-label="რადიო"><svg viewBox="0 0 24 24"><use href="#i-radio"/></svg></button>
+<button id="b-time" data-label-en="Time of day" aria-label="დღის დრო"><svg viewBox="0 0 24 24"><use href="#i-sun"/></svg></button>
 <button id="b-menu" data-label-en="Menu" aria-label="მენიუ"><svg viewBox="0 0 24 24"><use href="#i-menu"/></svg></button></div>
+<div id="clock" class="hud r f" hidden><div class="ch"><span data-en="Time of day">დღის დრო</span><b id="c-now">16:00</b><button id="c-x" data-label-en="Close" aria-label="დახურვა">×</button></div>
+<input id="c-range" type="range" min="0" max="1438" step="1" aria-label="დღის დრო" data-label-en="Time of day">
+<div class="cq"><button data-t="7.2" data-en="Morning">დილა</button><button data-t="13" data-en="Noon">შუადღე</button><button data-t="19.2" data-en="Evening">საღამო</button><button data-t="22.5" data-en="Night">ღამე</button></div></div>
 <button id="b-brake" class="hud r" data-label-en="Brake" aria-label="მუხრუჭი"><svg viewBox="0 0 24 24"><use href="#i-brake"/></svg></button>
 <div id="thumb" hidden aria-hidden="true"><i></i></div>
 <div id="help" class="hud f"><p id="helptext"></p><button id="b-random" data-en="Surprise me">სადაც მოხვდება</button></div>
@@ -27,20 +33,22 @@
 <div id="card" role="status" aria-live="polite"><i></i><div><small data-en="Found">ნაპოვნია</small><b></b><span></span></div></div>
 
 <section class="page" id="p-main" hidden aria-label="მენიუ"><div class="book"><div class="lace"></div>
-<header><svg class="wheel" viewBox="0 0 100 100"><use href="#i-wheel"/></svg><div><h1 data-en="Borbali">ბორბალი</h1><p id="m-where"></p></div></header>
+<header><svg class="wheel" viewBox="0 0 100 100"><use href="#i-wheel"/></svg><div><h1 data-en="Tbilisi Bike Adventure">თბილისის ველოთავგადასავალი</h1><p id="m-where"></p></div></header>
 <nav>
-<button data-go="ride"><svg viewBox="0 0 24 24"><use href="#i-ride"/></svg><span data-en="Back to the saddle">უნაგირზე დაბრუნება</span></button>
+<button data-go="ride"><svg viewBox="0 0 24 24"><use href="#i-ride"/></svg><span data-en="Back to the saddle">ველოსიპედზე დაბრუნება</span></button>
 <button data-go="fly"><svg viewBox="0 0 24 24"><use href="#i-fly"/></svg><span data-en="Fly over the city">ქალაქის თავზე</span></button>
 <button data-go="map"><svg viewBox="0 0 24 24"><use href="#i-map"/></svg><span data-en="City plan">ქალაქის გეგმა</span></button>
 <button data-go="photo"><svg viewBox="0 0 24 24"><use href="#i-photo"/></svg><span data-en="Take a picture">სურათის გადაღება</span></button>
 <button data-go="finds"><svg viewBox="0 0 24 24"><use href="#i-find"/></svg><span data-en="Finds">აღმოჩენები</span><small id="fc"></small></button>
+<button data-go="garage"><svg viewBox="0 0 24 24"><use href="#i-garage"/></svg><span data-en="Garage">ფარეხი</span></button>
 <button data-go="settings"><svg viewBox="0 0 24 24"><use href="#i-set"/></svg><span data-en="Settings">პარამეტრები</span></button>
 <button data-go="controls"><svg viewBox="0 0 24 24"><use href="#i-keys"/></svg><span data-en="How to ride">როგორ ვიარო</span></button>
 <button data-go="credits"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg><span data-en="Thanks and sources">მადლობა და წყაროები</span></button></nav>
 <footer><div class="langs" id="m-lang"></div><span>© OpenStreetMap contributors</span></footer></div></section>
 
-<section class="page" id="p-finds" hidden><div class="sheet"><button class="x" data-go="back" data-en="Close">დახურვა</button><h2 data-en="Finds">აღმოჩენები</h2><div id="fbar"><i></i></div><p id="fsum"></p><h3 data-en="Around town">ქალაქში</h3><ul id="flist-place" class="flist"></ul><h3 data-en="In the saddle">უნაგირზე</h3><ul id="flist-deed" class="flist"></ul></div></section>
+<section class="page" id="p-finds" hidden><div class="sheet"><button class="x" data-go="back" data-en="Close">დახურვა</button><h2 data-en="Finds">აღმოჩენები</h2><div id="fbar"><i></i></div><p id="fsum"></p><h3 data-en="Around town">ქალაქში</h3><ul id="flist-place" class="flist"></ul><h3 data-en="In the saddle">ველოსიპედით</h3><ul id="flist-deed" class="flist"></ul></div></section>
 <section class="page" id="p-settings" hidden><div class="sheet"><button class="x" data-go="back" data-en="Close">დახურვა</button><h2 data-en="Settings">პარამეტრები</h2><div id="slist"></div></div></section>
+<section class="page" id="p-garage" hidden><div class="sheet"><button class="x" data-go="back" data-en="Close">დახურვა</button><h2 data-en="Garage">ფარეხი</h2><div id="gextra"></div><ul id="glist"></ul></div></section>
 <section class="page" id="p-controls" hidden><div class="sheet"><button class="x" data-go="back" data-en="Close">დახურვა</button><h2 data-en="How to ride">როგორ ვიარო</h2><div id="clist"></div></div></section>
 <section class="page" id="p-credits" hidden><div class="sheet"><button class="x" data-go="back" data-en="Close">დახურვა</button><h2 data-en="Thanks and sources">მადლობა და წყაროები</h2><div id="crlist"></div></div></section>
 
@@ -54,16 +62,20 @@
 <div id="ppad"><button data-m="0,0,-1" aria-label="↑">▲</button><button data-m="-1,0,0" aria-label="←">◀</button><button data-m="1,0,0" aria-label="→">▶</button><button data-m="0,0,1" aria-label="↓">▼</button><button data-m="0,1,0" aria-label="+">＋</button><button data-m="0,-1,0" aria-label="−">－</button></div></section>
 <section class="page" id="p-print" hidden><div class="print"><img id="shot" alt=""><p data-en="To keep it: right-click the picture, or press and hold on a phone, and choose Save image.">შესანახად: სურათზე მარჯვენა ღილაკი, ტელეფონზე ხანგრძლივი დაჭერა, მერე „სურათის შენახვა“.</p><div><button data-go="photo" data-en="Another one">კიდევ ერთი</button><button data-go="close" data-en="Back to the ride">გზაზე დაბრუნება</button></div></div></section>
 
-<div id="cover"><picture><source media="(max-aspect-ratio:1/1)" srcset="cover-tall.jpg"><img src="cover.jpg" alt=""></picture><div class="lace"></div><div class="inner"><h1><span data-en="Borbali">ბორბალი</span></h1><p data-en="All of Tbilisi, on two wheels. Pick any street from the sky and drop into the saddle.">მთელი თბილისი ორ ბორბალზე. აირჩიე ქუჩა ზემოდან და ჩაჯექი უნაგირში.</p><div id="load"><svg viewBox="0 0 100 100" aria-hidden="true"><g id="lspokes"></g></svg><div><b id="pct">0%</b><span id="doing"></span></div></div><div id="start" hidden><button id="b-fly" data-en="See the city from above">ქალაქს ზემოდან შევხედოთ</button><button id="b-ride" data-en="Straight to the street">პირდაპირ ქუჩაში</button></div><div class="langs" id="c-lang"></div></div></div>
+<div id="cover"><picture><source media="(max-aspect-ratio:1/1)" srcset="cover-tall.jpg"><img src="cover.jpg" alt=""></picture><div class="lace"></div><div class="inner"><h1><span data-en="Tbilisi Bike Adventure">თბილისის ველოთავგადასავალი</span></h1><p data-en="All of Tbilisi, on two wheels. Pick any street from the sky and drop into the saddle.">მთელი თბილისი ორ ბორბალზე. აირჩიე ქუჩა ზემოდან და დაჯექი ველოსიპედზე.</p><div id="load"><svg viewBox="0 0 100 100" aria-hidden="true"><g id="lspokes"></g></svg><div><b id="pct">0%</b><span id="doing"></span></div></div><div id="start" hidden><button id="b-fly" data-en="See the city from above">ქალაქს ზემოდან შევხედოთ</button><button id="b-ride" data-en="Straight to the street">პირდაპირ ქუჩაში</button></div><div class="langs" id="c-lang"></div></div></div>
 <div id="note" role="alert" hidden></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <g id="i-wheel" fill="none" stroke="currentColor"><circle cx="50" cy="50" r="44" stroke-width="7"/><circle cx="50" cy="50" r="7" stroke-width="4"/><path stroke-width="2.4" d="M50 6v37M50 57v37M6 50h37M57 50h37M19 19l26 26M55 55l26 26M81 19L55 45M45 55L19 81"/></g>
 <g id="i-menu" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h11M4 17h16"/></g>
+<g id="i-sun" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></g>
+<g id="i-radio" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9h16v11H4zM7 9l10-5"/><circle cx="9" cy="14.5" r="2.6"/><path d="M15 13h2.4M15 16.4h2.4"/></g>
+<g id="i-view" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></g>
 <g id="i-bell" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 16a8 8 0 0 1 16 0zM3 16h18M12 8V5M9 5h6M12 16v3"/></g>
 <g id="i-brake" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M4.500 5.500a10.500 10.500 0 0 0 0 13M19.500 5.500a10.500 10.500 0 0 1 0 13M12 9.500v5"/></g>
 <g id="i-walk" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.4" r="1.9"/><path d="M12.5 9l-1 6 3.5 6M11.5 15L8 21M7.5 12l1.5-3 3.5-.6 2 3 3 1"/></g>
 <g id="i-ride" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="6" cy="16" r="3.8"/><circle cx="18" cy="16" r="3.8"/><path d="M6 16l4-7h5l3 7M10 9l3 7H6M8.500 8h3M15 9l-1-3h3"/></g>
+<g id="i-garage" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 20V9.500l9-5.500 9 5.500V20M7 20v-8.500h10V20M7 14.500h10M7 17.300h10"/></g>
 <g id="i-fly" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M2 13c4-1 6-5 10-1 4-4 6 0 10 1-4 0-6 0-10 4-4-4-6-4-10-4z"/></g>
 <g id="i-map" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></g>
 <g id="i-photo" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.600"/></g>
@@ -73,6 +85,11 @@
 <g id="i-heart" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20C4 14 3 11 3 8.500a4.500 4.500 0 0 1 9-1 4.500 4.500 0 0 1 9 1C21 11 20 14 12 20z"/></g>
 <g id="i-me" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></g>
 </defs></svg>
+<script>
+/* the one file with the game did not come: ask again, a little later each time */
+var lates = 0; function late(s) { var n = document.getElementById('note'); if (++lates > 4) { n.textContent = 'თამაში ვერ ჩამოიტვირთა. შეამოწმე ინტერნეტი და გადატვირთე გვერდი.  The game could not be downloaded. Check the connection and reload the page.'; n.hidden = false; return; } setTimeout(function () { var t = document.createElement('script'); t.type = 'module'; t.src = s.src.split('?')[0] + '?again=' + lates; t.onerror = function () { late(t); }; document.body.appendChild(t); }, 700 * lates); }
+</script>
+<script nomodule>(function () { var n = document.getElementById('note'); n.textContent = 'ეს ბრაუზერი ძალიან ძველია. განაახლე ან სხვა ბრაუზერით სცადე.  This browser is too old. Update it or try another one.'; n.hidden = false; })();</script>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

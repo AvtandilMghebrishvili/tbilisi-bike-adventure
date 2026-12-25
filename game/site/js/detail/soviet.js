@@ -6,6 +6,7 @@ import { W, nearest } from '../world.js';
 import { shared } from '../sky.js';
 import { SMALL } from '../textures.js';
 import { grid, hash } from '../grid.js';
+import { flock } from '../cull.js';
 export const name = 'soviet';
 
 // ---------- surfaces ----------
@@ -99,7 +100,7 @@ const SHAPES = (() => {
 })(), TRI = SHAPES.map(s => s[2].length / 3), N = 18, MAXTRI = 88000, CAP = [8000, 2500, 2200, 260, 2600, 700, 2200], buf = CAP.map(c => new Float32Array(c * N));
 export function init(tex) {
   if (MAT) return; const u = { uBD: { value: blank() }, uBN: { value: blank() }, uCut: { value: new T.Texture() } };
-  ready = Promise.all([sheet(u.uBD.value, 'tex/blocks-d.webp'), sheet(u.uBN.value, 'tex/blocks-n.webp'), new T.TextureLoader().loadAsync('tex/blocks-cut.webp').then(t => { t.colorSpace = T.SRGBColorSpace; t.flipY = false; t.anisotropy = 8; u.uCut.value = t; })]).catch(e => console.error('blocks textures', e));
+  ready = Promise.all([sheet(u.uBD.value, 'tex/blocks-d.webp'), sheet(u.uBN.value, 'tex/blocks-n.webp'), new T.TextureLoader().loadAsync('tex/blocks-cut.webp').then(t => { t.colorSpace = T.SRGBColorSpace; t.flipY = false; t.anisotropy = 8; u.uCut.value = t; })]).then(() => { for (const k of ['uBD', 'uBN']) { const t = u[k].value; t.needsUpdate = true; t.onUpdate = () => { t.image.data = null; t.onUpdate = null; }; } }) /* 34 MB the card has by then */.catch(e => console.error('blocks textures', e));
   const a = solid(u), c = cards(u); MAT = { m: [a, a, a, a, c, c, film(u)], d: depth(u, false), e: depth(u, true) };
 }
 
@@ -136,7 +137,7 @@ export class Kit {
     for (let b = 0; b < 7; b++) { const n = this.n[b]; if (!n) continue; const s = SHAPES[b], g = new T.InstancedBufferGeometry(), ib = new T.InstancedInterleavedBuffer(buf[b].slice(0, n * N), N);
       g.setAttribute('position', new T.BufferAttribute(s[0], 3)); g.setAttribute('normal', new T.BufferAttribute(s[1], 3)); g.setIndex(new T.BufferAttribute(s[2], 1)); let o = 0; for (const [k, c] of [['iP', 3], ['iS', 3], ['iQ', 4], ['iC', 4], ['iM', 4]]) { g.setAttribute(k, new T.InterleavedBufferAttribute(ib, c, o)); o += c; }
       g.instanceCount = n; g.boundingSphere = new T.Sphere(new T.Vector3(0, (this.lo + this.hi) / 2, 0), 175 + (this.hi - this.lo) / 2);
-      const m = new T.Mesh(g, MAT.m[b]); m.position.set(this.ox, 0, this.oz); m.castShadow = b < 6; m.receiveShadow = true; m.customDepthMaterial = b === 4 || b === 5 ? MAT.e : MAT.d; if (b === 6) m.renderOrder = 2; m.updateMatrix(); m.matrixAutoUpdate = false; m.name = 'blocks' + b; group.add(m); }
+      const m = new T.Mesh(g, MAT.m[b]); m.position.set(this.ox, 0, this.oz); m.castShadow = b < 6; m.receiveShadow = true; m.customDepthMaterial = b === 4 || b === 5 ? MAT.e : MAT.d; if (b === 6) m.renderOrder = 2; m.updateMatrix(); m.matrixAutoUpdate = false; m.name = 'blocks' + b; group.add(m); flock(m, 'blocks' + b); }
   }
 }
 
@@ -254,7 +255,7 @@ function mosaic(k, L, H, y0) {
 }
 function gable(k, w, gt) {
   const { h, e, g, lv } = w, L = e.l, H = h.H, fh = g.fh; k.seed(h.seed, e.j, 44); const q = k.r(); if (L < 5 || H < 8 || w.free < 2) return;
-  if (q < .1 && L > 8 && H > 13 && w.free > 6) { mosaic(k, L, H, gt + 2.6); return; }
+  if (q < .1 && L > 8 && H > 13 && w.free > 6 && !W.noMosaic?.(h.i)) { mosaic(k, L, H, gt + 2.6); return; }
   if (q < .38 && H > 12) { const u = L / 2, m = k.r(); for (let f = 1; f < g.floors; f++) k.on(u, f * fh + .1, 1.7, fh - .5, .07, m < .5 ? CON[1] : WHITE, m < .5 ? M.lattice : M.glaze, m < .5 ? .28 : 6, m < .5 ? .5 : 7, 0); for (const s of [-1, 1]) k.on(u + s * 1, H / 2 + fh / 2, .26, H - fh, .16, k.of(CON), M.concrete, 0, .8); }
   const n = L > 9 ? 2 : 1, bw = L / n, mid = q < .38;
   for (let f = 0; f < g.floors; f++) for (let i = 0; i < n; i++) { k.seed(h.seed, e.j * 64 + i, f + 500); const a = k.r(), u = (i + .5) * bw, y = f * fh; if (a < .3 && f && !mid) { const m = k.r(); k.on(u, y + fh / 2, bw - .06, fh - .04, .09, m < .45 ? k.of(SID) : m < .7 ? k.of(PAINT) : WHITE, m < .3 ? M.siding : m < .4 ? M.corr : M.plaster, 0, .75); }

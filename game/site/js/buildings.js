@@ -1,4 +1,4 @@
-import { cover, PATIENT } from './textures.js';
+import { cover, PATIENT, lattice, latticeGLSL } from './textures.js';
 import * as T from '../lib/three.module.js';
 import { W, TS, nearest } from './world.js';
 import { shared } from './sky.js';
@@ -18,7 +18,8 @@ const LOW = { 0: 1, 1: 1, 5: 1 };
 // Map colours such as pure red or white are notes, not paint: pull them towards what weathered paint looks like
 const tame = (h, s = .55) => { const c = C(h), o = c.getHSL({}); const cold = o.h > .33 && o.h < .85; return c.setHSL(o.h, Math.min(o.s * s * (cold ? .4 : .85), cold ? .14 : .38), Math.min(.82, Math.max(.42, o.l * .7 + .22))); };
 const tameRoof = h => { const c = C(h), o = c.getHSL({}); return c.setHSL(o.h, Math.min(o.s * .6, .4), Math.min(.6, Math.max(.24, o.l * .6 + .12))); };
-const wallOf = (k, seed, col) => { const c = col >= 0 ? tame(col) : PAL[k][seed % PAL[k].length].clone(), l = .82 + .16 * hash(seed, 1, 5); return c.multiplyScalar(l); };   // weathered paint is darker than a paint chart
+const SEEN = 1 << 24; // set by real() in world.js: this colour was read off a street photograph and is shown as it is
+const wallOf = (k, seed, col) => { if (col & SEEN && col > 0) return C(col & 0xffffff).multiplyScalar(.9 + .1 * hash(seed, 1, 5)); const c = col >= 0 ? tame(col) : PAL[k][seed % PAL[k].length].clone(), l = .82 + .16 * hash(seed, 1, 5); return c.multiplyScalar(l); };   // weathered paint is darker than a paint chart
 const roofOf = (rk, seed, col) => { if (col >= 0) return tameRoof(col); const p = rk === 21 ? ROOF.tile : rk === 22 ? ROOF.tin : ROOF.flat; return p[(seed >> 4) % p.length]; };
 const roofK = (k, s) => k === 1 ? (s % 3 ? 21 : 22) : k === 0 ? (s % 5 < 2 ? 21 : 22) : k === 5 ? (s % 3 ? 22 : 20) : k === 2 ? (s % 2 ? 22 : 20) : k === 6 ? 22 : 20;
 export const wallColor = i => wallOf(W.b.kind[i], W.b.seed[i], W.b.col[i]);
@@ -30,6 +31,8 @@ const PAR = .7, flatTop = k => k !== 5 && k !== 6;
    far: an instanced box per house, iA place and size, iB turn, top, bottom, ground, iC kind + 32×top form, seed, colour, roof kind, iD roof colour.
    Openings come from grid.js, the same rules the detail modules use. Wall space: x to the right, y up, z out. */
 
+// h2 of the shader at whole numbers
+const lat2 = (x, y) => { const f = v => v - Math.floor(v); let a = f(x * .1031), b = f(y * .1031), c = a; const d = a * (b + 33.33) + b * (c + 33.33) + c * (a + 33.33); a += d; b += d; c += d; return f((a + b) * c); };
 const wallGLSL = `
 precision highp sampler2DArray;
 varying vec2 vF; varying vec3 vW; flat varying vec4 vI,vA,vB,vC,vG; flat varying vec3 vTint;
@@ -39,7 +42,7 @@ ${gridFrag}
 const vec3 OWN[16]=vec3[16](${OWN.map(c => `vec3(${c.map(v => v.toFixed(3)).join(',')})`).join(',')});
 const float SC[16]=float[16](${SCALE.map(v => v.toFixed(3)).join(',')});
 float h2(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
-float vn(vec2 p){ vec2 i=floor(p),f=p-i; f*=f*(3.-2.*f); return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+1.),f.x),f.y); }
+${latticeGLSL('uNoise')}
 // exact share of a pixel w wide that lies within h of c: edges stay calm at any distance
 float cov(float x,float c,float h,float w){ return clamp((min(c+h,x+.5*w)-max(c-h,x-.5*w))/w,0.,1.); }
 float bx(vec2 q,vec2 c,vec2 h,vec2 w){ return cov(q.x,c.x,h.x,w.x)*cov(q.y,c.y,h.y,w.y); }
@@ -68,10 +71,11 @@ vec3 goods(vec2 h,float r,float px){ float row=floor(h.y/.42), y=fract(h.y/.42),
 vec3 room(vec2 q,vec2 S,float D,vec3 d,float r,float r2,int kind,vec3 lamp,vec3 day,float px){
   d.xy+=step(abs(d.xy),vec2(1e-4))*1e-4; vec2 t2=(step(0.,d.xy)*S-q)/d.xy; float t=min(min(t2.x,t2.y),D); vec3 h=vec3(q+d.xy*t,t), a; float hu=fract(r*17.3), sh=1.;
   vec3 paper=mix(mix(vec3(.62,.55,.44),vec3(.50,.55,.50),step(.4,hu)),mix(vec3(.66,.62,.56),vec3(.55,.40,.33),step(.85,hu)),step(.6,hu)); if(kind==5) paper=vec3(.62,.62,.6);
-  if(t>=D){ a=paper; if(kind==6&&h.y<2.25) a=goods(h.xy,r,px); }
-  else if(t2.x<t2.y){ a=paper*.86; if(kind==6&&h.y<2.25&&h.z>.7) a=goods(h.zy,r+.3,px); }
+  vec3 g3=vec3(0.); if(t>=D){ a=paper; if(kind==6&&h.y<2.25) g3=vec3(h.xy,1.); }
+  else if(t2.x<t2.y){ a=paper*.86; if(kind==6&&h.y<2.25&&h.z>.7) g3=vec3(h.zy,1.3); }
   else if(d.y>0.){ a=vec3(.8,.79,.76); if(kind>=5){ vec2 c=abs(fract(h.xz*vec2(.55,.42))-.5); sh=1.+3.*step(max(c.x,c.y*.5),.12)*step(.01,lamp.r); } }
   else a=mix(vec3(.30,.18,.10),vec3(.40,.27,.17),h2(vec2(floor(h.x*7.),floor(r*50.))))*(kind>=5?1.2:1.);
+  if(g3.z>0.) a=goods(g3.xy,r+g3.z-1.,px); // one call: a compiler writes the function out at each
   float ld=clamp(log2(px*110.),0.,3.5);
   if(kind!=5){ float zf=D*(kind==6?.55:.86); vec2 P=q+d.xy*zf; float w=(P.x-S.x*.5)/2.8+.5; if(t>zf&&w>0.&&w<1.&&P.y<2.8&&P.y>0.){ float c=floor(fract(r2*29.7)*8.); vec4 f=pic(vec2(mod(c,4.),floor(c*.25)),vec2(w,P.y/2.8),ld); a=mix(a,f.rgb,f.a); if(f.a>.5) h=vec3(P,zf); } }
   else if(d.y<0.&&q.y+d.y*1.6<1.){ vec2 P=q+d.xy*2.2; float dk=step(P.y,.75+.35*step(.55,h2(vec2(floor(P.x*1.3),r*40.)))*step(abs(fract(P.x*1.3)-.5),.24)); if(t>2.2&&P.y>0.) a=mix(a,vec3(.16,.15,.145),dk); }
@@ -170,6 +174,7 @@ void walls(inout vec3 col,float sd,float px){
     // rooms, curtains, plants
     vec3 cr=vec3(.035,.04,.045)*day*3.+lamp*.30; if(o.t==5) cr=mix(cr,vec3(.03,.045,.055)*day*2.,.5);
     float ph=hs(bi*7+int(pane.x)+16,fi*3+int(pane.y),es); bool open_=o.t==1&&o.r2>.86&&pane.x<.5&&pane.y<.5&&px<.08&&uNight<.95;
+    #ifndef FARWALLS // only seen from more than two tiles away: nobody looks into those rooms, and Direct3D compiles a third less
     if(fw>0.){ vec3 d=vec3(-V.xy/V.z,1.); int kd=o.t==5?5:o.t==6?6:1; float bot=o.t==6?-o.h.y-.2:float(fi)*fh-o.c.y; vec2 S=vec2(b,o.t==6?max(o.h.y*2.+.5,2.7):fh-.15); vec2 rq=vec2(q2.x+S.x*.5,q2.y-bot); float D=kd==6?4.5:kd==5?6.:3.2+1.5*o.r; rq=clamp(rq,vec2(.01),S-.01);
       vec3 rc=room(rq,S,D,d,o.r,o.r2,kd,lamp,day*(kd==6?1.1:.75),px);
       if(kd==1){ vec2 cp=q2+d.xy*.10; float ct=fract(o.r*41.7+.13), a=0., x=abs(cp.x)/o.h.x; vec3 cc=mix(vec3(.62,.58,.50),mix(vec3(.40,.16,.12),mix(vec3(.24,.32,.30),vec3(.56,.44,.26),step(.5,fract(ct*31.))),step(.3,fract(ct*17.))),step(.55,fract(ct*53.))); float fo=mix(.55,.5+.5*sin(cp.x*(26.+20.*o.r2)+3.*sin(cp.x*9.+o.r*9.)+1.7*sin(cp.x*23.+o.r*40.)),smoothstep(.09,.02,px)*.8), tr=.35;
@@ -178,6 +183,7 @@ void walls(inout vec3 col,float sd,float px){
         if(ct>.86&&o.t==1){ vec2 P=vec2((cp.x-(o.r2-.5)*o.h.x)/.62+.5,(cp.y+o.h.y-.03)/.62); if(P.x>0.&&P.x<1.&&P.y>0.&&P.y<1.){ vec4 f=pic(vec2(step(.93,ct),2.),P,clamp(log2(px*420.),0.,4.)); rc=mix(rc,f.rgb*(day*.8+sunc*.10*sun+lamp*.35),f.a); } } }
       if(kd==5&&pane.y>4.) rc=vec3(.05,.065,.075)*day*2.;
       cr=mix(cr,rc,fw); }
+    #endif
     // mirror picture: every pane leans a little differently
     vec3 gn=normalize(vec3((ph-.5)*.035+(vn(q2*1.6+ph*9.)-.5)*(k==4?.005:.012),(fract(ph*13.)-.5)*.03+(vn(q2*1.5+ph*5.)-.5)*(k==4?.005:.012),1.)); vec3 r=reflect(-V,gn), rc2; float hi=across(p,r,k==4?26.:13.,day*2.2,sunc,rc2); float f0g=o.t==5?.20:.085, F=f0g+(1.-f0g)*pow(1.-clamp(dot(V,gn),0.,1.),5.); if(open_){ gl*=1.; F*=.05; cr*=1.25; }
     F=min(F,.92); em=cr*(1.-F)*(o.t==5?vec3(.55,.68,.70):vec3(.93,.96,.95))+rc2*hi*F; gOcc=1.-hi*.97; if(open_) gOcc=.05; gF0=f0g; iN=mix(iN,gn,gl); }
@@ -196,7 +202,7 @@ export function facade(tex, far) {
   const m = new T.MeshStandardMaterial({ vertexColors: !far, roughness: .9 }); m.shadowSide = T.FrontSide;
   const st = facade.st ||= Object.assign(new T.DataTexture(styleData(), 5, 32, T.RGBAFormat, T.FloatType), { needsUpdate: true });
   m.onBeforeCompile = s => {
-    Object.assign(s.uniforms, shared, { uTex: { value: tex.wall }, uNor: { value: tex.wallN }, uRooms: { value: tex.rooms }, uS: { value: st } });
+    Object.assign(s.uniforms, shared, { uTex: { value: tex.wall }, uNor: { value: tex.wallN }, uRooms: { value: tex.rooms }, uNoise: facade.noise ||= { value: lattice(lat2) }, uS: { value: st } });
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
       ${far ? `attribute vec4 iA,iB,iC,iD; vec3 lin(vec3 c){ return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(.04045,c)); } vec3 unpackC(float f){ return vec3(floor(f/65536.),mod(floor(f/256.),256.),mod(f,256.))/255.; } ${farGLSL}` : 'attribute vec2 aF; attribute vec4 aI,aG;'}
       varying vec2 vF; varying vec3 vW; flat varying vec4 vI,vA,vB,vC,vG; flat varying vec3 vTint; ${gridVert}`)
@@ -206,7 +212,7 @@ export function facade(tex, far) {
         int j=sx?(normal.x>0.?1:3):(normal.z>0.?0:2), seed=int(iC.y*65536.+.5), k=min(int(kd+.5),7); bool gab=len<15.&&len<.62*max(iA.z,iA.w)&&hs(seed,j,77)<GAB[k];
         vTint=fR?iD.rgb:lin(unpackC(iC.z)); vI=vec4(fR?iC.w:kd,iC.y,len,H); gridWall(k,seed,j,len,H,gab?2:0,vA,vB,vC); float g=iB.z>.5?iB.z:0.; vG=vec4(g,g,-1.,1000.); vW=transformed;` : `#include <begin_vertex>
         vF=aF; vW=position; vTint=vec3(1.); vI=aI; vA=vB=vC=vG=vec4(0.); if(aI.x<19.5){ int e=int(aG.z+.5), rp=int(aG.w+.5)/64; gridWall(int(aI.x+.5),int(aI.y*65536.+.5),e%16,aI.z,aI.w,e/16,vA,vB,vC); vG=vec4(aG.xy,float(int(aG.w+.5)%64)-1.,rp==0?1000.:float(rp)); }`);
-    s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_pars_fragment>', `#include <lights_physical_pars_fragment>\n${wallGLSL}`)
+    s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_pars_fragment>', `#include <lights_physical_pars_fragment>\n${far ? '#define FARWALLS\n' : ''}${wallGLSL}`)
       .replace('#include <map_fragment>', `
       ${far ? 'diffuseColor.rgb=vTint;' : ''} gE=vec3(0.); gRefl=vec3(0.); gRo=.9; gMet=0.; gAO=1.; gGl=0.; gF0=.04; gOcc=1.; gN=vec3(0.,0.,1.);
       gx=dFdx(vF); gy=dFdy(vF); pw=max(vec2(length(vec2(gx.x,gy.x)),length(vec2(gx.y,gy.y))),1e-4);
@@ -238,12 +244,13 @@ function* shell(list, mat, street) {
     // same turn for every outline: u runs left to right for somebody outside
     let ar = 0; for (let j = 0; j < m; j++) { const a = O[j], b = O[(j + 1) % m]; ar += a[0] * b[1] - b[0] * a[1]; } if (ar > 0) O = O.slice().reverse();
     const E = O.map((a, j) => { const b = O[(j + 1) % m], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1; return { a, b, l, nx: -dz / l, nz: dx / l }; });
-    const mine = h.shops || [];
+    const known = street && !h.flat ? W.real?.get(h.i) : null, told = known && (known.shop !== undefined || known.fronts), mine = told ? [] : h.shops || [], seen = !W.let || W.let.has(h.i) || mine.length; // no shopfront is invented where no map knows a shop
+    if (told) { let on = []; if (known.fronts) on = known.fronts.map(([x, z]) => E.reduce((b, e) => { const t = Math.max(0, Math.min(1, ((x - e.a[0]) * (e.b[0] - e.a[0]) + (z - e.a[1]) * (e.b[1] - e.a[1])) / (e.l * e.l))), d = Math.hypot(e.a[0] + (e.b[0] - e.a[0]) * t - x, e.a[1] + (e.b[1] - e.a[1]) * t - z); return e.l > 3.6 && d < b.d ? { e, d } : b; }, { d: 40 }).e).filter(Boolean); else if (known.shop) on = E.filter(e => { if (e.l < 4) return false; const x = (e.a[0] + e.b[0]) / 2, z = (e.a[1] + e.b[1]) / 2, r = street(x + e.nx * 3, z + e.nz * 3, 27); return r && (r.d < 20 || r.d - r.e.w / 2 < 16) && r.e.c < 8 && (r.dx * e.nz - r.dz * e.nx) ** 2 > .6 && (r.x - x) * e.nx + (r.z - z) * e.nz > 0; }); for (const e of on) e.shop = 1; const S = h.shops || []; let q = 0; for (const e of on) { const n = Math.max(1, Math.floor(e.l / 6.5)); for (let j = 0; j < n && q < S.length; j++, q++) { const t = (j + .5) / n; signs.push({ x: e.a[0] + (e.b[0] - e.a[0]) * t, z: e.a[1] + (e.b[1] - e.a[1]) * t, y: y + 3.05, nx: e.nx, nz: e.nz, w: Math.min(e.l / n - .5, 6), t: S[q][2], s: seed + j * 7 + q }); } } }
     if (mine.length) { const cand = E.filter(e => e.l > 3.6).map(e => { const x = (e.a[0] + e.b[0]) / 2 + e.nx * 4, z = (e.a[1] + e.b[1]) / 2 + e.nz * 4, r = street(x, z); return { e, r, s: r ? r.d - Math.min(e.l, 20) * .25 : 99 }; }).filter(c => c.r && (c.r.dx * c.e.nz - c.r.dz * c.e.nx) ** 2 > .4).sort((a, b) => a.s - b.s); let q = 0; for (const c of cand) { if (q >= mine.length) break; c.e.shop = 1; const n = Math.max(1, Math.floor(c.e.l / 6.5)); for (let j = 0; j < n && q < mine.length; j++, q++) { const t = (j + .5) / n; signs.push({ x: c.e.a[0] + (c.e.b[0] - c.e.a[0]) * t, z: c.e.a[1] + (c.e.b[1] - c.e.a[1]) * t, y: y + 3.05, nx: c.e.nx, nz: c.e.nz, w: Math.min(c.e.l / n - .5, 6), t: mine[q][2], s: seed + j * 7 + q }); } } }
     // Ground floors at a street corner are let on both sides: the front goes round it, also where the map names no shop
-    if (street && !h.flat && k < 3 && mh < .5 && H > 2.8 && W.b.w[h.i] < 60) for (let j = 0; j < m; j++) { let i = (j + 1) % m; if (E[i].l < 4) i = (i + 1) % m; /* over a cut corner */ const a = E[j], b = E[i]; if (a.l < 4 || b.l < 4 || a === b || a.shop && b.shop || Math.abs(a.nx * b.nx + a.nz * b.nz) > .55 || a.nx * b.nz - a.nz * b.nx > 0) continue; const r = street(a.b[0] + a.nx * 2 + b.nx * 2, a.b[1] + a.nz * 2 + b.nz * 2, 12); if (!r || !a.shop && !b.shop && (r.e.c > 6 || seed % 100 > 62)) continue; for (const e of [a, b]) { if (e.shop || e.l > 27) continue; const q = street((e.a[0] + e.b[0]) / 2 + e.nx * 3, (e.a[1] + e.b[1]) / 2 + e.nz * 3, 11); if (q && (q.dx * e.nz - q.dz * e.nx) ** 2 > .5 && q.d + 3 > q.e.w / 2 + .7) e.shop = 1; } }
+    if (!told && street && !h.flat && seen && k < 3 && mh < .5 && H > 2.8 && W.b.w[h.i] < 60) for (let j = 0; j < m; j++) { let i = (j + 1) % m; if (E[i].l < 4) i = (i + 1) % m; /* over a cut corner */ const a = E[j], b = E[i]; if (a.l < 4 || b.l < 4 || a === b || a.shop && b.shop || Math.abs(a.nx * b.nx + a.nz * b.nz) > .55 || a.nx * b.nz - a.nz * b.nx > 0) continue; const r = street(a.b[0] + a.nx * 2 + b.nx * 2, a.b[1] + a.nz * 2 + b.nz * 2, 12); if (!r || !a.shop && !b.shop && (r.e.c > 6 || seed % 100 > 62)) continue; for (const e of [a, b]) { if (e.shop || e.l > 27) continue; const q = street((e.a[0] + e.b[0]) / 2 + e.nx * 3, (e.a[1] + e.b[1]) / 2 + e.nz * 3, 11); if (q && (q.dx * e.nz - q.dz * e.nx) ** 2 > .5 && q.d + 3 > q.e.w / 2 + .7) e.shop = 1; } }
     // On the shopping streets nearly every ground floor is let: no dead fronts between the shops the map happens to name
-    if (street && !h.flat && k !== 4 && k !== 5 && k !== 6 && mh < .5 && H > 4 && W.b.w[h.i] < 90) for (const e of E) { if (e.shop || e.l < 5.5) continue; const x = (e.a[0] + e.b[0]) / 2, z = (e.a[1] + e.b[1]) / 2, r = street(x + e.nx * 3, z + e.nz * 3, 17); if (r && busy(r.e.n) && (r.dx * e.nz - r.dz * e.nx) ** 2 > .8 && (r.x - x) * e.nx + (r.z - z) * e.nz > 0 && hash(seed, 31, 8) < (k === 3 ? .6 : k === 7 ? .7 : .88)) e.shop = 1; }
+    if (!told && street && !h.flat && seen && k !== 4 && k !== 5 && k !== 6 && mh < .5 && H > 4 && W.b.w[h.i] < 90) for (const e of E) { if (e.shop || e.l < 5.5) continue; const x = (e.a[0] + e.b[0]) / 2, z = (e.a[1] + e.b[1]) / 2, r = street(x + e.nx * 3, z + e.nz * 3, 17); if (r && busy(r.e.n) && (r.dx * e.nz - r.dz * e.nx) ** 2 > .8 && (r.x - x) * e.nx + (r.z - z) * e.nz > 0 && hash(seed, 31, 8) < (k === 3 ? .6 : k === 7 ? .7 : .88)) e.shop = 1; }
     // A wall that looks straight at a street has windows, however short it is
     if (street && !h.flat && k < 3 && mh < .5) for (const e of E) { if (e.shop || e.l < 4 || e.l > 15) continue; const x = (e.a[0] + e.b[0]) / 2, z = (e.a[1] + e.b[1]) / 2, r = street(x + e.nx * 2, z + e.nz * 2, 13); if (r && r.e.c < 8 && (r.dx * e.nz - r.dz * e.nx) ** 2 > .8 && (r.x - x) * e.nx + (r.z - z) * e.nz > 0) e.open = 1; }
     const rec = { i: h.i, k, y, H, par, top, bot, E, O, sd, seed, wc, rk, rc, pitched, lo, mh };
@@ -301,7 +308,7 @@ export class Buildings {
     // every house by tile, big before small; cull.js copies those in view into one mesh, and others for the sun
     const n = W.bFirst[W.TX * W.TZ], ord = new Uint32Array(n), first = new Uint32Array(W.TX * W.TZ + 1); let o = 0; for (let t = 0; t < W.TX * W.TZ; t++) { first[t] = o; const a = o; for (let b = W.bFirst[t]; b < W.bFirst[t + 1]; b++) if (B.kind[b] !== 8) ord[o++] = b; ord.subarray(a, o).sort((a, b) => B.w[b] * B.d[b] - B.w[a] * B.d[a]); } first[W.TX * W.TZ] = o;
     const L = Array.from(ord.subarray(0, o), b => { const r = this.rec(b); r.rc = farColor(b); return r; }), size = Float32Array.from(L, h => Math.max(Math.sqrt(h.w * h.d), h.H * .8)); for (let t = 0; t < W.TX * W.TZ; t++) for (let i = first[t + 1] - 2; i >= first[t]; i--) if (size[i] < size[i + 1]) size[i] = size[i + 1];
-    this.pack = new cull.Pack(box, boxes(L, box, null), first, size, i => [L[i].y - 5, L[i].y + L[i].H + 5], mat, dep, { cast: true, skip: t => W.flags[t] > 0 }); this.far = this.pack.g; this.far.name = 'farwalls'; cull.start(scene);
+    this.pack = new cull.Pack(box, boxes(L, box, null), first, size, i => [L[i].y - 5, L[i].y + L[i].H + 5], mat, dep, { cast: true, skip: t => W.flags[t] > 0 }); L.length = 0; /* 85,000 records nobody asks for again */ this.far = this.pack.g; this.far.name = 'farwalls'; cull.start(scene);
     scene.add(this.far); this.shops = new Map(); for (const s of W.city.shops) { const t = Math.floor((s[1] - W.Z0) / TS) * W.TX + Math.floor((s[0] - W.X0) / TS); (this.shops.get(t) || this.shops.set(t, []).get(t)).push(s); }
   }
   rec(i) { const B = W.b, k = B.kind[i], seed = B.seed[i], rk = roofK(k, seed); return { i, k, seed, y: B.y[i], H: B.h[i], mh: B.mh[i], x: B.x[i], z: B.z[i], w: B.w[i], d: B.d[i], a: B.a[i], fill: B.fill[i], fm: form(k, seed, B.w[i], B.d[i], B.h[i], B.roof[i]), rk, wc: wallOf(k, seed, B.col[i]), rc: roofOf(rk, seed, B.roof[i]) }; }

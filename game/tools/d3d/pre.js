@@ -1,0 +1,3 @@
+const P = WebGL2RenderingContext.prototype, c = P.compileShader, l = P.linkProgram; window.__S = []; window.__P = [];
+P.compileShader = function (s) { window.__S.push(s); window.__g = this; return c.call(this, s); }; P.linkProgram = function (p) { window.__P.push(p); return l.call(this, p); };
+window.__find = re => { const g = window.__g, x = g.getExtension('WEBGL_debug_shaders'), R = new RegExp(re), out = []; window.__S.forEach((s, i) => { let t = ''; try { t = x.getTranslatedShaderSource(s) || ''; } catch { } const m = R.exec(t); if (m) { const L = g.getShaderSource(s).split('\n'); out.push([i, t.slice(Math.max(0, m.index - 200), m.index + 500), (g.getShaderSource(s).match(/SHADER_NAME \w+/) || [])[0]]); } }); return out; };

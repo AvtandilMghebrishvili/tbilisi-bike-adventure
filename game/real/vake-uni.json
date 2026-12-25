@@ -1,0 +1,212 @@
+[
+{
+"at": [
+44.749854,
+41.712039
+],
+"k": 7,
+"col": "#dcbc66",
+"h": 17.5,
+"shop": 0,
+"why": "E: yellow plaster, arcade of round windows in the top storey, no shops (street photos 2017-18)"
+},
+{
+"at": [
+44.748627,
+41.711849
+],
+"k": 7,
+"col": "#e2dfd6",
+"h": 15.5,
+"shop": 0,
+"why": "F: white, grey stone foot, no shops (2024)"
+},
+{
+"at": [
+44.747677,
+41.712444
+],
+"k": 7,
+"col": "#b4b795",
+"h": 11.6,
+"shop": 0,
+"why": "old institute, pale green plaster behind pines (2024)"
+},
+{
+"at": [
+44.750913,
+41.712174
+],
+"k": 2,
+"col": "#d8c48c",
+"h": 18.5,
+"fronts": [
+[
+44.750372,
+41.71194
+],
+[
+44.750552,
+41.711958
+]
+],
+"why": "Chavchavadze 43: five yellow storeys on a stone foot"
+},
+{
+"at": [
+44.751057,
+41.712741
+],
+"k": 2,
+"col": "#d3bd84",
+"h": 16.5,
+"fronts": [
+[
+44.751106,
+41.712642
+],
+[
+44.751021,
+41.712678
+],
+[
+44.750877,
+41.712723
+]
+],
+"why": "Tamarashvili 1-9: yellow plaster, balconies; shops where the map has them"
+},
+{
+"at": [
+44.750576,
+41.712921
+],
+"k": 2,
+"col": "#d3bd84",
+"h": 16.5,
+"fronts": [
+[
+44.750648,
+41.712813
+]
+],
+"why": "Tamarashvili 1-9: yellow plaster, balconies; shops where the map has them"
+},
+{
+"at": [
+44.750191,
+41.713074
+],
+"k": 2,
+"col": "#d3bd84",
+"h": 16.5,
+"fronts": [
+[
+44.749891,
+41.713146
+]
+],
+"why": "Tamarashvili 1-9: yellow plaster, balconies; shops where the map has them"
+},
+{
+"at": [
+44.74971,
+41.713281
+],
+"k": 2,
+"col": "#d3bd84",
+"h": 17.5,
+"fronts": [
+[
+44.749626,
+41.713254
+]
+],
+"why": "Tamarashvili 1-9: yellow plaster, balconies; shops where the map has them"
+},
+{
+"at": [
+44.749337,
+41.713479
+],
+"k": 2,
+"col": "#d3bd84",
+"h": 17.5,
+"fronts": [
+[
+44.749241,
+41.713434
+]
+],
+"why": "Tamarashvili 1-9: yellow plaster, balconies; shops where the map has them"
+},
+{
+"at": [
+44.749048,
+41.712876
+],
+"k": 3,
+"col": "#d6cfbf",
+"h": 42,
+"fronts": [
+[
+44.749085,
+41.712939
+]
+],
+"why": "H: cream, stepped, 14 storeys"
+},
+{
+"at": [
+44.749385,
+41.712921
+],
+"k": 3,
+"col": "#d6cfbf",
+"h": 33.4,
+"fronts": [
+[
+44.749241,
+41.712984
+],
+[
+44.749349,
+41.712993
+]
+],
+"why": "4a"
+},
+{
+"at": [
+44.749734,
+41.712822
+],
+"k": 3,
+"col": "#d6cfbf",
+"h": 33.4,
+"shop": 0,
+"why": "4a"
+},
+{
+"at": [
+44.746654,
+41.711246
+],
+"k": 7,
+"col": "#ecebe6",
+"h": 4.6,
+"shop": 0,
+"why": "white pavilion by the stadium gate"
+},
+{
+"at": [
+44.747268,
+41.7113
+],
+"k": 7,
+"col": "#ecebe6",
+"h": 4.6,
+"shop": 0,
+"why": "white pavilion by the stadium gate"
+}
+]

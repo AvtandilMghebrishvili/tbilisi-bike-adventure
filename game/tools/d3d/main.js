@@ -1,0 +1,7 @@
+const { app, BrowserWindow } = require('electron'); const fs = require('fs'); const log = s => fs.appendFileSync('Z:\\tmp\\we\\log.txt', s + '\n');
+app.commandLine.appendSwitch('ignore-gpu-blocklist'); app.commandLine.appendSwitch('enable-logging','file'); app.commandLine.appendSwitch('log-file','Z:\\tmp\\we\\chrome.log');
+if (process.env.EXTRA) for (const s of process.env.EXTRA.split(' ')) { const [a, b] = s.split('='); app.commandLine.appendSwitch(a, b); }
+app.on('child-process-gone', (e, d) => log('GONE ' + JSON.stringify(d)));
+app.whenReady().then(async () => { log('ready  ' + process.versions.chrome); const w = new BrowserWindow(JSON.parse(process.env.WIN || '{}')); const t0 = Date.now();
+  w.webContents.on('console-message', (e, l, m) => log('C ' + String(m).slice(0, 300))); w.webContents.on('render-process-gone', (e, d) => log('RGONE ' + JSON.stringify(d)));
+  for (const k of ['did-start-loading','did-finish-load','did-fail-load','dom-ready']) w.webContents.on(k, (...a) => log(k + ' ' + a.slice(1).join(' '))); log('win'); w.loadURL(process.env.URL2).catch(e => log('L ' + e.message)); setTimeout(() => log('gpu ' + JSON.stringify(app.getGPUFeatureStatus())), 9000); const J = process.env.JS || 'document.title'; let n = 0; setInterval(async () => { try { log(((Date.now() - t0) / 1000 | 0) + 's ' + JSON.stringify(await w.webContents.executeJavaScript(J))); if (++n % 6 === 0) { const i = await w.webContents.capturePage(); fs.writeFileSync('Z:\\tmp\\we\\s.png', i.toPNG()); } } catch (e) { log('E ' + e.message); } }, 5000); });

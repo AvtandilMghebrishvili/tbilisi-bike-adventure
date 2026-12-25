@@ -1,0 +1,210 @@
+[
+{
+"at": [
+44.7475,
+41.70969
+],
+"k": 5,
+"h": 3.2,
+"col": "#dcd8cc",
+"shop": 0,
+"why": "changing rooms by the training pitch, not an old town house"
+},
+{
+"at": [
+44.74721,
+41.71041
+],
+"k": 5,
+"h": 3.2,
+"col": "#dcd8cc",
+"shop": 0,
+"why": "same"
+},
+{
+"at": [
+44.74811,
+41.70951
+],
+"k": 5,
+"h": 3.2,
+"col": "#cfcac0",
+"shop": 0,
+"why": "hut behind the training pitch"
+},
+{
+"at": [
+44.74837,
+41.71065
+],
+"k": 7,
+"h": 18.4,
+"col": "#dccfb4",
+"shop": 0,
+"why": "French School of the Caucasus with its indoor pool: six levels by the map, a real house and no stand"
+},
+{
+"at": [
+44.7334,
+41.7234
+],
+"drop": 1,
+"why": "the map has an open pitch, playground or outdoor pool here and no house"
+},
+{
+"at": [
+44.88154,
+41.70931
+],
+"drop": 1,
+"why": "the map has an open pitch, playground or outdoor pool here and no house"
+},
+{
+"at": [
+44.91049,
+41.64361
+],
+"drop": 1,
+"why": "the map has an open pitch, playground or outdoor pool here and no house"
+},
+{
+"at": [
+44.81451,
+41.67109
+],
+"drop": 1,
+"why": "the map has an open pitch, playground or outdoor pool here and no house"
+},
+{
+"at": [
+44.8111,
+41.66998
+],
+"drop": 1,
+"why": "the map has an open pitch, playground or outdoor pool here and no house"
+},
+{
+"at": [
+44.8059,
+41.67297
+],
+"drop": 1,
+"why": "the map has an open pitch, playground or outdoor pool here and no house"
+},
+{
+"at": [
+44.89341,
+41.64206
+],
+"drop": 1,
+"why": "the map has an open pitch, playground or outdoor pool here and no house"
+},
+{
+"at": [
+44.70774,
+41.71994
+],
+"drop": 1,
+"why": "the map has an open pitch, playground or outdoor pool here and no house"
+},
+{
+"at": [
+44.78143,
+41.73416
+],
+"drop": 1,
+"why": "the map has an open pitch, playground or outdoor pool here and no house"
+},
+{
+"at": [
+44.72133,
+41.70642
+],
+"drop": 1,
+"why": "the map has an open pitch, playground or outdoor pool here and no house"
+},
+{
+"at": [
+44.83571,
+41.80345
+],
+"drop": 1,
+"why": "the map has an open pitch, playground or outdoor pool here and no house"
+},
+{
+"at": [
+44.87335,
+41.67298
+],
+"drop": 1,
+"why": "the map has an open pitch, playground or outdoor pool here and no house"
+},
+{
+"at": [
+44.8453,
+41.69505
+],
+"drop": 1,
+"why": "the map has an open pitch, playground or outdoor pool here and no house"
+},
+{
+"at": [
+44.73408,
+41.72495
+],
+"drop": 1,
+"why": "the map has an open pitch, playground or outdoor pool here and no house"
+},
+{
+"at": [
+44.7555,
+41.72164
+],
+"drop": 1,
+"why": "the map has an open pitch, playground or outdoor pool here and no house"
+},
+{
+"at": [
+44.76595,
+41.71318
+],
+"k": 5,
+"h": 9,
+"col": "#e6e7e4",
+"shop": 0,
+"why": "covered tennis courts"
+},
+{
+"at": [
+44.75203,
+41.72702
+],
+"k": 5,
+"h": 9,
+"col": "#e6e7e4",
+"shop": 0,
+"why": "covered tennis courts"
+},
+{
+"at": [
+44.76345,
+41.72539
+],
+"k": 7,
+"h": 9,
+"col": "#d9d6cc",
+"shop": 0,
+"why": "indoor pool"
+},
+{
+"at": [
+44.87688,
+41.67259
+],
+"k": 7,
+"h": 6,
+"col": "#d9d6cc",
+"shop": 0,
+"why": "indoor pool"
+}
+]

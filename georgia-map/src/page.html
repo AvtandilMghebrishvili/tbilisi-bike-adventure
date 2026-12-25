@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>გავაციფრულოთ საქართველო</title>
+<meta name="description" content="საქართველოს 3D რუკა: აირჩიე რეგიონი, ქალაქი ან სოფელი, დაჯავშნე და ააწყვე მისი 3D ვერსია.">
+<meta property="og:title" content="გავაციფრულოთ საქართველო"><meta property="og:description" content="აირჩიე ადგილი რუკაზე, დაჯავშნე შენი სახელით და ააწყვე მისი 3D ვერსია. თბილისი უკვე დგას.">
+<meta property="og:image" content="{{origin}}/og.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<canvas id="map" aria-label="საქართველოს 3D რუკა"></canvas><canvas id="ink" aria-hidden="true"></canvas><div id="labels" aria-hidden="true"></div>
+<div id="tip" role="status"></div>
+<div id="wait"><div class="spin"></div><p>რუკა იტვირთება</p></div>
+
+<header>
+  <h1>გავაციფრულოთ საქართველო</h1>
+  <p class="lead">აირჩიე ადგილი, დაჯავშნე და ააწყვე მისი 3D ვერსია.</p>
+  <div class="top"><div class="find"><input id="q" type="search" placeholder="მოძებნე ქალაქი ან სოფელი" autocomplete="off" aria-label="მოძებნე ქალაქი, სოფელი ან რეგიონი"><ul id="hits" hidden></ul></div><button id="bPrompt" class="go">ნახე პრომტი</button></div>
+  <div class="modes" role="radiogroup" aria-label="რას ირჩევ">
+    <button data-m="region" role="radio">რეგიონი</button><button data-m="unit" role="radio">მუნიციპალიტეტი</button><button data-m="place" role="radio">ქალაქი და სოფელი</button><button data-m="draw" role="radio">მოხაზვა</button>
+  </div>
+</header>
+<nav><button id="bList">ვინ რას აწყობს</button><button id="bHow">როგორ მუშაობს</button><button id="bMine" hidden>ჩემი ადგილი</button></nav>
+<section id="board" aria-label="დასრულებული ადგილები" hidden><button id="boardBtn" aria-expanded="true" aria-controls="boardL"><b>დასრულებული ადგილები</b><i id="boardN"></i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 12.500 10 7.500l5 5"/></svg></button><div id="boardL"><ul id="boardU"></ul><button id="boardAdd">დაასრულე? დაამატე შენი პროექტი</button></div></section>
+<div class="zoom"><button id="zi" aria-label="მოახლოება">+</button><button id="zo" aria-label="დაშორება">−</button><button id="zh" aria-label="მთელი საქართველო"><svg viewBox="0 0 20 20"><path d="M3 9.5 10 3l7 6.5M5 8.5V16h10V8.5"/></svg></button><button id="zv" aria-expanded="false" aria-controls="view" aria-label="დახრა და მობრუნება" title="დახრა და მობრუნება"><svg viewBox="0 0 20 20" id="needle"><path d="M10 2 13.400 10H6.600z" class="n"/><path d="M10 18 6.600 10h6.800z"/></svg></button><button id="zc" aria-pressed="false" aria-label="ფერადი რუკა"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></div>
+<section id="view" aria-label="დახრა და მობრუნება" hidden><button class="x" aria-label="დახურვა"></button>
+  <label><span>დახრა</span><input type="range" id="vt" min="0" max="78" step="1"><output id="vto"></output></label>
+  <label><span>მიმართულება</span><input type="range" id="vh" min="-180" max="180" step="1"><output id="vho"></output></label>
+  <button id="vn">ჩრდილოეთისკენ</button></section>
+<div id="drawbar" hidden><span id="drawhint">მონიშნე კუთხეები რუკაზე</span><button id="dUndo">უკან</button><button id="dDone" class="go">დასრულება</button></div>
+<aside id="panel" hidden><button class="x" aria-label="დახურვა"></button><div id="body"></div></aside>
+<footer id="bar"><div class="nums"><b id="pk"></b><span id="pt"></span></div><div class="track" role="img" id="track"></div><div class="legend" id="legend"></div></footer>
+<dialog id="dlg"><button class="x" aria-label="დახურვა"></button><div id="dbody"></div></dialog>
+<noscript><p class="nojs">ამ რუკას JavaScript სჭირდება.</p></noscript>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

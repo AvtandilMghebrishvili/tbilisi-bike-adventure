@@ -3,6 +3,8 @@ import { glb } from './unpack.js';
 import { W, TS, lowDecks, rand, taken } from './world.js';
 import { shared } from './sky.js';
 import { cover, rest, PATIENT } from './textures.js';
+import { medians } from './ground.js';
+import { flock } from './cull.js';
 // Trees and plants. Every tree of the town is one row of numbers (place, size, turn, tint, species); three versions of a species share it:
 // near  < 45 m   grown wood and ~2500 twig cards    (tools/green_trees.py)
 // mid   < 150 m  a few limbs and ~300 branch cards
@@ -160,6 +162,8 @@ const PLANTS = {
   // one metre of clipped hedge along x
   hedge() { const k = new Mesh4(), r = rand(9); box(k, 1, .86, .48, 0, .43, 0, 244); for (let i = 0; i < 140; i++) { const f = r(), x = (i / 140 - .5) + (r() - .5) * .1, s = .27 + r() * .06; if (f < .3) stick(k, [x, .84, (r() - .5) * .46], [r() - .5, .35, r() - .5], [(r() - .5) * .5, 1, (r() - .5) * .5], s, 'box', 255, r, .1, .2); else { const z = f < .65 ? 1 : -1, y = r() * .8; stick(k, [x, y, z * .262], [(r() - .5) * 1.2, .8, z * .3], [(r() - .5) * .6, .3, z], s, 'box', 120 + 135 * y, r, .1, .2); } } return k.geo(); },
   boxball() { const k = new Mesh4(); tub(k); k.add(new T.IcosahedronGeometry(.27, 2).toNonIndexed && new T.SphereGeometry(.27, 12, 8), 244, new T.Matrix4().makeTranslation(0, .72, 0)); ball(k, .72, .31, 130, .2, 'box', 3, 1, -.9); return k.geo(); },
+  // a clipped shrub in the ground, a metre across
+  shrub() { const k = new Mesh4(); k.add(new T.SphereGeometry(.46, 10, 7), 244, new T.Matrix4().makeTranslation(0, .42, 0)); ball(k, .42, .52, 150, .3, 'box', 5, .9, -.8); return k.geo(); },
   mumpot() { const k = new Mesh4(); pot(k, .3, .19); ball(k, .42, .24, 46, .3, 'mum', 7, .85, -.25); return k.geo(); },
   geranium() { const k = new Mesh4(); pot(k, .26, .15); ball(k, .38, .19, 34, .26, 'geran', 8, .85, -.2); return k.geo(); },
   grasspot() { const k = new Mesh4(), r = rand(4); pot(k, .42, .24); for (let i = 0; i < 16; i++) { const a = i * 2.4; stick(k, [Math.cos(a) * .05, .36, Math.sin(a) * .05], [Math.cos(a) * .55, 1, Math.sin(a) * .55], [Math.cos(a), .6, Math.sin(a)], .72, 'grass', 235, r, .1, .9, .8); } return k.geo(); },
@@ -176,6 +180,7 @@ const REACH = { leaf: 55, tuft: 75, default: 125 };
 const h1 = i => { const s = Math.sin(i * 12.9898) * 43758.5453; return s - Math.floor(s); }, cell2 = (x, z, k) => h1(Math.floor(x / k) * 157.31 + Math.floor(z / k) * 311.7 + k);
 // Which tree stands there: streets are planted in rows of one kind, with the odd replacement
 function species(k, x, z, i) {
+  if (k > 31) return k % 32 % 14; // a landmark names the species itself (32 + number, 64 + number: a big one)
   const h = h1(i + .5), row = h < .16 ? h1(i * 3.1) : cell2(x + 40 * Math.sin(z * .01), z, 130);
   if (k === 0) return h > .95 ? 10 : row < .3 ? 0 : row < .44 ? 1 : row < .6 ? 2 : row < .7 ? 3 : row < .8 ? 4 : row < .87 ? 6 : row < .91 ? 7 : row < .95 ? 9 : 13;
   if (k === 3) return h > .88 ? 1 : 0; // the avenue: planes only
@@ -186,8 +191,8 @@ function species(k, x, z, i) {
 export class Green {
   constructor(scene, tex) {
     this.scene = scene; scene.userData.green = this; this.held = new Map(); this.eye = new T.Vector3(1e9, 0, 0); this.dir = new T.Vector3(); this.q = 1; this.fr = new T.Frustum(); this.sph = new T.Sphere(); this.pm = new T.Matrix4();
-    const t = W.t, n = t.n, A = this.A = new Float32Array(n * 4), U = this.U = new Uint8Array(n * 4);
-    for (let i = 0; i < n; i++) { const x = t.x[i], z = t.z[i], s = species(t.k[i], x, z, i), a = h1(i), b = h1(i + .37); A[4 * i] = x; A[4 * i + 1] = W.h(x, z); A[4 * i + 2] = z; A[4 * i + 3] = t.s?.[i] || (t.k[i] === 0 ? .7 : .74) + (s === 10 ? .25 : .42) * a; U[4 * i] = b * 256; U[4 * i + 1] = Math.min(255, (h1(i + .71) * .6 + cell2(x, z, 90) * .4) ** 1.3 * 256); U[4 * i + 3] = s; }
+    /* heights of the coarse land; tile() sets each tree on the finished ground once its tile is laid, asking for all at once laid the street beds of the whole city */ const t = W.t, n = t.n, A = this.A = new Float32Array(n * 4), U = this.U = new Uint8Array(n * 4);
+    for (let i = 0; i < n; i++) { const x = t.x[i], z = t.z[i], s = species(t.k[i], x, z, i), a = h1(i), b = h1(i + .37); A[4 * i] = x; A[4 * i + 1] = (W.hg || W.h)(x, z) + (W.bank ? W.bank(x, z) : 0); A[4 * i + 2] = z; A[4 * i + 3] = t.s?.[i] || (t.k[i] > 63 ? .98 : t.k[i] === 0 ? .7 : .74) + (s === 10 ? .25 : .42) * a; U[4 * i] = b * 256; U[4 * i + 1] = Math.min(255, (h1(i + .71) * .6 + cell2(x, z, 90) * .4) ** 1.3 * 256); U[4 * i + 3] = s; }
     this.root = new T.Group(); this.far = new T.Group(); this.root.matrixAutoUpdate = this.far.matrixAutoUpdate = false; scene.add(this.root, this.far);
     const old = scene.onBeforeRender; scene.onBeforeRender = (R, s, cam, rt) => { old.call(scene, R, s, cam, rt); this.look(cam); };
     const near = loaded.then(() => this.grown()); this.ready = farIn.then(() => { this.build(); if (PATIENT) return near; near.catch(e => console.error('green', e)); });
@@ -196,7 +201,7 @@ export class Green {
     const mat = { near: leafy([-2, -1, N0, N1], { tree: true, near: true }), mid: leafy([N0, N1, M0, M1], { tree: true }), dep: leafy([-2, -1, D0, D1], { tree: true, dep: true }) };
     const set = (g, cap) => { const q = new T.InstancedBufferGeometry(); q.index = g.index; for (const a in g.attributes) q.attributes[a] = g.attributes[a]; const t = new T.InstancedBufferAttribute(new Float32Array(cap * 4), 4), u = new T.InstancedBufferAttribute(new Uint8Array(cap * 4), 4, true); t.setUsage(T.DynamicDrawUsage); u.setUsage(T.DynamicDrawUsage); q.setAttribute('iT', t); q.setAttribute('iU', u); q.instanceCount = 0; return { t, u, g: q, cap, n: 0, list: new Int32Array(cap) }; };
     this.near = SPECIES.map(s => set(geos[s + 'near'], 120)); this.mid = SPECIES.map(s => set(geos[s + 'mid'], 900)); this.dark = SPECIES.map(s => set(geos[s + 'dark'], 400));
-    const mesh = (L, m) => { const o = new T.Mesh(L.g, m); o.frustumCulled = false; o.matrixAutoUpdate = false; o.receiveShadow = true; this.root.add(o); return o; };
+    const mesh = (L, m) => { const o = new T.Mesh(L.g, m); o.frustumCulled = false; o.matrixAutoUpdate = false; o.receiveShadow = true; o.name = 'tree'; o.userData.rings = 7; this.root.add(o); return o; };
     this.near.forEach(L => L.m = mesh(L, mat.near));
     this.mid.forEach(L => L.m = mesh(L, mat.mid));
     // a lighter tree that only the sun sees throws the shadows, all round the eye; beyond 75 m the far quads do it
@@ -204,14 +209,14 @@ export class Green {
     this.mat = mat; this.eye.x = 1e9;
   }
   build() {
-    const { A, U } = this; this.banks(); if (!uni.uFC.value) return;
+    const { A, U } = this, B = this.blk = [], I = this.idx = new Int32Array(W.t.n); this.banks(); if (!uni.uFC.value) return;
     const quad = new T.PlaneGeometry(2, 2), mat = farMat(), dep = farMat(true), K = 6, F = W.tFirst;
     for (let bz = 0; bz < W.TZ; bz += K) for (let bx = 0; bx < W.TX; bx += K) {
       const L = []; let y0 = 1e9, y1 = -1e9; for (let j = bz; j < Math.min(W.TZ, bz + K); j++) for (let i = bx; i < Math.min(W.TX, bx + K); i++) { const q = j * W.TX + i; for (let b = F[q]; b < F[q + 1]; b++) { L.push(b); y0 = Math.min(y0, A[4 * b + 1]); y1 = Math.max(y1, A[4 * b + 1]); } } const n = L.length; if (!n) continue;
       const r = rand(bz * 977 + bx + 1); for (let i = n - 1; i > 0; i--) { const j = r() * (i + 1) | 0, q = L[i]; L[i] = L[j]; L[j] = q; }
-      const a = new Float32Array(n * 4), u = new Uint8Array(n * 4); for (let i = 0; i < n; i++) { const b = 4 * L[i]; for (let c = 0; c < 4; c++) { a[4 * i + c] = A[b + c]; u[4 * i + c] = U[b + c]; } u[4 * i + 2] = 255 * i / n; }
+      const a = new Float32Array(n * 4), u = new Uint8Array(n * 4); for (let i = 0; i < n; i++) { const b = 4 * L[i]; I[L[i]] = i; for (let c = 0; c < 4; c++) { a[4 * i + c] = A[b + c]; u[4 * i + c] = U[b + c]; } u[4 * i + 2] = 255 * i / n; }
       const g = new T.InstancedBufferGeometry(); g.index = quad.index; g.attributes.position = quad.attributes.position; g.attributes.normal = quad.attributes.normal; g.attributes.uv = quad.attributes.uv; g.setAttribute('iT', new T.InstancedBufferAttribute(a, 4)); g.setAttribute('iU', new T.InstancedBufferAttribute(u, 4, true)); g.instanceCount = n;
-      const h = K * TS / 2, x = W.X0 + bx * TS + h, z = W.Z0 + bz * TS + h; g.boundingSphere = new T.Sphere(new T.Vector3(x, (y0 + y1) / 2, z), Math.hypot(h, h, (y1 - y0) / 2 + 12)); const m = new T.Mesh(g, mat); m.receiveShadow = m.castShadow = true; m.customDepthMaterial = dep; m.matrixAutoUpdate = false; m.userData = { n, x, z, h, y0, y1, c: n };
+      const h = K * TS / 2, x = W.X0 + bx * TS + h, z = W.Z0 + bz * TS + h; g.boundingSphere = new T.Sphere(new T.Vector3(x, (y0 + y1) / 2, z), Math.hypot(h, h, (y1 - y0) / 2 + 12)); const m = new T.Mesh(g, mat); m.receiveShadow = m.castShadow = true; m.customDepthMaterial = dep; m.matrixAutoUpdate = false; B[bz / K * 1000 + bx / K] = g; m.userData = { n, x, z, h, y0, y1, c: n };
       // each ring of the sun's picture takes only the blocks it can hold
       m.onBeforeShadow = (_, o, c, sc) => { const w = (sc.right - sc.left) * .75 + 60; g.instanceCount = w > D0 && Math.hypot(Math.max(0, Math.abs(this.eye.x - x) - h), Math.max(0, Math.abs(this.eye.z - z) - h)) < w ? m.userData.c : 0; }; m.onAfterShadow = () => { g.instanceCount = m.userData.c; }; this.far.add(m);
     }
@@ -240,7 +245,12 @@ export class Green {
   thin(p = this.lp) { if (!p) return; uni.uKeep.value = this.q; for (const m of this.far.children) { const u = m.userData, d = Math.hypot(Math.max(0, Math.abs(p.x - u.x) - u.h), Math.max(0, p.y - u.y1), Math.max(0, Math.abs(p.z - u.z) - u.h)); u.c = Math.min(u.n, Math.ceil(u.n * Math.max(.06, Math.min(1, (620 / Math.max(d, 1)) ** 1.15) * this.q)) + 1); m.geometry.instanceCount = u.c; } }
   lod(p, q = 1) { (this.lp ||= new T.Vector3()).copy(p); this.q = .55 + .45 * q; this.thin(p); for (const h of this.held.values()) if (h.done) for (const m of h.g.children) m.visible = Math.hypot(Math.max(0, Math.abs(p.x - h.x) - 100), p.y - h.y, Math.max(0, Math.abs(p.z - h.z) - 100)) < m.userData.reach; }
   // Trees need no tiles; a tile only keeps a place for its small plants, which grow when somebody comes near.
-  tile(id, group) { const g = new T.Group(); g.matrixAutoUpdate = false; group.add(g); const x = W.X0 + (id % W.TX + .5) * TS, z = W.Z0 + (Math.floor(id / W.TX) + .5) * TS; this.held.set(id, { id, g, x, z, y: W.h(x, z), group }); }
+  settle(id) {
+    if ((this.set ||= new Set()).has(id)) return; this.set.add(id); const { A } = this, F = W.tFirst, t = W.t, g = this.blk?.[Math.floor((id / W.TX | 0) / 6) * 1000 + Math.floor(id % W.TX / 6)], a = g?.attributes.iT; let lo = 1e9, hi = -1;
+    for (let b = F[id]; b < F[id + 1]; b++) { const y = W.h(t.x[b], t.z[b]) + (W.bank ? W.bank(t.x[b], t.z[b]) : 0); if (Math.abs(y - A[4 * b + 1]) < .004) continue; A[4 * b + 1] = y; if (a) { const i = this.idx[b]; a.array[4 * i + 1] = y; lo = Math.min(lo, i); hi = Math.max(hi, i); } }
+    if (hi >= 0) { a.needsUpdate = true; this.eye.x = 1e9; }
+  }
+  tile(id, group) { this.settle(id); const g = new T.Group(); g.matrixAutoUpdate = false; group.add(g); const x = W.X0 + (id % W.TX + .5) * TS, z = W.Z0 + (Math.floor(id / W.TX) + .5) * TS; this.held.set(id, { id, g, x, z, y: W.h(x, z), group }); }
   plants(p, now) {
     if (!geos.leaf) return; let best = null, bd = 130; for (const [id, h] of this.held) { if (!h.group.parent && h.seen) { this.held.delete(id); continue; } if (h.group.parent) h.seen = 1; if (h.done) continue; const d = Math.hypot(Math.max(0, Math.abs(p.x - h.x) - 100), Math.max(0, Math.abs(p.z - h.z) - 100), Math.max(0, p.y - h.y - 30)); if (now ? d < 60 : d < bd) { if (now) { this.grow(h, true); } else { bd = d; best = h; } } } if (best) this.grow(best);
   }
@@ -248,17 +258,18 @@ export class Green {
   put(group, kind, L) {
     if (!L.length) return null; this.pmat ||= {}; const small = kind === 'leaf', reach = REACH[kind] || REACH.default, mt = this.pmat[kind] ||= { m: small ? fallenMat(reach) : leafy([-2, -1, reach * .75, reach * .95], { near: !['tuft', 'reeds'].includes(kind), sway: { tuft: .07, reeds: .3, grasspot: .06 }[kind] || .015 }), d: small ? null : leafy([-2, -1, 90, 110], { dep: true, sway: { reeds: .3 }[kind] || .015 }) };
     if (kind === 'tuft' || kind === 'reeds') mt.m.color.setRGB(.62, .72, .5);
-    const m = new T.InstancedMesh(geos[kind], mt.m, L.length); L.forEach((a, i) => { _q.setFromEuler(_e.set(a[5] || 0, a[3], a[6] || 0, 'YXZ')); _s.set(a[8] ?? a[4], a[4] * (a[7] || 1), a[4]); m.setMatrixAt(i, _m.compose(_v.set(a[0], a[1], a[2]), _q, _s)); }); m.computeBoundingSphere(); m.receiveShadow = true; if (mt.d && kind !== 'tuft') { m.castShadow = true; m.customDepthMaterial = mt.d; } m.matrixAutoUpdate = false; m.userData.reach = reach; group.add(m); return m;
+    const m = new T.InstancedMesh(geos[kind], mt.m, L.length); L.forEach((a, i) => { _q.setFromEuler(_e.set(a[5] || 0, a[3], a[6] || 0, 'YXZ')); _s.set(a[8] ?? a[4], a[4] * (a[7] || 1), a[4]); m.setMatrixAt(i, _m.compose(_v.set(a[0], a[1], a[2]), _q, _s)); }); m.computeBoundingSphere(); m.receiveShadow = true; if (mt.d && kind !== 'tuft' && kind !== 'shrub') { m.castShadow = true; m.customDepthMaterial = mt.d; } m.matrixAutoUpdate = false; m.name = kind; m.userData.reach = reach; m.userData.rings = 3; group.add(m); return flock(m);
   }
   // Sowing a tile is cut into steps, about 2.5 ms of them per picture
   grow(h, all) { h.job ||= this.sow(h); const t0 = performance.now(); let q; do q = h.job.next(); while (!q.done && (all || performance.now() - t0 < 2.5)); if (q.done) { h.done = 1; h.job = null; } if (!all) this.ms = Math.max(this.ms || 0, performance.now() - t0); }
   *sow(h) {
-    const { id } = h, x0 = h.x - 100, z0 = h.z - 100, r = rand(id * 7 + 3), F = W.tFirst, { A, U } = this, L = { leaf: [], tuft: [], bush: [], hedge: [], reeds: [], ivy: [], arbour: [], mumpot: [], boxball: [], geranium: [], grasspot: [] };
+    const { id } = h, x0 = h.x - 100, z0 = h.z - 100, r = rand(id * 7 + 3), F = W.tFirst, { A, U } = this, L = { leaf: [], tuft: [], bush: [], shrub: [], hedge: [], reeds: [], ivy: [], arbour: [], mumpot: [], boxball: [], geranium: [], grasspot: [] };
     // rough 2 m map of what is taken: 1 road, 2 house
     const G = new Uint8Array(1e4), mark = (x, z, v) => { const i = (x - x0) / 2 | 0, j = (z - z0) / 2 | 0; if (x >= x0 && z >= z0 && i < 100 && j < 100) G[j * 100 + i] |= v; }, at = (x, z) => { const i = (x - x0) / 2 | 0, j = (z - z0) / 2 | 0; return x < x0 || z < z0 || i > 99 || j > 99 ? 3 : G[j * 100 + i]; };
     for (const q of lowDecks(id)) { const dx = q[2] - q[0], dz = q[3] - q[1], l = Math.hypot(dx, dz) || 1, w = q[4] + .4; for (let s = 0; s < l + 1.5; s += 1.5) for (let o = -w; o < w + 1.5; o += 1.5) { const t = Math.min(l, s), u = Math.min(w, o); mark(q[0] + (dx * t - dz * u) / l, q[1] + (dz * t + dx * u) / l, 1); } }
-    const kerb = []; for (const e of W.tileEdges[id]) { if (e.tu || e.br) continue; const hw = e.w / 2, pave = W.ave?.has(e) ? 3.3 : .5; for (let j = 1; j < e.k; j++) { const ax = e.P[2 * j - 2], az = e.P[2 * j - 1], dx = e.P[2 * j] - ax, dz = e.P[2 * j + 1] - az, l = Math.hypot(dx, dz) || 1, nx = -dz / l, nz = dx / l; for (let s = 0; s < l; s += 1.6) { const px = ax + dx * s / l, pz = az + dz * s / l; if (px < x0 - 9 || pz < z0 - 9 || px > x0 + 209 || pz > z0 + 209) continue; for (let o = -hw - pave; o <= hw + pave; o += 1.6) mark(px + nx * o, pz + nz * o, 1); if (e.c < 9 && e.c > 0) for (const sd of [-1, 1]) if (r() < .8) kerb.push([px + nx * sd * (hw - .12 - r() * .35), pz + nz * sd * (hw - .12 - r() * .35)]); } } }
+    const kerb = []; for (const e of W.tileEdges[id]) { if (e.tu || e.br) continue; const hw = e.w / 2, pave = W.ave?.has(e) ? 3.3 : e.c === 8 ? 3.6 : .5; for (let j = 1; j < e.k; j++) { const ax = e.P[2 * j - 2], az = e.P[2 * j - 1], dx = e.P[2 * j] - ax, dz = e.P[2 * j + 1] - az, l = Math.hypot(dx, dz) || 1, nx = -dz / l, nz = dx / l; for (let s = 0; s < l; s += 1.6) { const px = ax + dx * s / l, pz = az + dz * s / l; if (px < x0 - 9 || pz < z0 - 9 || px > x0 + 209 || pz > z0 + 209) continue; for (let o = -hw - pave; o <= hw + pave; o += 1.6) mark(px + nx * o, pz + nz * o, 1); if (e.c < 9 && e.c > 0) for (const sd of [-1, 1]) if (r() < .8) kerb.push([px + nx * sd * (hw - .12 - r() * .35), pz + nz * sd * (hw - .12 - r() * .35)]); } } }
     for (let b = W.bFirst[id]; b < W.bFirst[id + 1]; b++) { const B = W.b, c = Math.cos(B.a[b]), s = Math.sin(B.a[b]), w = B.w[b] / 2 + .6, d = B.d[b] / 2 + .6; for (let u = -w; u <= w; u += 1.7) for (let v = -d; v <= d; v += 1.7) mark(B.x[b] + c * u - s * v, B.z[b] + s * u + c * v, 2); }
+    for (const [cx, cz, R, f] of W.bald || []) if (Math.abs(cx - x0 - 100) < R + 100 && Math.abs(cz - z0 - 100) < R + 100) for (let j = 0; j < 100; j++) for (let i = 0; i < 100; i++) if (f(x0 + i * 2 + 1, z0 + j * 2 + 1)) G[j * 100 + i] = 3; // sports fields of the hand-made stadiums
     yield;
     // fallen leaves: a scatter under every crown, drifts along the kerb beside trees
     const near = new Uint8Array(400), leaf = (x, z, y = 0) => { if (L.leaf.length < 2600 && !(at(x, z) && taken(x, z)) && x > x0 && z > z0 && x < x0 + 200 && z < z0 + 200) L.leaf.push([x, W.h(x, z) + .012 + y, z, r() * 6.28, .1 + r() * .09, (r() - .5) * .3, (r() - .5) * .3]); };
@@ -273,12 +284,20 @@ export class Green {
       if (g.k === 1 && cell2(g.box[0], g.box[1], 3) < .4 && (g.box[2] - g.box[0]) * (g.box[3] - g.box[1]) < 6e4) for (const p of g.r) for (let j = 0, m = p.length, k = m - 2; j < m; k = j, j += 2) { const dx = p[j] - p[k], dz = p[j + 1] - p[k + 1], l = Math.hypot(dx, dz), n = Math.floor(l); if (n < 4) continue; const a = Math.atan2(-dz, dx); for (let i = 2; i < n - 1 && L.hedge.length < 140; i++) { const x = p[k] + dx * (i + .5) / n, z = p[k + 1] + dz * (i + .5) / n; if (x < x0 || z < z0 || x > x0 + 200 || z > z0 + 200 || at(x, z)) continue; L.hedge.push([x, W.h(x, z) - .06, z, a, 1, 0, 0, .92 + .1 * r()]); } }
     }
     yield;
+    // the strip between two carriageways: clipped shrubs in a row, grass under them. Seen from the saddle, so no bush stands near a junction
+    for (const [x, z, h, dx, dz, s] of medians(id)) { if (s < 10 || x < x0 || z < z0 || x > x0 + 200 || z > z0 + 200) continue; const w = Math.max(.35, h - .75), v = Math.floor((x * dx + z * dz) / 4); if (v % 3 === 0 && L.shrub.length < 90) L.shrub.push([x, W.h(x, z) - .04, z, r() * 6.28, .95 + r() * .5]); if (L.tuft.length < 900) for (let i = 0; i < 4; i++) { const u = (r() - .5) * 4, o = (r() - .5) * 2 * w, tx = x + dx * u - dz * o, tz = z + dz * u + dx * o; L.tuft.push([tx, W.h(tx, tz) - .03, tz, r() * 6.28, .3 + r() * .3]); } }
+    yield;
+    // round the blocks: grass and shrubs under the windows, rough lawn further out, nothing on the drive
+    { const q = []; for (let b = W.bFirst[id]; b < W.bFirst[id + 1]; b++) if (W.b.kind[b] === 3 && W.b.h[b] > 9 && W.b.mh[b] < 3) q.push(W.outline(b)); const n = q.length ? Math.min(4200, q.length * 700) : 0, cap = Math.min(1800, L.tuft.length + 1700), bc = L.bush.length + 60;
+      for (let i = 0; i < n; i++) { if (i % 90 === 89) yield; const O = q[i % q.length], j = r() * O.length | 0, a = O[j], c = O[(j + 1) % O.length], dx = c[0] - a[0], dz = c[1] - a[1], l = Math.hypot(dx, dz); if (l < 6 || r() * 40 > l) continue; const t = r(), d = i % 3 ? 9.5 + r() * 9 : 1.7 + r() * 1.9, sd = r() < .5 ? 1 : -1, x = a[0] + dx * t - dz / l * d * sd, z = a[1] + dz * t + dx / l * d * sd; if (x < x0 || z < z0 || x > x0 + 200 || z > z0 + 200 || at(x, z)) continue;
+        if (d < 4 && r() < .3 && L.bush.length < bc) L.bush.push([x, W.h(x, z) - .05, z, r() * 6.28, .7 + r() * .9]); else if (L.tuft.length < cap) for (let k = 0; k < 3; k++) { const tx = x + (r() - .5) * 1.6, tz = z + (r() - .5) * 1.6; if (!at(tx, tz)) L.tuft.push([tx, W.h(tx, tz) - .02, tz, r() * 6.28, .32 + r() * .5]); } } }
+    yield;
     // open country: dry grass in clumps and low scrub wherever there is neither park, street, house, square nor water
-    { let free = 0; for (let i = 0; i < 1e4; i++) if (!G[i]) free++; const N = free < 5500 ? 0 : (free - 5500) / 4500 * 230, no = N ? W.tileGround[id].filter(g => g.k > 2 && g.k !== 7) : [], inIt = (x, z) => no.some(g => { let c = false; for (const p of g.r) for (let j = 0, m = p.length, k = m - 2; j < m; k = j, j += 2) if (p[k + 1] > z !== p[j + 1] > z && x < p[k] + (z - p[k + 1]) / (p[j + 1] - p[k + 1]) * (p[j] - p[k])) c = !c; return c; });
+    { let free = 0; for (let i = 0; i < 1e4; i++) if (!G[i]) free++; let own = 0; for (let b = W.bFirst[id]; b < W.bFirst[id + 1]; b++) if (W.b.kind[b] === 0) own++; const low = own > 25 ? 2500 : 5500 /* the gardens of private houses are full of it too */, N = free < low ? 0 : (free - low) / (1e4 - low) * 230, no = N ? W.tileGround[id].filter(g => g.k > 2 && g.k !== 7 && g.k !== 11) : [], inIt = (x, z) => no.some(g => { let c = false; for (const p of g.r) for (let j = 0, m = p.length, k = m - 2; j < m; k = j, j += 2) if (p[k + 1] > z !== p[j + 1] > z && x < p[k] + (z - p[k + 1]) / (p[j + 1] - p[k + 1]) * (p[j] - p[k])) c = !c; return c; });
       for (let i = 0; i < N; i++) { if (i % 60 === 59) yield; const x = x0 + r() * 200, z = z0 + r() * 200; if (at(x, z) || inIt(x, z) || W.riverSD?.(x, z) < 4) continue; const n = 3 + r() * 5 | 0, R = .5 + r() * 1.6; for (let c = 0; c < n && L.tuft.length < 1300; c++) { const t = r() * 6.28, q = Math.sqrt(r()) * R, tx = x + Math.cos(t) * q, tz = z + Math.sin(t) * q; if (!at(tx, tz)) L.tuft.push([tx, W.h(tx, tz) - .02, tz, r() * 6.28, .45 + r() * .8]); } if (r() < .10 && L.bush.length < 90) L.bush.push([x, W.h(x, z) - .05, z, r() * 6.28, .5 + r() * .9]); } }
     yield;
     // reeds stand along still water, not under the river walls
-    L.reeds = (this.shore.get(id) || []).slice(0, 400);
+    L.reeds = (this.shore.get(id) || []).filter(q => !W.noReeds?.(q[0], q[2])).slice(0, 400);
     yield;
     // ivy on old low houses, pots beside their fronts, arbours in the yards
     for (let b = W.bFirst[id]; b < W.bFirst[id + 1]; b++) {
@@ -287,7 +306,7 @@ export class Green {
       else if (sd < .2) { const k = ['mumpot', 'boxball', 'geranium', 'grasspot'][B.seed[b] % 4], s0 = l * (.2 + r() * .6); for (const o of [0, .62, 1.25]) { if (o && r() < .4) continue; const x = a[0] + dx * (s0 + o) + nx * .36, z = a[1] + dz * (s0 + o) + nz * .36; if (at(x + nx * 1.4, z + nz * 1.4) & 1 || s0 + o > l - .4) continue; L[o ? 'geranium' : k].push([x, W.h(x, z), z, yaw + r() * .3, .85 + r() * .35]); } }
       else if (hh < 9 && L.arbour.length < 5) { const x = (a[0] + c[0]) / 2 + nx * 2.4, z = (a[1] + c[1]) / 2 + nz * 2.4; if (![[-1.6, -1.6], [1.6, -1.6], [1.6, 1.6], [-1.6, 1.6], [0, 0]].some(([u, v]) => at(x + u, z + v))) L.arbour.push([x, W.h(x, z), z, yaw, 1]); }
     }
-    for (const k in L) for (let i = 0; i < L[k].length; i += 700) { yield; this.put(h.g, k, L[k].slice(i, i + 700)); }
+    for (const k in L) for (let i = 0, n = k === 'tuft' ? 1800 : 700; i < L[k].length; i += n) { yield; this.put(h.g, k, L[k].slice(i, i + n)); }
   }
 }
 const _p = new T.Vector3(), _d = new T.Vector3(), _q = new T.Quaternion(), _e = new T.Euler(), _s = new T.Vector3(), _v = new T.Vector3(), _m = new T.Matrix4();

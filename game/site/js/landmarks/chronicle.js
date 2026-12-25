@@ -80,7 +80,7 @@ vec4 gN; vec3 gU,gV,gE;`).replace('#include <color_fragment>', `#include <color_
 export class Site extends T.LOD {
   constructor(far, near, reach = 350, load = 900) { super(); this.reach = reach; this.load = load; this.make = near; this.addLevel(far, 0); this._p = new T.Vector3(); }
   update(cam) {
-    if (this.make) { this._p.setFromMatrixPosition(cam.matrixWorld); const d = this._p.distanceTo(this._q ||= new T.Vector3().setFromMatrixPosition(this.matrixWorld)); if (d < this.load || STILL && d < 3000) { const f = this.make; this.make = null; const put = g => { const far = this.levels[0].object; this.levels.length = 0; this.addLevel(g, 0); this.addLevel(far, this.reach, .04); this.updateMatrixWorld(true); }, go = () => { const g = f(); g.then ? g.then(put, e => { console.warn('landmark stays simple', e); }) : put(g); }; STILL ? go() : (window.requestIdleCallback || setTimeout)(go, { timeout: 1500 }); } }
+    if (this.make) { this._p.setFromMatrixPosition(cam.matrixWorld); const d = this._p.distanceTo(this._q ||= new T.Vector3().setFromMatrixPosition(this.matrixWorld)); if (d < this.load || STILL && d < 3000) { const f = this.make; this.make = null; const put = g => { g.userData.sort = 1; const far = this.levels[0].object; this.levels.length = 0; this.addLevel(g, 0); this.addLevel(far, this.reach, .04); this.updateMatrixWorld(true); }, go = () => { const g = f(); g.then ? g.then(put, e => { console.warn('landmark stays simple', e); }) : put(g); }; STILL ? go() : (window.requestIdleCallback || setTimeout)(go, { timeout: 1500 }); } }
     super.update(cam);
   }
 }
@@ -184,7 +184,7 @@ function floors(solids, to, H) {
 export function build(ctx) {
   Y0 = topOf(...C0, 35, 30) + .35;
   const { group, solids, place, tex } = ctx, c = Math.cos(TH), s = Math.sin(TH), H = (u, v) => W.h(C0[0] + u * c + v * s, C0[1] - u * s + v * c) - Y0, flood = [0xffc98a, .28, -8, 9], mat = skin(tex, flood);
-  const other = (k, rich) => { const [bx, bz] = [W.b.x[43719] - C0[0], W.b.z[43719] - C0[1]], u = bx * c - bz * s, v = bx * s + bz * c, y = H(u, v); k.push(u, y + .6, v, W.b.a[43719] * -1 - TH); chapel(k, rich); k.pop(); k.push(u - 13, H(u - 13, v + 5), v + 5, .3); vineCross(k); k.pop(); };
+  const other = (k, rich) => { const [bx, bz] = [W.b.x[W.at?.[43719] ?? 43719] - C0[0], W.b.z[W.at?.[43719] ?? 43719] - C0[1]], u = bx * c - bz * s, v = bx * s + bz * c, y = H(u, v); k.push(u, y + .6, v, W.b.a[43719] * -1 - TH); chapel(k, rich); k.pop(); k.push(u - 13, H(u - 13, v + 5), v + 5, .3); vineCross(k); k.pop(); };
   const kf = new Mk(); podium(kf, H, false); other(kf, false); const far = spot([new T.Mesh(kf.geo(), mat), new T.Mesh(pillars(null, UV), bronzeMat())]); let maps;
   const site = new Site(far, async () => {
     const [m, P] = await Promise.all([maps ||= loadMaps(), fetch('models/lm-chron.json').then(r => r.json())]); bronzeMat(m); const k = new Mk(); podium(k, H, true); other(k, true); const g = spot([new T.Mesh(k.geo(), mat), new T.Mesh(pillars(P, UV), bronzeMat())]);
@@ -193,7 +193,7 @@ export function build(ctx) {
     return g;
   }, 350, 1200);
   site.position.set(C0[0], Y0, C0[1]); site.rotation.y = TH; group.add(site); place('chronicle', C0[0], C0[1], Y0);
-  floors(solids, (u, v) => [C0[0] + u * c + v * s, C0[1] - u * s + v * c], H); block(solids, W.b.x[43719], W.b.z[43719], 5.5);
+  floors(solids, (u, v) => [C0[0] + u * c + v * s, C0[1] - u * s + v * c], H); block(solids, W.b.x[W.at?.[43719] ?? 43719], W.b.z[W.at?.[43719] ?? 43719], 5.5);
 }
 export function update() { }
 // node tools/look.mjs /tmp/icons js/landmarks/chronicle.js spec.json

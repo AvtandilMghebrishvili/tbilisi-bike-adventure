@@ -1,0 +1,9 @@
+# w11vazha: Vazha-Pshavela metro square (`site/js/landmarks/w11vazha.js`)
+- **Monument** at (-6026,-3380), east tip of the boulevard: place from OpenStreetMap (node 1213786131), madloba and Overture agree. Bronze, 1972, G. Ochiauri, architect R. Kiknadze; burka, basalt altar, deer's head, boulders, tree of antlers from texts (madloba.info, art.gov.ge, ru-monument.livejournal.com). No photo could be opened: pose of the free hand, height (4 m on 1.2 m), facing east, layout of the stones are **guessed**.
+- **Lot** south of the avenue: OSM way 667107038 `landuse=construction`; news of July 2026 tell of a soil slide on this building site by the metro and an older half-built, partly demolished house. So: a building site, not a finished house. The raw frame of 7 storeys, its layout, crane, machines, colours of the hoarding are **guessed**. No firm is named.
+- **Road**: axes and widths already matched OSM and are untouched. Taken away: zebras the map does not have (`W.noZebra`, kept at `CROSS`), stop lines and arrows where the streams only part or join (`W.noHalt(e, end)`, new hook read by ground.js; end 1 = last point of the edge). One give-way line stays on the link (-5901,-3416), one on the side street.
+- **Ground**: one paving round each metro exit, car park inside OSM's bollards, second car park east of the stairs (its bays guessed), lawns.
+- `clear` pushes the edges of the mapped lawns out of the paved disc, in steps of 1.5 m, so that no hedge or bush of green.js grows on it.
+- Machines come from w9tamar.js (now exported: crane, truck, cabin, stack, digger).
+- The figure is a distance field (`flesh`, `face`) skinned by palace.js `skin`; the head is skinned at three times the size (`HS`), else its normals blur.
+- Triangles near/far: monument 55.5k/3.9k, frame 10.8k/2.8k, yard 4.2k/2.0k, hoarding 6.4k/1.0k, square 3.3k/1.7k.

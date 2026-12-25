@@ -1,0 +1,4 @@
+# w10-bank: the car park before the bank on the right embankment; roof screen in Vake
+- `landmarks/w10bank.js`, relief entry "the bank on the right embankment" in `world.js` (yard level 412.5 m, road 407), building pinned at 424 m in `modernicons.js` (roof 78 m above the road, measured on two street panoramas of 2024).
+- From photographs: level yard, grass bank with a concrete wall, garage mouth with six flagpoles, glass house, name board, way up from the north end. Guessed: number of bays, which flags, trees, the depth of the garage (closed box).
+- `W.at[old]`: houses get new numbers in plotdata.js `newer()`, after every `clear()` and before every `build()`. A house number written in a module must go through `W.at` in `build()`; w9vake.js (screen in the air) and chronicle.js (solid in the wrong place) did not.

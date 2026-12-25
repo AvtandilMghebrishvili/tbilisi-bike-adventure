@@ -214,7 +214,7 @@ function spiral(c, f, st, u, d, y0, y1, R) {
 /* ---------- one house from its seed ---------- */
 function styleOfHouse(h) {
   const q = i => hash(h.seed, i, 4021), pick = (L, i) => L[q(i) * L.length | 0], k1 = h.k === 1, r = q(1); const p = pick(PAINT, 2), same = q(3) < .62;
-  const type = k1 ? r < .5 ? 'carved' : r < .68 ? 'glazed' : r < .9 ? 'iron' : 'plain' : r < .3 ? 'carved' : r < .4 ? 'glazed' : r < .46 ? 'iron' : 'plain', iron = type === 'iron';
+  const type = k1 ? r < .5 ? 'carved' : r < .68 ? 'glazed' : r < .9 ? 'iron' : 'plain' : (W.plain?.(h.i) /* outer districts: lace balconies are rare */ ? r < .05 ? 'carved' : r < .14 ? 'glazed' : r < .34 ? 'iron' : 'plain' : r < .3 ? 'carved' : r < .4 ? 'glazed' : r < .46 ? 'iron' : 'plain'), iron = type === 'iron';
   return { type, p, p2: same ? p : pick(PAINT, 4), pc: pick(PAINT, 5), pd: pick(DOORP, 6), fe: pick(FEP, 7), fe2: pick(FEP, 8), stone: pick(STONEP, 9), tin: pick([0x8a4a3a, 0x9aa09d, 0x6f7a74, 0xa9aeac, 0x75564a].map(lin), 10), rail: pick(RAILS, 11), lace: q(12) < .82 ? q(13) < .55 ? ARCH : LACE : null, post: q(14) * 3 | 0, hem: q(15) < .55, strut: q(16) < .4, sash: q(17) * 3.9 | 0, wash: q(18) < .5 ? .7 : .1, vine: q(19) < (k1 ? .3 : .34), hood: iron ? q(20) < .6 ? 2 : 1 : k1 && type !== 'carved' && q(20) < .4 ? 1 : 0, shut: !iron && q(21) < (k1 ? .34 : .16), portal: iron && q(22) < .75, no: q(23) * 8 | 0, sur: q(27) < .28 ? 0 : q(27) < .66 ? 1 : 2, depth: 1.0 + q(24) * .45, spiral: q(25) < .4, bars: q(26) < .55 };
 }
 // Is there a neighbour within reach in front of the wall?
@@ -311,7 +311,7 @@ class Tile {
     for (const h of this.all) if (!h.bb) { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const p of h.O) { a = Math.min(a, p[0]); b = Math.min(b, p[1]); c = Math.max(c, p[0]); d = Math.max(d, p[1]); } h.bb = [a, b, c, d]; }
     this.H.sort((a, b) => (b.k - a.k) || a.bb[0] - b.bb[0]); this.job = this.build();
     // an invisible speck asks, once a frame, what is still to do
-    const t = this.tick = new T.Mesh(SPECK, mat); SPECK.userData.shared = true; t.castShadow = t.receiveShadow = true; t.frustumCulled = false; t.matrixAutoUpdate = false; t.onBeforeRender = (r, s, cam) => this.step(r, cam); t.userData.free = () => { this.dead = true; for (const h of this.H) for (const w of h.walls || []) w.near = null; }; group.add(t);
+    const t = this.tick = new T.Mesh(SPECK, mat); SPECK.userData.shared = SPECK.userData.speck = true; t.castShadow = t.receiveShadow = true; t.frustumCulled = false; t.matrixAutoUpdate = false; t.onBeforeRender = (r, s, cam) => this.step(r, cam); t.userData.free = () => { this.dead = true; for (const h of this.H) for (const w of h.walls || []) w.near = null; }; group.add(t);
     if (LOOK.sync) this.finish();
   }
   finish() { while (this.job && !this.job.next().done); this.job = null; }

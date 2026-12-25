@@ -1,0 +1,6 @@
+# y-land: Wissol island, ivy bank on Kostava Street, land at houses
+- `landmarks/yland.js`: `island()` levels the Wissol island to the profile of the eastern carriageway (streets' `e.H` by the same function); `bank()` raises the plateau behind the retaining wall on the south-west side of Kostava Street, with rock, ivy, concrete wall and low wall; Nikoladze Street climbs it on a narrow ramp. Both run in `clear`, after `index()`, so they call `restand()` (stand.js).
+- From sources: line of the retaining wall (OSM), look and rough height (street photos of 2017). Guessed: exact heights. Not built: the arch in the concrete wall.
+- `stand.js`: strips `k=-1` cut land that stands against walls down to the floor, bank 1.15:1 after 2.6 m; `k=-2` fill troughs before fronts. A cut is never deeper than a storey: a steep hill behind a house stays as it lies (counted as `back`/`buried` by houses_test, wanted).
+- `roadline.js`: `foot()` lowers the flat round before a ramp, `heel()` makes a tile laid anew after `settle()` meet the ends of its decks, `e.only` keeps a street's bed on its side of a wall, `W.unbed(id)`.
+- Still open: floors far above the pavement at corners of steep streets; houses over 9 m back that lie below their street (most of `sunk`).

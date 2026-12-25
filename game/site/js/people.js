@@ -119,7 +119,7 @@ export class People {
   // Inside of a tight bend the place beside the kerb lies in the carriageway of the same street
   bent(e, x, z) { const m = e.w / 2 + .1; if (e.k > 2) for (let j = 1; j < e.k; j++) { const ax = e.P[2 * j - 2], az = e.P[2 * j - 1], dx = e.P[2 * j] - ax, dz = e.P[2 * j + 1] - az, q = clamp(((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1), 0, 1), px = x - ax - dx * q, pz = z - az - dz * q; if (px * px + pz * pz < m * m) return true; } return false; }
   // Distance from the middle of the street for somebody who would like to be `off` beyond the kerb; NaN: there is no place on this side
-  lineAt(e, s, side, off) { if (e.c >= 9 || e.br) return this.beside(e, off); const f = this.room(e, s, side), u = .35 + off * (e.c < 5 ? .95 : .6); return f > .7 ? e.w / 2 + Math.min(u, f - .15) : e.c < 6 || e.w > 6.5 || this.thru(e) ? NaN : e.w / 2 - .55 + (f < 0 ? f : f * .6); }
+  lineAt(e, s, side, off) { if (e.c >= 9 || e.br) return this.beside(e, off); const f = this.room(e, s, side), u = (e.vg && f > 3.1 ? 2.55 /* behind the planted strip */ : .35) + off * (e.vg ? .7 : e.c < 5 ? .95 : .6); return f > .7 ? e.w / 2 + Math.min(u, f - .15) : e.c < 6 || e.w > 6.5 || this.thru(e) ? NaN : e.w / 2 - .55 + (f < 0 ? f : f * .6); }
   /* The corner a walker comes to: the next street on his own side of the junction, so that he goes round the block without stepping on a carriageway.
      Returns that street, the way along it, its side and the places on both where the two pavements meet; null: turn back. */
   corner(c) {
@@ -143,7 +143,7 @@ export class People {
   spawn(p, first) {
     const R = this.R, near = first ? 7 : 62, far = first ? 100 : 105, r = R(), out = [], sc = 1;
     if (r > .74 && W.cafe) { // round a café table: shops.js lists those it has set out
-      const s = this.near(W.cafe, p, near, first ? 70 : far); if (s) { const m = s.c.length, n = m > 2 ? 2 + (R() * (m - 1) | 0) : m, k0 = R() * m | 0; s.n = n; if (s.c.some(q => this.house(q[0], q[1]))) return out; /* set out inside a wall: stays taken */ for (let i = 0; i < n; i++) { const [x, z, a] = s.c[(k0 + i) % m]; out.push(this.person({ mode: 'sit', spot: s, x, z, y: W.h(x, z), a, want: R() < .15 ? 'sit_phone' : 'sit_bench' })); } return out; }
+      const s = this.near(W.cafe, p, near, first ? 70 : far); if (s) { const m = s.c.length, n = m > 2 ? 2 + (R() * (m - 1) | 0) : m, k0 = R() * m | 0; s.n = n; if (s.c.some(q => this.house(q[0], q[1]))) return out; /* set out inside a wall: stays taken */ for (let i = 0; i < n; i++) { const [x, z, a, own, y] = s.c[(k0 + i) % m]; /* a place may say what is done there and how high it lies */ out.push(this.person({ mode: 'sit', spot: s, x, z, y: y ?? W.h(x, z), a, want: own || (R() < .15 ? 'sit_phone' : 'sit_bench') })); } return out; }
     }
     if (r < .12 && W.seats) { // on a bench: street.js lists those it has really put up, tile by tile
       const s = this.near(W.seats, p, near, far);
@@ -188,7 +188,7 @@ export class People {
     if (waving && c.clip !== 'wave' && c.mode !== 'sit' && !c.greet) c.greet = c.K.rows.wave ? c.K.rows.wave.dur : 0; if (c.greet > 0) { c.greet -= dt; if (c.greet <= 0) c.greet = 0; }
     if (c.fear > 0) c.fear -= dt; else if (me.on && d < 1.7 && Math.abs(me.v) > 3.5 && c.mode !== 'sit' && c.K.rows.startle) c.fear = c.K.rows.startle.dur;
     if (c.mode === 'walk' || c.mode === 'over') {
-      const car = c.mode === 'over' && this.carAhead(c); c.held = car ? (c.held || 0) + dt : c.held > 3 && c.mode === 'over' ? c.held : 0; /* both wait for the other: after three seconds he goes on past it */ const halt = c.greet > 0 || c.fear > 0 || c.lead?.greet > 0 || car && c.held < 3; c.v += ((halt ? 0 : c.v0) - c.v) * Math.min(1, dt * 4); const X = c.x, Z = c.z;
+      const car = c.mode === 'over' && this.carAhead(c); c.held = car ? (c.held || 0) + dt : c.held > 3 && c.mode === 'over' ? c.held : 0; /* both wait for the other: after three seconds he goes on past it */ const halt = c.greet > 0 || c.speak > 0 || c.fear > 0 || c.lead?.greet > 0 || car && c.held < 3; c.v += ((halt ? 0 : c.v0) - c.v) * Math.min(1, dt * 4); const X = c.x, Z = c.z;
       if (c.mode === 'walk') { this.step(c, dt); along(c.e, clamp(c.s, 0, c.e.L), o4); let u = this.lineAt(c.e, c.s, c.side, c.off + (c.e.c >= 9 ? 0 : c.lat || 0)) + (c.e.c >= 9 ? (c.lat || 0) * c.side : 0); if (c.e.c < 9 ? !(u > 0) : u !== u) { u = c.lw === c.e && c.lu || c.e.w / 2 + .3; if (!c.lead && !((c.back || 0) > this.clock)) { this.back(c); c.back = this.clock + 4; } } else { c.lu = u; c.lw = c.e; } tx = o4[0] - o4[3] * u * c.side; tz = o4[1] + o4[2] * u * c.side; ta = Math.atan2(o4[2] * c.dir, o4[3] * c.dir); }
       else { const g = Math.hypot(c.gx - c.x, c.gz - c.z); ta = Math.atan2(c.gx - c.x, c.gz - c.z); if (g < .4) { c.mode = 'walk'; c.side = -c.side; c.off = .5 + this.R() * 1.2; c.dir = this.R() < .5 ? 1 : -1; if (c.spot) { c.spot.n = 0; c.spot = null; } } tx = c.x + (c.gx - c.x) / Math.max(g, .01) * 1; tz = c.z + (c.gz - c.z) / Math.max(g, .01) * 1; }
       if (me.on && d < 2.6 && Math.abs(me.v) > 1) { tx -= dx / d * 1.4; tz -= dz / d * 1.4; } if (c.fresh) { c.x = tx; c.z = tz; c.fresh = 0; c.a = ta; }
@@ -196,7 +196,7 @@ export class People {
       sp = Math.hypot(c.x - X, c.z - Z) / Math.max(dt, .001); c.sp += (sp - c.sp) * Math.min(1, dt * 6); to = c.sp < .25 ? 'idle_shift' : c.gait || c.K.walk || 'walk_relaxed'; c.y = this.ground(c.e, clamp(c.s, 0, c.e.L), c.x, c.z);
     } else if (c.mode === 'cross') { c.wait -= dt; along(c.e, clamp(c.s, 0, c.e.L), o4); ta = Math.atan2(o4[3] * c.side, -o4[2] * c.side); if (c.wait < 0 && d > 5 && this.clearRoad(c)) { c.mode = 'over'; along(c.e, clamp(c.s, 0, c.e.L), o4); const u = c.e.w / 2 + 1; c.gx = o4[0] + o4[3] * u * c.side; c.gz = o4[1] - o4[2] * u * c.side; c.gait = c.K.walk || 'walk_relaxed'; } }
     else if (c.mode === 'talk') { const g = c.g; if (g.m[0] === c && (g.t -= dt) < 0) { g.t = 4 + this.R() * 7; const who = this.R() * g.m.length | 0; g.m.forEach((q, i) => q.want = i === who ? ['talk_a', 'talk_b', 'talk_c'][this.R() * 3 | 0] : this.R() < .7 ? 'idle_listen' : 'idle_shift'); } to = c.want; }
-    if (c.fear > 0) to = 'startle'; else if (c.greet > 0) { to = 'wave'; ta = Math.atan2(dx, dz); }
+    if (c.speak > 0) c.speak -= dt; /* voices.js: he has something to say to the rider */ if (c.fear > 0) to = 'startle'; else if (c.speak > 0 && c.mode !== 'sit' && c.K.rows[c.says]) { to = c.says; ta = Math.atan2(dx, dz); } else if (c.greet > 0) { to = 'wave'; ta = Math.atan2(dx, dz); }
     const da = wrap(ta - c.a); c.a += da * Math.min(1, dt * 5); this.play(c, to);
     if ((c.nb -= dt) < 0) c.nb = this.R() < .15 ? .3 : 1.8 + this.R() * 4.5; c.blink = c.nb < .17 ? Math.min(1, (.17 - Math.abs(c.nb - .085) * 2) / .06) : 0;
     // eyes on the rider: heads turn when the bike comes near

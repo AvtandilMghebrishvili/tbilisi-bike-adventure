@@ -25,3 +25,12 @@ Houses between the ear and a source muffle it (a few looks through world.js); `n
 - traffic: if the order of MODELS in cars.js changes, tell sound.js (`HEAVY`, `DIESEL`, 0, 11, 13).
 - people: whoever flies pigeons can call `sound.wings(x, z)` as they go up.
 - credits page: list `credits/sound.json`.
+
+## Voices of passers-by (`site/js/voices.js`)
+
+- All recorded speech, nothing synthetic. `site/snd/voices.json` holds the lines (file, offset, length, text, voice class, uses); `v-react.mp3` loads after sound starts, `v-men.mp3` / `v-women.mp3` when talk is first wanted.
+- Uses: b bumped, n too close, s skid, r hurried bell, g greeting, G good morning, t talk, p phone, l laugh, o wordless, k a child may say it.
+- `sound.js` plays them: `say(q, who, v, opts)`, `quiet(who)`, `voices(v)` (the settings slider, `save.voices`). At 0 the sound stops, the words over the head stay.
+- Rebuild: `OMP_WAIT_POLICY=PASSIVE /home/user/assets/voices/asr/bin/python tools/voices_build.py /home/user/assets/voices` (about 5 min; also writes `credits/voices.json`).
+- `sound_build.py` deletes every `site/snd/*.mp3`, so the `v-*` and `m-*` files must be rebuilt after it.
+- Checks: `node tools/voices_check.mjs OUT` (page), `node tools/voices_mix.mjs` (level against the street).

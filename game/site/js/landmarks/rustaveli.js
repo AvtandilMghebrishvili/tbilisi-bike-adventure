@@ -321,9 +321,9 @@ function figure(s, x, y, z, h, c, m = 1) { const k = h / 7.6; s.mat(c, L.plaster
 /* ---- Shota Rustaveli at the metro: bronze on a stepped granite block ---- */
 const BRONZE = lin(0x4e5a4c), GRANITE = lin(0x8a7f78);
 function* poet(s) {
-  s.mat(GRANITE, L.ashlar).box(-3.4, 3.4, -1.5, .18, -3.4, 3.4, 'fblru').box(-2.8, 2.8, .18, .36, -2.8, 2.8, 'fblru').box(-2.2, 2.2, .36, .56, -2.2, 2.2, 'fblru'); const sq = (a, b) => [[-a, b], [a, b], [a, -b], [-a, -b]]; s.mat(GRANITE, L.concrete).sweep(sq(1.35, 1.25), .56, [[.35, 0], [.35, .35], [.12, .55], [0, .62], [-.06, 3.1], [.02, 3.16], [.02, 3.3], [.2, 3.42], [.24, 3.6], [.24, 3.72], [-1.2, 3.74]], true);
-  if (!s.far) for (let q = 0; q < 4; q++) s.push(0, 0, 0, q * 1.5708).push(0, 0, q % 2 ? 1.31 : 1.21).mat(lin(0x5a5547), BRAID).face([-.95, 3.02, .02], [.95, 3.02, .02], [.95, 3.3, -.01], [-.95, 3.3, -.01]).pop().pop();
-  if (!s.far) return; s.push(0, 4.28, 0).mat(BRONZE, L.concrete); // from afar a few rings do; near, the figure comes from lm-rust-poet.bin
+  s.mat(GRANITE, L.ashlar).box(-3.4, 3.4, -1.5, .18, -3.4, 3.4, 'fblru').box(-2.8, 2.8, .18, .36, -2.8, 2.8, 'fblru').box(-2.2, 2.2, .36, .56, -2.2, 2.2, 'fblru'); const sq = (a, b) => [[-a, b], [a, b], [a, -b], [-a, -b]]; s.mat(GRANITE, L.concrete).sweep(sq(1.35, 1.25), .56, [[.35, 0], [.35, .35], [.12, .55], [0, .62], [-.1, 4.9], [-.02, 4.96], [-.02, 5.1], [.2, 5.22], [.24, 5.4], [.24, 5.52], [-1.2, 5.54]], true);
+  if (!s.far) for (let q = 0; q < 4; q++) s.push(0, 0, 0, q * 1.5708).push(0, 0, q % 2 ? 1.34 : 1.24).mat(lin(0x5a5547), BRAID).face([-.95, 4.82, .02], [.95, 4.82, .02], [.95, 5.1, -.01], [-.95, 5.1, -.01]).pop().pop();
+  if (!s.far) return; s.push(0, 6.08, 0).mat(BRONZE, L.concrete); // from afar a few rings do; near, the figure comes from lm-rust-poet.bin
   loft(s, [[0, .1, 0, .82, .7, .13], [0, .5, 0, .74, .62, .13], [0, 1.3, .02, .66, .54, .10], [.02, 2, .03, .6, .47, .07], [.02, 2.35, .03, .52, .4, .04], [.02, 2.42, .03, .54, .42, 0], [.02, 2.5, .03, .52, .4, .03], [0, 3, .02, .62, .42, .04], [0, 3.35, 0, .62, .36, .02], [0, 3.52, 0, .34, .26, 0], [0, 3.6, 0, .18, .18, 0]], 36, 9);
   loft(s, [[0, .12, -.28, .98, .56, .15], [0, .8, -.27, .92, .52, .14], [0, 1.8, -.22, .82, .45, .11], [0, 2.8, -.15, .76, .38, .06], [0, 3.3, -.08, .7, .32, .03], [0, 3.55, -.03, .36, .26, 0]], 32, 8);
   loft(s, [[0, 3.6, .05, .1, .1], [0, 3.8, .05, .22, .25], [0, 4.2, .05, .25, .27], [0, 4.75, .03, .02, .02]]); s.pop(); yield;
@@ -334,7 +334,7 @@ async function bronze(G) { const b = await raw('models/lm-rust-poet.bin'), [n, m
   // green in the hollows and under the folds, rubbed brown where hands and rain reach
   const N = g.attributes.normal, S = new Float32Array(n), K = new Float32Array(n), I = g.index.array; for (let i = 0; i < I.length; i += 3) for (let q = 0; q < 3; q++) { const a = I[i + q], c = I[i + (q + 1) % 3], d = [0, 1, 2].map(k => p[c * 3 + k] - p[a * 3 + k]), l = Math.hypot(...d) || 1; S[a] += (d[0] * N.getX(a) + d[1] * N.getY(a) + d[2] * N.getZ(a)) / l; K[a]++; }
   const C = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const h = Math.max(0, Math.min(1, .5 + 1.6 * S[i] / K[i])), u = Math.max(0, N.getY(i)) * .35, q = Math.min(1, h + u); for (let k = 0; k < 3; k++) C[i * 3 + k] = [.115, .085, .055][k] * (1 - q) * (1.25 - h * .5) + [.075, .115, .092][k] * q * (1.05 - h * .45); } g.setAttribute('color', new T.BufferAttribute(C, 3));
-  const M = new T.Mesh(g, new T.MeshStandardMaterial({ vertexColors: true, roughness: .5, metalness: .55 })); M.position.y = 4.3; M.castShadow = M.receiveShadow = true; G.add(M); }
+  const M = new T.Mesh(g, new T.MeshStandardMaterial({ vertexColors: true, roughness: .5, metalness: .55 })); M.position.y = 6.1; M.castShadow = M.receiveShadow = true; G.add(M); }
 
 /* ---- what stands around them: cast-iron lamps with lanterns, benches, stone blocks, planting ---- */
 const CAST = [.022, .026, .025];
@@ -352,7 +352,7 @@ Object.assign(SITES, {
   academy: { x: -891, z: -1094.4, ry: 2.5514, y: 447.6, make: academy, flood: [1, .66, .3], glow: .55, solid: [[[-39.5, .5], [39.5, .4], [44.4, -52], [12.5, -54.5], [13, -18.5], [-25, -17.5], [-25.5, -35], [-40, -34]]], extra: letters },
   museum: { x: -111.55, z: -292.65, ry: -1.1009, y: 432.1, make: museum, flood: [1, .7, .38], glow: .5, solid: [[[-53.6, .5], [-11, 1], [11, 1], [53.6, .5], [54.4, -67.6], [-18.7, -67], [-18.7, -45.8], [-30, -45.8], [-30, -61], [-49.6, -61], [-49.8, -18.4], [-53.6, -18.4]]] },
   theatre: { x: -335.45, z: -680.8, ry: -.8089, y: 433.95, make: theatre, flood: [.95, .88, .85], glow: .6, lamps: [[-10, 5.5, 3], [10, 5.5, 3]], plants: { mumpot: [[-7.9, 7.9], [7.9, 7.9], [-3.6, 8.1], [3.6, 8.1]] }, solid: [[[-31.8, .4], [-7.4, .5], [-7.4, 7.6], [7.4, 7.6], [7.4, .5], [31.8, .4], [31.4, -19], [16, -19], [19, -54.5], [-10.8, -54.5], [-13, -19], [-31.6, -19]]] },
-  rustaveliM: { x: -962, z: -1164.6, ry: .6, y: 0, make: poet, flood: [1, .75, .45], glow: .8, back: 0, round: 3.2, lamps: [[-6, 5, 3], [6, 5, 3]], seats: [[-6.5, 1, 1.5708], [6.5, 1, -1.5708]], plants: { boxball: [[-3.9, 3.9], [3.9, 3.9], [-3.9, -3.9], [3.9, -3.9]], geranium: [[-1.4, 3.75], [0, 3.75], [1.4, 3.75]] }, extra: bronze },
+  rustaveliM: { x: -962, z: -1164.6, ry: .945, y: 444.9, make: poet, flood: [1, .75, .45], glow: .8, back: 0, round: 3.2, /* terrace, seats and planting: rosesquare.js */ extra: bronze },
 });
 const near = 380, load = 700, eye = new T.Vector3(1e6, 0, 1e6), list = []; let still = false, job = null;
 const toWorld = (S, x, z) => { const c = Math.cos(S.ry), s = Math.sin(S.ry); return [S.x + x * c + z * s, S.z - x * s + z * c]; };

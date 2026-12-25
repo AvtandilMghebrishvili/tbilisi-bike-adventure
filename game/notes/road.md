@@ -11,3 +11,10 @@
 
 ## Asks
 - textures.js (game): ground.js no longer uses `asphalt-n, paving-n, cobble-d, cobble-n, grass-d`, and no other module reads them now: stop loading them (about 0.65 MB).
+
+## Lines and levels of the streets (roadline.js, worker x-roads)
+- `plan(W)` joins edges into long lines and smooths them; widths taper: use `halfAt(e, s)`, not `e.w / 2`, for anything that stands along a kerb.
+- `grade(W)` smooths the heights; `beds()` lays a 2.5 m lattice under the streets. `W.hg` = bare land, `W.h` = land with the street beds.
+- Crossings are settled once for the whole city (`W.zebras`).
+- `SURF` in ground.js reads `uNoise`: every material that uses it must be given `uNoise`, or it is not drawn (all markings vanished once).
+- Check: `LIST=8 node tools/roads_test.mjs` (kinks, widths, bumps, tilt, steps, holes).

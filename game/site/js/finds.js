@@ -18,7 +18,7 @@ place('mosque', 718, 690, 38, 'ერთ ჭერქვეშ', 'Under one roof
 place('baths', 790, 560, 60, 'კვერცხის სუნი? არა, აბანო', 'Eggs? No, baths', 'აგურის გუმბათებს ორთქლი ასდის. ცხვირი თავად მიგიყვანს.', 'Steam lifts off the brick domes. Your nose will lead you.');
 place('peace', 545, 47, 85, 'მინის ტალღა', 'A wave of glass', 'ხიდი, რომელსაც ქალაქი ათას სახელს ეძახის.', 'The bridge the town has a thousand nicknames for.');
 place('rike', 723, -89, 75, 'გიგანტის მილები', 'The giant\'s pipes', 'რიყის პარკში ორი უზარმაზარი მილი წევს და არავინ უკრავს.', 'Two enormous tubes lie in Rike Park, and nobody plays them.');
-place('metekhi', 810, 362, 48, 'მეფე კლდეზე', 'King on the cliff', 'ვახტანგი ცხენიდან ქალაქს დაჰყურებს. შენ უნაგირიდან დახედე.', 'Vakhtang watches the town from a horse. You try it from a saddle.');
+place('metekhi', 810, 362, 48, 'მეფე კლდეზე', 'King on the cliff', 'ვახტანგი ცხენიდან ქალაქს დაჰყურებს. შენ ველოსიპედიდან დახედე.', 'Vakhtang watches the town from a horse. You try it from a saddle.');
 place('betlemi', 235, 477, 40, 'კიბე კიბეზე', 'Stairs upon stairs', 'ბეთლემის აღმართი. ველოსიპედი აქ სტუმარია.', 'Betlemi Ascent. A bicycle is only a guest here.');
 place('gudiashvili', 205, 278, 38, 'მხატვრის მოედანი', 'The painter\'s square', 'სოლოლაკის კუთხეში მოედანი ლადოს სახელს ატარებს.', 'A square on the edge of Sololaki is named after Lado the painter.');
 place('narikala', 632, 609, 110, 'ციხე, რომელიც არ ჩქარობს', 'A fortress in no hurry', 'ნარიყალა ათას ხუთას წელზე მეტია გელოდება.', 'Narikala has been waiting for you for over fifteen hundred years.');

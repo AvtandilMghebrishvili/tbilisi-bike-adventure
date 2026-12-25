@@ -16,14 +16,16 @@ export class Solids {
 }
 const P = { x: 0, z: 0, nx: 0, nz: 0, hit: 0 };
 function one(o, p, r) {
+  if (o.length > 5 && p.y !== undefined && (p.y < o[5] || p.y > o[6])) return; // it stands on a deck above him, or in the passage below
   let cx = o[0], cz = o[1], m = o[2]; if (o.length > 3 && o[4] !== undefined) { const dx = o[2] - cx, dz = o[3] - cz, l = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((p.x - cx) * dx + (p.z - cz) * dz) / l)); cx += dx * t; cz += dz * t; m = o[4]; }
   m += r; const dx = p.x - cx, dz = p.z - cz; if (Math.abs(dx) >= m || Math.abs(dz) >= m) return; const d = Math.hypot(dx, dz); if (d >= m) return; const k = d || 1; p.nx = d ? dx / k : 1; p.nz = dz / k; p.x = cx + p.nx * m; p.z = cz + p.nz * m; p.hit = 1;
 }
-// For the modules: a straight wall instead of a row of rounds. Labs pass a bare list, there nothing is needed.
-export const wall = (solids, a, b, r) => solids.segs ? solids.segs.push([a[0], a[1], b[0], b[1], r]) : solids.push([a[0], a[1], r]);
+// For the modules: a straight wall instead of a row of rounds; lo, hi: only for wheels between these heights. Labs pass a bare list, there nothing is needed.
+export const wall = (solids, a, b, r, lo, hi) => solids.segs ? solids.segs.push(lo === undefined ? [a[0], a[1], b[0], b[1], r] : [a[0], a[1], b[0], b[1], r, lo, hi]) : solids.push([a[0], a[1], r]);
 // A floor of a landmark that can be ridden on: a strip from world point a to b, w wide, at heights ya and yb. It is a small bridge nobody else uses, so floor() finds it like any other.
-export const deck = (W, a, b, w, ya, yb) => {
-  if (!W.tileEdges) return; const TS = 200, P = new Float32Array([a[0], a[1], b[0], b[1]]), L = Math.hypot(b[0] - a[0], b[1] - a[1]), h0 = ya - .12, h1 = yb - .12, m = w / 2 + 1, e = { i: 0, a: -1, b: -1, n: 0, c: 13, w: w - .6, br: 1, tu: 0, ow: 0, own: true, P, S: new Float32Array([0, L]), k: 2, L, h0, h1, Y: new Float32Array([h0, h1]), open: new Uint8Array(2) };
+// top: a ramp that stands on another such floor
+export const deck = (W, a, b, w, ya, yb, top) => {
+  if (!W.tileEdges) return; const TS = 200, P = new Float32Array([a[0], a[1], b[0], b[1]]), L = Math.hypot(b[0] - a[0], b[1] - a[1]), h0 = ya - .12, h1 = yb - .12, m = w / 2 + 1, e = { i: 0, a: -1, b: -1, n: 0, c: 13, w: w - .6, br: 1, tu: 0, ow: 0, own: true, top, P, S: new Float32Array([0, L]), k: 2, L, h0, h1, Y: new Float32Array([h0, h1]), open: new Uint8Array(2) };
   for (let j = Math.floor((Math.min(P[1], P[3]) - m - W.Z0) / TS); j <= Math.floor((Math.max(P[1], P[3]) + m - W.Z0) / TS); j++) for (let i = Math.floor((Math.min(P[0], P[2]) - m - W.X0) / TS); i <= Math.floor((Math.max(P[0], P[2]) + m - W.X0) / TS); i++) W.tileEdges[j * W.TX + i]?.push(e);
 };
 // Four walls round a square or oblong block; to: from the block's own places to the world

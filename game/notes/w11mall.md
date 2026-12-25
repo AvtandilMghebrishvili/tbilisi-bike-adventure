@@ -1,0 +1,11 @@
+# City Mall Saburtalo and its crossroads (w11mall.js)
+- Truth: street photographs of 11 January 2026 (looked at only), outlines from OpenStreetMap; the mall itself has no outline there, so its body is drawn from the ways and fences round it.
+- The junction: `W.sheets` (new, ground.js `distances()`): a list of `{ P: [[x, z]…], box }`. Inside the outline the ground is one carriageway without islands, kerb only on its rim; the ways and the traffic on them stay as they were. `W.unpainted(x, z)` keeps lane lines, drains and leaves off it.
+- Also inside the sheet: `noStrip`, `noZebra`, `noStop`, `metroOff`, `noStand`, `treeless`, `noFence`, `fenceSkip`, `lineSkip`; map points (bollards, bins, crossings) taken out.
+- Two `Spot`s: M (mall, tower, wing, south door) and Q (shops, hoarding, drive, posts, lamps, petrol station, north strip). Heights are absolute less `o.y`.
+- `Flat` collects flat pictures into one mesh for each sheet: boards (opaque), red and green letters (alphaMap, as `sign()` of iveria.js), screens.
+- Screens: four invented adverts on one sheet; every nine seconds `turnTo` moves the UVs of some screens to another quarter. Nothing is painted or uploaded again except 24 UV pairs.
+- The generated houses of the mall block are hidden by position (kind 8), not by number.
+- Guessed: place of Alta (not in the photographs; at the west end of the shop row), the other shops, back walls and roof of the mall, all heights but the tower's, the name on the petrol station, the height of the north wall.
+- Not built: mast-arm signals and the "wildberries" letters in the park; the low park wall does not stop the bike; the posts are soft and do not either.
+- A few passers-by still walk along the old pavement line of the north arm, inside the sheet at about (-5217, -3495).

@@ -1,0 +1,98 @@
+[
+ {
+  "name": "Common Voice, Georgian (scripted speech)",
+  "by": "Mozilla Common Voice contributors",
+  "url": "https://commonvoice.mozilla.org/ka/datasets",
+  "license": "CC0 1.0",
+  "changed": "Single readings chosen, some cut to one phrase, cleaned, levelled.",
+  "changed_ka": "არჩეული ჩანაწერები: ზოგი ერთ ფრაზამდეა მოჭრილი, გასუფთავებული და გათანაბრებული."
+ },
+ {
+  "name": "Common Voice, Georgian (spontaneous speech)",
+  "by": "Mozilla Common Voice contributors",
+  "url": "https://commonvoice.mozilla.org/ka/datasets",
+  "license": "CC0 1.0",
+  "changed": "Short answers chosen, cleaned, levelled.",
+  "changed_ka": "მოკლე პასუხები, გასუფთავებული და გათანაბრებული."
+ },
+ {
+  "name": "georgian-asr-corpus-v0",
+  "by": "Peacockery",
+  "url": "https://huggingface.co/datasets/Peacockery/georgian-asr-corpus-v0",
+  "license": "CC BY 4.0",
+  "changed": "The copy the spontaneous recordings were taken from.",
+  "changed_ka": "აქედან ავიღეთ თავისუფალი საუბრის ჩანაწერები."
+ },
+ {
+  "name": "Basic Gasp Female",
+  "by": "SkyRaeVoicing",
+  "url": "https://freesound.org/people/SkyRaeVoicing/sounds/363543/",
+  "license": "CC BY 3.0",
+  "changed": "Cut and levelled.",
+  "changed_ka": "მოჭრილი და გათანაბრებული."
+ },
+ {
+  "name": "female_gasp.wav",
+  "by": "slamaxu",
+  "url": "https://freesound.org/people/slamaxu/sounds/509883/",
+  "license": "CC0 1.0",
+  "changed": "Cut and levelled.",
+  "changed_ka": "მოჭრილი და გათანაბრებული."
+ },
+ {
+  "name": "close call gasp.wav",
+  "by": "Reitanna",
+  "url": "https://freesound.org/people/Reitanna/sounds/253773/",
+  "license": "CC0 1.0",
+  "changed": "Cut and levelled.",
+  "changed_ka": "მოჭრილი და გათანაბრებული."
+ },
+ {
+  "name": "male gasp!.aif",
+  "by": "MAJ061785",
+  "url": "https://freesound.org/people/MAJ061785/sounds/85552/",
+  "license": "CC BY 3.0",
+  "changed": "Cut and levelled.",
+  "changed_ka": "მოჭრილი და გათანაბრებული."
+ },
+ {
+  "name": "Gasp.aif",
+  "by": "lsprice",
+  "url": "https://freesound.org/people/lsprice/sounds/27897/",
+  "license": "CC BY 3.0",
+  "changed": "Cut and levelled.",
+  "changed_ka": "მოჭრილი და გათანაბრებული."
+ },
+ {
+  "name": "Laugh Man_1 20 years old.wav",
+  "by": "Adrian_GenialSoundStudios",
+  "url": "https://freesound.org/people/Adrian_GenialSoundStudios/sounds/563034/",
+  "license": "CC BY 4.0",
+  "changed": "Cut and levelled.",
+  "changed_ka": "მოჭრილი და გათანაბრებული."
+ },
+ {
+  "name": "Female laugh (short).aif",
+  "by": "thedialogueproject",
+  "url": "https://freesound.org/people/thedialogueproject/sounds/565973/",
+  "license": "CC0 1.0",
+  "changed": "Cut and levelled.",
+  "changed_ka": "მოჭრილი და გათანაბრებული."
+ },
+ {
+  "name": "short - female - laugh - chuckle - giggle -  AIFF 24 bits",
+  "by": "amoyssiadis",
+  "url": "https://freesound.org/people/amoyssiadis/sounds/397673/",
+  "license": "CC0 1.0",
+  "changed": "Cut and levelled.",
+  "changed_ka": "მოჭრილი და გათანაბრებული."
+ },
+ {
+  "name": "female_reaction_laugh_short_01",
+  "by": "1LOVE",
+  "url": "https://freesound.org/people/1LOVE/sounds/650407/",
+  "license": "CC BY 4.0",
+  "changed": "Cut and levelled.",
+  "changed_ka": "მოჭრილი და გათანაბრებული."
+ }
+]

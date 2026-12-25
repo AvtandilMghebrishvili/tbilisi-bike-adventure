@@ -1,0 +1,9 @@
+REGEDIT4
+
+[HKEY_LOCAL_MACHINE\Software\Microsoft\Windows NT\CurrentVersion\Fonts]
+"Segoe UI (TrueType)"="segoeui.ttf"
+"Segoe UI Bold (TrueType)"="segoeuib.ttf"
+"Tahoma (TrueType)"="tahoma.ttf"
+"Tahoma Bold (TrueType)"="tahomab.ttf"
+"Arial (TrueType)"="arial.ttf"
+"Arial Bold (TrueType)"="arialb.ttf"
