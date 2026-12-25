@@ -1,0 +1,5 @@
+[
+  {"name": "Holy Trinity Cathedral: model of the church, terrace, stairs, avenue, gate and bell tower", "by": "made for this game (tools/lm_sameba.mjs)", "url": "", "license": "Own work", "changed": "written as code; street photographs were only looked at, none of their pixels are used"},
+  {"name": "Holy Trinity Cathedral: carved ornament sheet (lm-sameba-n.webp)", "by": "made for this game (tools/lm_sameba_tex.py)", "url": "", "license": "Own work", "changed": "drawn by code, no source picture"},
+  {"name": "Holy Trinity Cathedral: ground outlines of the church, terrace, bell tower and paths", "by": "OpenStreetMap contributors", "url": "https://www.openstreetmap.org/copyright", "license": "ODbL 1.0", "changed": "used as the plan the model was fitted to"}
+]

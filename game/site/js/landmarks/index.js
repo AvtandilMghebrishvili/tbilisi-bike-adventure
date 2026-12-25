@@ -1,0 +1,20 @@
+// Hand-made places. Each module: { ids:[…places it replaces or adds], clear:[[lon,lat,radius]…], build(ctx), update?(t) }.
+import * as sameba from './sameba.js';
+import * as metekhi from './metekhi.js';
+import * as narikala from './narikala.js';
+import * as baths from './baths.js';
+import * as peace from './peace.js';
+import * as oldchurches from './oldchurches.js';
+import * as clocktower from './clocktower.js';
+import * as parliament from './parliament.js';
+import * as rustaveli from './rustaveli.js';
+import * as freedom from './freedom.js';
+import * as mushrooms from './mushrooms.js';
+import * as iveria from './iveria.js';
+import * as mtatsminda from './mtatsminda.js';
+import * as chronicle from './chronicle.js';
+import * as modernicons from './modernicons.js';
+import * as stadium from './stadium.js';
+import * as station from './station.js';
+import * as bridges from './bridges.js';
+export const MODS = [sameba, metekhi, narikala, baths, peace, oldchurches, clocktower, parliament, rustaveli, freedom, mushrooms, iveria, mtatsminda, chronicle, modernicons, stadium, station, bridges];

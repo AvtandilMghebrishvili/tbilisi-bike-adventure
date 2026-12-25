@@ -1,0 +1,9 @@
+[
+ {
+  "name": "Layer, bridge, tunnel and level tags, street lines",
+  "by": "OpenStreetMap contributors",
+  "url": "https://www.openstreetmap.org/copyright",
+  "license": "ODbL 1.0",
+  "changed": "heights of decks and tunnels computed from the tags and the elevation tiles"
+ }
+]

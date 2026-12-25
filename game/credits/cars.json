@@ -1,0 +1,93 @@
+[
+ {
+  "name": "SAAB 9-5 blue sedan of 1997-2001",
+  "by": "blendffnike",
+  "url": "https://sketchfab.com/3d-models/4db0bcbc183a452eb3ef692cce2fe36f",
+  "license": "CC BY 4.0",
+  "changed": "Repainted per car, badges and plates removed, an invented Georgian plate added, unseen parts dropped, thinned to three levels of detail, repacked"
+ },
+ {
+  "name": "Mercedes E Class W212",
+  "by": "Peter_D",
+  "url": "https://sketchfab.com/3d-models/119c5e10733142b197aa53b86f6aeb04",
+  "license": "CC BY 4.0",
+  "changed": "Repainted per car, badges and plates removed, an invented Georgian plate added, unseen parts dropped, thinned to three levels of detail, repacked; own floor and headlining"
+ },
+ {
+  "name": "Mercedes-Benz E-class W124 (unfinished)",
+  "by": "OverLord",
+  "url": "https://sketchfab.com/3d-models/4b468dbe4b6d4ca994bc7066b90781e2",
+  "license": "CC BY 4.0",
+  "changed": "Repainted per car, badges and plates removed, an invented Georgian plate added, unseen parts dropped, thinned to three levels of detail, repacked; own lamps, seats, door gaps and mouldings"
+ },
+ {
+  "name": "Generic sedan 2010 - Low poly model",
+  "by": "Daniel Zhabotinsky",
+  "url": "https://sketchfab.com/3d-models/7fd6e15785fa4aa9bfd6e31eb7c97ba6",
+  "license": "CC BY 4.0",
+  "changed": "Repainted per car, badges and plates removed, an invented Georgian plate added, unseen parts dropped, thinned to three levels of detail, repacked"
+ },
+ {
+  "name": "Modern Hatchback - Low Poly model",
+  "by": "Daniel Zhabotinsky",
+  "url": "https://sketchfab.com/3d-models/055ff8a21b8d4d279debca089e2fafcd",
+  "license": "CC BY 4.0",
+  "changed": "Repainted per car, badges and plates removed, an invented Georgian plate added, unseen parts dropped, thinned to three levels of detail, repacked"
+ },
+ {
+  "name": "Light Commercial Truck '07- Low poly model",
+  "by": "Daniel Zhabotinsky",
+  "url": "https://sketchfab.com/3d-models/3be03b6a43aa41898c9ca806b8787052",
+  "license": "CC BY 4.0",
+  "changed": "Repainted per car, badges and plates removed, an invented Georgian plate added, unseen parts dropped, thinned to three levels of detail, repacked"
+ },
+ {
+  "name": "Nissan Leaf 2018",
+  "by": "yokada000",
+  "url": "https://sketchfab.com/3d-models/424e21ec6667481eb86a7faf59061843",
+  "license": "CC BY 4.0",
+  "changed": "Repainted per car, badges and plates removed, an invented Georgian plate added, unseen parts dropped, thinned to three levels of detail, repacked; own door gaps, lamps marked"
+ },
+ {
+  "name": "Renault Logan 2004",
+  "by": "Denis Petrushin",
+  "url": "https://sketchfab.com/3d-models/e4f9463f6e004b90bb977d12f6375b9c",
+  "license": "CC BY 4.0",
+  "changed": "Repainted per car, badges and plates removed, an invented Georgian plate added, unseen parts dropped, thinned to three levels of detail, repacked"
+ },
+ {
+  "name": "2015 Hyundai Tucson",
+  "by": "razor24",
+  "url": "https://sketchfab.com/3d-models/7674a3bd168a451daf73fc0a33d39589",
+  "license": "CC BY 4.0",
+  "changed": "Repainted per car, badges and plates removed, an invented Georgian plate added, unseen parts dropped, thinned to three levels of detail, repacked"
+ },
+ {
+  "name": "2011 Dacia (Renault) Duster",
+  "by": "razor24",
+  "url": "https://sketchfab.com/3d-models/30bc2e09de66426bb67be72c95fa2476",
+  "license": "CC BY 4.0",
+  "changed": "Repainted per car, badges and plates removed, an invented Georgian plate added, unseen parts dropped, thinned to three levels of detail, repacked"
+ },
+ {
+  "name": "2014 Fiat Ducato",
+  "by": "razor24",
+  "url": "https://sketchfab.com/3d-models/8a651ad182414bb0a8b6c6d8d5bd7c01",
+  "license": "CC BY 4.0",
+  "changed": "Repainted per car, badges and plates removed, an invented Georgian plate added, unseen parts dropped, thinned to three levels of detail, repacked; also turned into a minibus with own windows and route board"
+ },
+ {
+  "name": "VAZ-2104 FREE",
+  "by": "sMoKi",
+  "url": "https://sketchfab.com/3d-models/ba563a31b4754a66a5f0e7f893145922",
+  "license": "CC BY 4.0",
+  "changed": "Repainted per car, badges and plates removed, an invented Georgian plate added, unseen parts dropped, thinned to three levels of detail, repacked"
+ },
+ {
+  "name": "City bus, plates, route boards, taxi sign, drivers",
+  "by": "Made for this game",
+  "url": "",
+  "license": "Own work",
+  "changed": "Drawn in tools/cars_spec.py and site/js/cars.js"
+ }
+]

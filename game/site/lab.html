@@ -1,0 +1,10 @@
+<!DOCTYPE html><meta charset="utf-8"><title>lab</title><style>body{margin:0}canvas{display:block}</style><canvas id="view"></canvas>
+<script type="module">
+// Shows one module by itself under the game's sky: the module exports lab({scene,tex,T,R,p}) and may return update(t).
+import * as T from './lib/three.module.js'; import { Sky, HOURS, shared } from './js/sky.js'; import { loadTex } from './js/textures.js'; import { Post } from './js/post.js';
+const q=new URLSearchParams(location.search),R=new T.WebGLRenderer({canvas:view,antialias:true,preserveDrawingBuffer:true});R.setSize(innerWidth,innerHeight,false);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;R.toneMapping=T.AgXToneMapping;R.autoClear=false;
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(45,innerWidth/innerHeight,.05,4000),sky=new Sky(R,scene,false),tex=await loadTex();sky.u.clouds.value=tex.clouds;const post=new Post(R);if(q.get('q')||1)post.quality=q.get('q')||'mid';post.size();
+const gt=(tex.asphalt||tex.concrete||new T.Texture()).clone();gt.repeat.set(20,20);gt.needsUpdate=true;const g=new T.Mesh(new T.PlaneGeometry(120,120).rotateX(-Math.PI/2),new T.MeshStandardMaterial({map:gt,roughness:.95}));g.receiveShadow=true;scene.add(g);
+const mod=await import('./'+q.get('m'));let upd=null;
+window.lab={async make(p){upd=await mod[p.fn||'lab']({scene,tex,T,R,p,ground:g,sky})},async shot(s){sky.set(HOURS.find(h=>h.id===(s.hour||'afternoon')));shared.uTime.value=s.t||0;await sky.ready;if(s.q)post.quality=s.q;post.cut=true;post.show=s.show;cam.fov=s.fov||45;cam.position.set(...s.cam);cam.lookAt(...s.at);cam.updateProjectionMatrix();sky.follow(cam.position,s.high||0);if(typeof upd==='function')upd(s.t||0,s);R.info.autoReset=false;R.info.reset();for(let i=0;i<(s.frames||(post.quality==='high'||post.quality==='max'?6:1));i++){R.info.reset();sky.follow(cam.position,s.high||0);post.render(scene,cam,s.over&&window.over?()=>window.over(cam):null,{high:s.high||0,hour:sky.hour,v:s.v||0,dt:s.dt||0});}return{u:view.toDataURL('image/jpeg',.92),tri:R.info.render.triangles,calls:R.info.render.calls}}};window.ready=1;
+</script>

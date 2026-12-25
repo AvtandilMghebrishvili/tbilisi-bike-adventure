@@ -1,0 +1,58 @@
+[
+ {
+  "name": "Qwantani Sunset (Pure Sky)",
+  "by": "Greg Zaal, Jarod Guest / Poly Haven",
+  "url": "https://polyhaven.com/a/qwantani_sunset_puresky",
+  "license": "CC0 1.0",
+  "changed": "sun taken out, colours balanced, cut to the upper half and packed as sky-sunrise.webp"
+ },
+ {
+  "name": "Rustig Koppie (Pure Sky)",
+  "by": "Greg Zaal, Jarod Guest / Poly Haven",
+  "url": "https://polyhaven.com/a/rustig_koppie_puresky",
+  "license": "CC0 1.0",
+  "changed": "sun taken out, colours balanced, cut to the upper half and packed as sky-morning.webp"
+ },
+ {
+  "name": "Kloofendal 48D Partly Cloudy (Pure Sky)",
+  "by": "Greg Zaal, Jarod Guest / Poly Haven",
+  "url": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+  "license": "CC0 1.0",
+  "changed": "sun taken out, colours balanced, cut to the upper half and packed as sky-midday.webp"
+ },
+ {
+  "name": "Sunflowers (Pure Sky)",
+  "by": "Sergej Majboroda, Jarod Guest / Poly Haven",
+  "url": "https://polyhaven.com/a/sunflowers_puresky",
+  "license": "CC0 1.0",
+  "changed": "sun taken out, colours balanced, cut to the upper half and packed as sky-afternoon.webp"
+ },
+ {
+  "name": "Kloppenheim 06 (Pure Sky)",
+  "by": "Greg Zaal, Jarod Guest / Poly Haven",
+  "url": "https://polyhaven.com/a/kloppenheim_06_puresky",
+  "license": "CC0 1.0",
+  "changed": "sun taken out, colours balanced, cut to the upper half and packed as sky-late.webp"
+ },
+ {
+  "name": "Industrial Sunset 02 (Pure Sky)",
+  "by": "Jarod Guest, Sergej Majboroda / Poly Haven",
+  "url": "https://polyhaven.com/a/industrial_sunset_02_puresky",
+  "license": "CC0 1.0",
+  "changed": "sun taken out, colours balanced, cut to the upper half and packed as sky-dusk.webp"
+ },
+ {
+  "name": "Qwantani Moon Noon (Pure Sky)",
+  "by": "Greg Zaal, Jarod Guest / Poly Haven",
+  "url": "https://polyhaven.com/a/qwantani_moon_noon_puresky",
+  "license": "CC0 1.0",
+  "changed": "sun taken out, colours balanced, cut to the upper half and packed as sky-night.webp"
+ },
+ {
+  "name": "AgX tone curve, polynomial fit",
+  "by": "Troy Sobotka; fit by Benjamin Wrensch",
+  "url": "https://iolite-engine.com/blog_posts/minimal_agx_implementation",
+  "license": "MIT",
+  "changed": "firmer middle and slightly calmer colours, in sky.js"
+ }
+]

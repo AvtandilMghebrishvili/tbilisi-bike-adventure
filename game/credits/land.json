@@ -1,0 +1,51 @@
+[
+ {
+  "name": "Sentinel-2 L2A, tiles 38TMM 38TNM 38TML 38TNL, 5 June 2022 and 8 October 2023",
+  "by": "Contains modified Copernicus Sentinel data 2022, 2023 (ESA); cloud-optimised files by Element 84 on AWS Open Data",
+  "url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+  "license": "Copernicus Sentinel data, free and open use with attribution",
+  "changed": "two dates blended, shading removed, recoloured, streets, fields and pitches from the map drawn over it (above.webp, outer.webp)"
+ },
+ {
+  "name": "Terrain Tiles",
+  "by": "Mapzen / Tilezen; SRTM courtesy of NASA and USGS",
+  "url": "https://registry.opendata.aws/terrain-tiles/",
+  "license": "public domain (SRTM); attribution requested",
+  "changed": "buildings filtered out, cliffs, gorges, streets and river banks reshaped (terrain.bin, outer.bin)"
+ },
+ {
+  "name": "OpenStreetMap via Overture Maps: cliffs, streams, waterfalls, water, land use, streets, houses",
+  "by": "OpenStreetMap contributors, Overture Maps Foundation",
+  "url": "https://www.openstreetmap.org/copyright",
+  "license": "ODbL 1.0",
+  "changed": "packed for the game, used to shape and paint the land"
+ },
+ {
+  "name": "cliff_side",
+  "by": "James Ray Cock, Jenelle van Heerden, Dario Barresi",
+  "url": "https://polyhaven.com/a/cliff_side",
+  "license": "CC0",
+  "changed": "greyed in the shader; rock faces"
+ },
+ {
+  "name": "rough_block_wall",
+  "by": "Rob Tuytel",
+  "url": "https://polyhaven.com/a/rough_block_wall",
+  "license": "CC0",
+  "changed": "tinted; quay walls"
+ },
+ {
+  "name": "dry_ground_rocks",
+  "by": "Rob Tuytel",
+  "url": "https://polyhaven.com/a/dry_ground_rocks",
+  "license": "CC0",
+  "changed": "tinted; earth banks"
+ },
+ {
+  "name": "aerial_grass_rock",
+  "by": "Rob Tuytel",
+  "url": "https://polyhaven.com/a/aerial_grass_rock",
+  "license": "CC0",
+  "changed": "used as fine grain on slopes"
+ }
+]

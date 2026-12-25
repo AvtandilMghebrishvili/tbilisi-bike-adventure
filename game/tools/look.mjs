@@ -1,0 +1,4 @@
+// One module by itself, seconds instead of minutes: node tools/look.mjs outDir js/cars.js spec.json
+// spec: { "p": {…passed to lab()}, "w":1100, "h":620, "shots":[{ "n":"front", "cam":[4,1.6,6], "at":[0,.7,0], "fov":40, "hour":"afternoon", "t":0 }] }
+import { open, save } from './lib.mjs'; import fs from 'fs'; const [, , out, mod, sf] = process.argv, spec = JSON.parse(fs.readFileSync(sf)); fs.mkdirSync(out, { recursive: true });
+const o = await open('lab.html?m=' + mod, spec.w || 1100, spec.h || 620); try { await o.p.waitForFunction(() => window.ready, null, { timeout: 120000 }); await o.p.evaluate(p => window.lab.make(p), spec.p || {}); for (const s of spec.shots) { const r = await o.p.evaluate(s => window.lab.shot(s), s); save(`${out}/${s.n}.jpg`, r.u); console.log(s.n, 'triangles', r.tri, 'calls', r.calls); } } catch (e) { console.log('FAILED', e.message.slice(0, 1500)); } await o.close();

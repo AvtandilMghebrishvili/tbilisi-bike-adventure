@@ -1,0 +1,230 @@
+{
+"joints": [
+{
+"name": "root",
+"parent": null,
+"pos": [
+0.0,
+0.0,
+0.0
+]
+},
+{
+"name": "pelvis",
+"parent": "root",
+"pos": [
+0.0,
+0.8929,
+0.0142
+]
+},
+{
+"name": "spine_01",
+"parent": "pelvis",
+"pos": [
+0.0,
+0.9718,
+-0.0245
+]
+},
+{
+"name": "spine_02",
+"parent": "spine_01",
+"pos": [
+0.0,
+1.0355,
+-0.0091
+]
+},
+{
+"name": "spine_03",
+"parent": "spine_02",
+"pos": [
+0.0,
+1.1094,
+-0.0069
+]
+},
+{
+"name": "neck_01",
+"parent": "spine_03",
+"pos": [
+0.0,
+1.4315,
+0.0069
+]
+},
+{
+"name": "head",
+"parent": "neck_01",
+"pos": [
+0.0,
+1.5366,
+0.0439
+]
+},
+{
+"name": "clavicle_l",
+"parent": "spine_03",
+"pos": [
+0.0234,
+1.359,
+0.0241
+]
+},
+{
+"name": "upperarm_l",
+"parent": "clavicle_l",
+"pos": [
+0.1792,
+1.3364,
+0.0213
+]
+},
+{
+"name": "lowerarm_l",
+"parent": "upperarm_l",
+"pos": [
+0.3408,
+1.1546,
+0.022
+]
+},
+{
+"name": "hand_l",
+"parent": "lowerarm_l",
+"pos": [
+0.4628,
+1.0301,
+0.1846
+]
+},
+{
+"name": "fingers_l",
+"parent": "hand_l",
+"pos": [
+0.5073,
+0.9795,
+0.2611
+]
+},
+{
+"name": "thigh_l",
+"parent": "pelvis",
+"pos": [
+0.1017,
+0.8841,
+0.0064
+]
+},
+{
+"name": "calf_l",
+"parent": "thigh_l",
+"pos": [
+0.1422,
+0.4864,
+0.0393
+]
+},
+{
+"name": "foot_l",
+"parent": "calf_l",
+"pos": [
+0.1796,
+0.0692,
+0.0231
+]
+},
+{
+"name": "ball_l",
+"parent": "foot_l",
+"pos": [
+0.1844,
+0.0088,
+0.1406
+]
+},
+{
+"name": "clavicle_r",
+"parent": "spine_03",
+"pos": [
+-0.0234,
+1.359,
+0.0241
+]
+},
+{
+"name": "upperarm_r",
+"parent": "clavicle_r",
+"pos": [
+-0.1792,
+1.3364,
+0.0213
+]
+},
+{
+"name": "lowerarm_r",
+"parent": "upperarm_r",
+"pos": [
+-0.3408,
+1.1546,
+0.022
+]
+},
+{
+"name": "hand_r",
+"parent": "lowerarm_r",
+"pos": [
+-0.4628,
+1.0301,
+0.1846
+]
+},
+{
+"name": "fingers_r",
+"parent": "hand_r",
+"pos": [
+-0.5073,
+0.9795,
+0.2611
+]
+},
+{
+"name": "thigh_r",
+"parent": "pelvis",
+"pos": [
+-0.1017,
+0.8841,
+0.0064
+]
+},
+{
+"name": "calf_r",
+"parent": "thigh_r",
+"pos": [
+-0.1422,
+0.4864,
+0.0393
+]
+},
+{
+"name": "foot_r",
+"parent": "calf_r",
+"pos": [
+-0.1796,
+0.0692,
+0.0231
+]
+},
+{
+"name": "ball_r",
+"parent": "foot_r",
+"pos": [
+-0.1844,
+0.0088,
+0.1406
+]
+}
+],
+"height": 1.6778
+}

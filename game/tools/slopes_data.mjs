@@ -1,0 +1,3 @@
+// Lets the slope tools read the world files from disk the way the game asks for them (x.bin.json, x.json.z.json). files: { 'roads.bin': other path }
+import fs from 'fs'; import path from 'path'; import zlib from 'zlib'; const root = path.resolve(import.meta.dirname, '../site/data');
+export const serve = (files = {}) => { globalThis.fetch = async u => { const f = path.basename(u).replace('.bin.json', '.bin').replace('.json.z.json', '.json'), b = fs.readFileSync(files[f] || path.join(root, f)); return new Response(u.endsWith('.bin.json') ? JSON.stringify(b.toString('base64')) : u.endsWith('.z.json') ? JSON.stringify(zlib.deflateSync(b).toString('base64')) : b); }; };

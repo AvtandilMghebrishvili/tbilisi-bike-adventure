@@ -1,0 +1,296 @@
+[
+ {
+  "name": "Painted Plaster Wall",
+  "by": "Amal Kumar",
+  "url": "https://polyhaven.com/a/painted_plaster_wall",
+  "license": "CC0 1.0",
+  "changed": "evened out, repacked as site/tex/wall-plaster"
+ },
+ {
+  "name": "Medieval Red Brick",
+  "by": "Rob Tuytel",
+  "url": "https://polyhaven.com/a/medieval_red_brick",
+  "license": "CC0 1.0",
+  "changed": "evened out, repacked as site/tex/wall-brick"
+ },
+ {
+  "name": "Concrete Wall 006",
+  "by": "Dario Barresi, Charlotte Baglioni",
+  "url": "https://polyhaven.com/a/concrete_wall_006",
+  "license": "CC0 1.0",
+  "changed": "evened out, repacked as site/tex/wall-concrete"
+ },
+ {
+  "name": "Sandstone Blocks 08",
+  "by": "Rob Tuytel",
+  "url": "https://polyhaven.com/a/sandstone_blocks_08",
+  "license": "CC0 1.0",
+  "changed": "evened out, repacked as site/tex/wall-ashlar"
+ },
+ {
+  "name": "Clay Roof Tiles 03",
+  "by": "Amal Kumar",
+  "url": "https://polyhaven.com/a/clay_roof_tiles_03",
+  "license": "CC0 1.0",
+  "changed": "evened out, repacked as site/tex/wall-tiles"
+ },
+ {
+  "name": "Corrugated Iron 02",
+  "by": "Jenelle van Heerden, Sergej Majboroda",
+  "url": "https://polyhaven.com/a/corrugated_iron_02",
+  "license": "CC0 1.0",
+  "changed": "evened out, repacked as site/tex/wall-tin"
+ },
+ {
+  "name": "Damaged Plaster",
+  "by": "Amal Kumar",
+  "url": "https://polyhaven.com/a/damaged_plaster",
+  "license": "CC0 1.0",
+  "changed": "evened out, repacked as site/tex/wall-peeling"
+ },
+ {
+  "name": "Church Bricks 03",
+  "by": "Rob Tuytel",
+  "url": "https://polyhaven.com/a/church_bricks_03",
+  "license": "CC0 1.0",
+  "changed": "evened out, repacked as site/tex/wall-thinbrick"
+ },
+ {
+  "name": "Sandstone Blocks 05",
+  "by": "Rob Tuytel",
+  "url": "https://polyhaven.com/a/sandstone_blocks_05",
+  "license": "CC0 1.0",
+  "changed": "evened out, repacked as site/tex/wall-tuff"
+ },
+ {
+  "name": "Stone Tile Wall",
+  "by": "Charlotte Baglioni",
+  "url": "https://polyhaven.com/a/stone_tile_wall",
+  "license": "CC0 1.0",
+  "changed": "evened out, repacked as site/tex/wall-eclar; pores from White Stucco 02 added"
+ },
+ {
+  "name": "Rectangular Facade Tiles",
+  "by": "Charlotte Baglioni",
+  "url": "https://polyhaven.com/a/rectangular_facade_tiles",
+  "license": "CC0 1.0",
+  "changed": "evened out, repacked as site/tex/wall-ceramic"
+ },
+ {
+  "name": "White Stucco 02",
+  "by": "Dimitrios Savva",
+  "url": "https://polyhaven.com/a/white_stucco_02",
+  "license": "CC0 1.0",
+  "changed": "evened out, repacked as site/tex/wall-rough"
+ },
+ {
+  "name": "Brick Wall 13",
+  "by": "Rob Tuytel",
+  "url": "https://polyhaven.com/a/brick_wall_13",
+  "license": "CC0 1.0",
+  "changed": "evened out, repacked as site/tex/wall-whitebrick"
+ },
+ {
+  "name": "Weathered Plank Siding",
+  "by": "Dimitrios Savva",
+  "url": "https://polyhaven.com/a/weathered_plank_siding",
+  "license": "CC0 1.0",
+  "changed": "evened out, repacked as site/tex/wall-wood"
+ },
+ {
+  "name": "Bitumen",
+  "by": "Rob Tuytel",
+  "url": "https://polyhaven.com/a/bitumen",
+  "license": "CC0 1.0",
+  "changed": "evened out, repacked as site/tex/wall-bitumen"
+ },
+ {
+  "name": "Gravel023",
+  "by": "ambientCG (Lennart Demes)",
+  "url": "https://ambientcg.com/view?id=Gravel023",
+  "license": "CC0 1.0",
+  "changed": "evened out, repacked as site/tex/wall-gravel"
+ },
+ {
+  "name": "Wooden Bookshelf Worn",
+  "by": "Ulan Cabanilla",
+  "url": "https://polyhaven.com/a/wooden_bookshelf_worn",
+  "license": "CC0 1.0",
+  "changed": "rendered as a small picture in site/tex/wall-rooms.webp"
+ },
+ {
+  "name": "Book Encyclopedia Set 01",
+  "by": "John Malcolm",
+  "url": "https://polyhaven.com/a/book_encyclopedia_set_01",
+  "license": "CC0 1.0",
+  "changed": "rendered as a small picture in site/tex/wall-rooms.webp"
+ },
+ {
+  "name": "Brass Vase 01",
+  "by": "Rico Cilliers",
+  "url": "https://polyhaven.com/a/brass_vase_01",
+  "license": "CC0 1.0",
+  "changed": "rendered as a small picture in site/tex/wall-rooms.webp"
+ },
+ {
+  "name": "Potted Plant 04",
+  "by": "James Ray Cock",
+  "url": "https://polyhaven.com/a/potted_plant_04",
+  "license": "CC0 1.0",
+  "changed": "rendered as a small picture in site/tex/wall-rooms.webp"
+ },
+ {
+  "name": "Sofa 02",
+  "by": "Kirill Sannikov",
+  "url": "https://polyhaven.com/a/sofa_02",
+  "license": "CC0 1.0",
+  "changed": "rendered as a small picture in site/tex/wall-rooms.webp"
+ },
+ {
+  "name": "Hanging Picture Frame 01",
+  "by": "James Ray Cock",
+  "url": "https://polyhaven.com/a/hanging_picture_frame_01",
+  "license": "CC0 1.0",
+  "changed": "rendered as a small picture in site/tex/wall-rooms.webp"
+ },
+ {
+  "name": "Hanging Picture Frame 02",
+  "by": "James Ray Cock",
+  "url": "https://polyhaven.com/a/hanging_picture_frame_02",
+  "license": "CC0 1.0",
+  "changed": "rendered as a small picture in site/tex/wall-rooms.webp"
+ },
+ {
+  "name": "Vintage Cabinet 01",
+  "by": "Rico Cilliers",
+  "url": "https://polyhaven.com/a/vintage_cabinet_01",
+  "license": "CC0 1.0",
+  "changed": "rendered as a small picture in site/tex/wall-rooms.webp"
+ },
+ {
+  "name": "Television 01",
+  "by": "Gabriel Radić",
+  "url": "https://polyhaven.com/a/Television_01",
+  "license": "CC0 1.0",
+  "changed": "rendered as a small picture in site/tex/wall-rooms.webp"
+ },
+ {
+  "name": "Side Table 01",
+  "by": "James Ray Cock",
+  "url": "https://polyhaven.com/a/side_table_01",
+  "license": "CC0 1.0",
+  "changed": "rendered as a small picture in site/tex/wall-rooms.webp"
+ },
+ {
+  "name": "Round Wooden Table 01",
+  "by": "Ulan Cabanilla",
+  "url": "https://polyhaven.com/a/round_wooden_table_01",
+  "license": "CC0 1.0",
+  "changed": "rendered as a small picture in site/tex/wall-rooms.webp"
+ },
+ {
+  "name": "Dining Chair 02",
+  "by": "James Ray Cock",
+  "url": "https://polyhaven.com/a/dining_chair_02",
+  "license": "CC0 1.0",
+  "changed": "rendered as a small picture in site/tex/wall-rooms.webp"
+ },
+ {
+  "name": "Fancy Picture Frame 01",
+  "by": "Rob Tuytel, Rico Cilliers",
+  "url": "https://polyhaven.com/a/fancy_picture_frame_01",
+  "license": "CC0 1.0",
+  "changed": "rendered as a small picture in site/tex/wall-rooms.webp"
+ },
+ {
+  "name": "Painted Wooden Cabinet",
+  "by": "Kirill Sannikov",
+  "url": "https://polyhaven.com/a/painted_wooden_cabinet",
+  "license": "CC0 1.0",
+  "changed": "rendered as a small picture in site/tex/wall-rooms.webp"
+ },
+ {
+  "name": "Mid Century Lounge Chair",
+  "by": "Kuutti Siitonen",
+  "url": "https://polyhaven.com/a/mid_century_lounge_chair",
+  "license": "CC0 1.0",
+  "changed": "rendered as a small picture in site/tex/wall-rooms.webp"
+ },
+ {
+  "name": "Pachira Aquatica 01",
+  "by": "Rob Tuytel, Rico Cilliers",
+  "url": "https://polyhaven.com/a/pachira_aquatica_01",
+  "license": "CC0 1.0",
+  "changed": "rendered as a small picture in site/tex/wall-rooms.webp"
+ },
+ {
+  "name": "Arm Chair 01",
+  "by": "Kirill Sannikov",
+  "url": "https://polyhaven.com/a/ArmChair_01",
+  "license": "CC0 1.0",
+  "changed": "rendered as a small picture in site/tex/wall-rooms.webp"
+ },
+ {
+  "name": "Metal Office Desk",
+  "by": "Ulan Cabanilla",
+  "url": "https://polyhaven.com/a/metal_office_desk",
+  "license": "CC0 1.0",
+  "changed": "rendered as a small picture in site/tex/wall-rooms.webp"
+ },
+ {
+  "name": "Steel Frame Shelves 01",
+  "by": "James Ray Cock",
+  "url": "https://polyhaven.com/a/steel_frame_shelves_01",
+  "license": "CC0 1.0",
+  "changed": "rendered as a small picture in site/tex/wall-rooms.webp"
+ },
+ {
+  "name": "Desk Lamp Arm 01",
+  "by": "Yann Kervran, Kuutti Siitonen",
+  "url": "https://polyhaven.com/a/desk_lamp_arm_01",
+  "license": "CC0 1.0",
+  "changed": "rendered as a small picture in site/tex/wall-rooms.webp"
+ },
+ {
+  "name": "Classic Console 01",
+  "by": "Kirill Sannikov",
+  "url": "https://polyhaven.com/a/ClassicConsole_01",
+  "license": "CC0 1.0",
+  "changed": "rendered as a small picture in site/tex/wall-rooms.webp"
+ },
+ {
+  "name": "Ornate Mirror 01",
+  "by": "James Ray Cock",
+  "url": "https://polyhaven.com/a/ornate_mirror_01",
+  "license": "CC0 1.0",
+  "changed": "rendered as a small picture in site/tex/wall-rooms.webp"
+ },
+ {
+  "name": "Potted Plant 01",
+  "by": "Rico Cilliers",
+  "url": "https://polyhaven.com/a/potted_plant_01",
+  "license": "CC0 1.0",
+  "changed": "rendered as a small picture in site/tex/wall-rooms.webp"
+ },
+ {
+  "name": "Potted Plant 02",
+  "by": "Rico Cilliers",
+  "url": "https://polyhaven.com/a/potted_plant_02",
+  "license": "CC0 1.0",
+  "changed": "rendered as a small picture in site/tex/wall-rooms.webp"
+ },
+ {
+  "name": "Chandelier 03",
+  "by": "Kirill Sannikov",
+  "url": "https://polyhaven.com/a/Chandelier_03",
+  "license": "CC0 1.0",
+  "changed": "rendered as a small picture in site/tex/wall-rooms.webp"
+ },
+ {
+  "name": "Modern Ceiling Lamp 01",
+  "by": "James Ray Cock",
+  "url": "https://polyhaven.com/a/modern_ceiling_lamp_01",
+  "license": "CC0 1.0",
+  "changed": "rendered as a small picture in site/tex/wall-rooms.webp"
+ }
+]

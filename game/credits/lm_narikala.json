@@ -1,0 +1,4 @@
+[
+ { "name": "Old Stone Wall", "by": "Charlotte Baglioni, Poly Haven", "url": "https://polyhaven.com/a/old_stone_wall", "license": "CC0 1.0", "changed": "Cut to 1024 px, evened out, colour and height packed into tex/lm-nari-d.webp, normals into tex/lm-nari-n.webp" },
+ { "name": "MakeHuman base mesh and shape targets", "by": "MakeHuman team", "url": "https://github.com/makehumancommunity/makehuman", "license": "CC0 1.0", "changed": "Head only, reshaped and fused into our own sculpture of Kartlis Deda (models/lm-nari-mother.glb, lm-nari-mother-far.glb)" }
+]

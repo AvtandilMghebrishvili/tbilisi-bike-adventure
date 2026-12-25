@@ -1,0 +1,37 @@
+[
+ {
+  "name": "Leather driving gloves – 3D Scan",
+  "by": "Eve Bat Studios",
+  "url": "https://sketchfab.com/3d-models/e47dd2b1c075455e85962ccc8330170e",
+  "license": "CC BY 4.0",
+  "changed": "One glove posed round a handlebar grip, thinned to 7,600 triangles, dyed brown, colour and relief baked to 1024 px; wrist and sleeve added"
+ },
+ {
+  "name": "MakeHuman body, skin (young_caucasian_male), short02 hair, eyebrow007, eyes",
+  "by": "MakeHuman team",
+  "url": "http://www.makehumancommunity.org/",
+  "license": "CC0 1.0",
+  "changed": "The rider: own proportions, one atlas, thinned, skinned to the 22 joints of the game"
+ },
+ {
+  "name": "elvs_hooded_sweat_jacket1",
+  "by": "Elvaerwyn (MakeHuman community)",
+  "url": "http://www.makehumancommunity.org/clothes.html",
+  "license": "CC BY",
+  "changed": "Fitted to the rider, recoloured grey, thinned"
+ },
+ {
+  "name": "punkduck_male_classic_jeans",
+  "by": "punkduck (MakeHuman community)",
+  "url": "http://www.makehumancommunity.org/clothes.html",
+  "license": "CC BY 4.0",
+  "changed": "Fitted to the rider, recoloured blue, thinned"
+ },
+ {
+  "name": "culturalibre_sneakers",
+  "by": "culturalibre, after yanix (MakeHuman community)",
+  "url": "http://www.makehumancommunity.org/clothes.html",
+  "license": "CC BY",
+  "changed": "Fitted to the rider, thinned"
+ }
+]

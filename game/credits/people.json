@@ -1,0 +1,261 @@
+[
+ {
+  "name": "MakeHuman base mesh, shape targets, system assets (skins, eyes, eyebrows, hair, clothes)",
+  "by": "MakeHuman team",
+  "url": "https://github.com/makehumancommunity/makehuman",
+  "license": "CC0 1.0",
+  "changed": "bodies shaped with our own slider values (no real person), 22 joints instead of the game rig, hidden faces removed, simplified to three levels, pictures repacked"
+ },
+ {
+  "name": "MakeHuman community assets (pants01): cortu_cargo_pants",
+  "by": "Cortu",
+  "url": "https://static.makehumancommunity.org/assets/assetpacks/pants01.html",
+  "license": "CC0 1.0",
+  "changed": "fitted to our own bodies, simplified to three levels, repacked into small atlases, recoloured in game"
+ },
+ {
+  "name": "MakeHuman community assets (shoes02): dressupdoc_balletflat1",
+  "by": "DressUpDoc",
+  "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html",
+  "license": "CC BY 4.0",
+  "changed": "fitted to our own bodies, simplified to three levels, repacked into small atlases, recoloured in game"
+ },
+ {
+  "name": "MakeHuman community assets (hats03): elvs_charity_veil1, elvs_male_flat_cap1",
+  "by": "Elvaerwyn",
+  "url": "https://static.makehumancommunity.org/assets/assetpacks/hats03.html",
+  "license": "CC BY 4.0",
+  "changed": "fitted to our own bodies, simplified to three levels, repacked into small atlases, recoloured in game"
+ },
+ {
+  "name": "MakeHuman community assets (shirts02): elvs_hooded_sweat_jacket1",
+  "by": "Elvaerwyn",
+  "url": "https://static.makehumancommunity.org/assets/assetpacks/shirts02.html",
+  "license": "CC BY 4.0",
+  "changed": "fitted to our own bodies, simplified to three levels, repacked into small atlases, recoloured in game"
+ },
+ {
+  "name": "MakeHuman community assets (skirts02): elvs_gored_midi_skirt",
+  "by": "Elvaerwyn",
+  "url": "https://static.makehumancommunity.org/assets/assetpacks/skirts02.html",
+  "license": "CC BY 4.0",
+  "changed": "fitted to our own bodies, simplified to three levels, repacked into small atlases, recoloured in game"
+ },
+ {
+  "name": "MakeHuman community assets (hair01): toigo_curled_under_bob, toigo_inverted_bob",
+  "by": "MargaretToigo",
+  "url": "https://static.makehumancommunity.org/assets/assetpacks/hair01.html",
+  "license": "CC0 1.0",
+  "changed": "fitted to our own bodies, simplified to three levels, repacked into small atlases, recoloured in game"
+ },
+ {
+  "name": "MakeHuman community assets (pants01): toigo_wool_pants",
+  "by": "MargaretToigo",
+  "url": "https://static.makehumancommunity.org/assets/assetpacks/pants01.html",
+  "license": "CC0 1.0",
+  "changed": "fitted to our own bodies, simplified to three levels, repacked into small atlases, recoloured in game"
+ },
+ {
+  "name": "MakeHuman community assets (shoes01): toigo_flats",
+  "by": "MargaretToigo",
+  "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes01.html",
+  "license": "CC0 1.0",
+  "changed": "fitted to our own bodies, simplified to three levels, repacked into small atlases, recoloured in game"
+ },
+ {
+  "name": "MakeHuman community assets (skins01): toigo_light_skin_female_bronze, toigo_light_skin_with_natural_makeup",
+  "by": "MargaretToigo",
+  "url": "https://static.makehumancommunity.org/assets/assetpacks/skins01.html",
+  "license": "CC0 1.0",
+  "changed": "fitted to our own bodies, simplified to three levels, repacked into small atlases, recoloured in game"
+ },
+ {
+  "name": "MakeHuman community assets (skins02): toigo_light_skin_male_freckles",
+  "by": "MargaretToigo",
+  "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html",
+  "license": "CC0 1.0",
+  "changed": "fitted to our own bodies, simplified to three levels, repacked into small atlases, recoloured in game"
+ },
+ {
+  "name": "MakeHuman community assets (suits01): toigo_female_suit, toigo_male_suit_tie_and_jacket",
+  "by": "MargaretToigo",
+  "url": "https://static.makehumancommunity.org/assets/assetpacks/suits01.html",
+  "license": "CC0 1.0",
+  "changed": "fitted to our own bodies, simplified to three levels, repacked into small atlases, recoloured in game"
+ },
+ {
+  "name": "MakeHuman community assets (hats03): mindfront_knitted_hat_01",
+  "by": "Mindfront",
+  "url": "https://static.makehumancommunity.org/assets/assetpacks/hats03.html",
+  "license": "CC BY 4.0",
+  "changed": "fitted to our own bodies, simplified to three levels, repacked into small atlases, recoloured in game"
+ },
+ {
+  "name": "MakeHuman community assets (pants02): mindfront_male_trousers_2",
+  "by": "Mindfront",
+  "url": "https://static.makehumancommunity.org/assets/assetpacks/pants02.html",
+  "license": "CC BY 4.0",
+  "changed": "fitted to our own bodies, simplified to three levels, repacked into small atlases, recoloured in game"
+ },
+ {
+  "name": "MakeHuman community assets (shirts02): mindfront_cardigan_long_open_front, mindfront_knitted_sweater_01, mindfront_knitted_sweater_02",
+  "by": "Mindfront",
+  "url": "https://static.makehumancommunity.org/assets/assetpacks/shirts02.html",
+  "license": "CC BY 4.0",
+  "changed": "fitted to our own bodies, simplified to three levels, repacked into small atlases, recoloured in game"
+ },
+ {
+  "name": "MakeHuman community assets (shoes02): mindfront_shoes_oxford_male",
+  "by": "Mindfront",
+  "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html",
+  "license": "CC BY 4.0",
+  "changed": "fitted to our own bodies, simplified to three levels, repacked into small atlases, recoloured in game"
+ },
+ {
+  "name": "MakeHuman community assets (shoes03): mindfront_shoes_biker_boots_male",
+  "by": "Mindfront",
+  "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes03.html",
+  "license": "CC BY 4.0",
+  "changed": "fitted to our own bodies, simplified to three levels, repacked into small atlases, recoloured in game"
+ },
+ {
+  "name": "MakeHuman community assets (skins01): onlytheghosts_middle_aged_eurasian_female",
+  "by": "OnlyTheGhosts",
+  "url": "https://static.makehumancommunity.org/assets/assetpacks/skins01.html",
+  "license": "CC0 1.0",
+  "changed": "fitted to our own bodies, simplified to three levels, repacked into small atlases, recoloured in game"
+ },
+ {
+  "name": "MakeHuman community assets (skins02): onlytheghosts_old_eurasian_male",
+  "by": "OnlyTheGhosts",
+  "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html",
+  "license": "CC0 1.0",
+  "changed": "fitted to our own bodies, simplified to three levels, repacked into small atlases, recoloured in game"
+ },
+ {
+  "name": "MakeHuman community assets (hair01): rehmanpolanski_hair_bun_brown",
+  "by": "RehmanPolanski",
+  "url": "https://static.makehumancommunity.org/assets/assetpacks/hair01.html",
+  "license": "CC0 1.0",
+  "changed": "fitted to our own bodies, simplified to three levels, repacked into small atlases, recoloured in game"
+ },
+ {
+  "name": "MakeHuman community assets (hair03): culturalibre_hair_14",
+  "by": "culturalibre",
+  "url": "https://static.makehumancommunity.org/assets/assetpacks/hair03.html",
+  "license": "CC BY 4.0",
+  "changed": "fitted to our own bodies, simplified to three levels, repacked into small atlases, recoloured in game"
+ },
+ {
+  "name": "MakeHuman community assets (hair01): culturalibre_hair_01, culturalibre_hair_02, culturalibre_hair_05",
+  "by": "culturalibre",
+  "url": "https://static.makehumancommunity.org/assets/assetpacks/hair01.html",
+  "license": "CC0 1.0",
+  "changed": "fitted to our own bodies, simplified to three levels, repacked into small atlases, recoloured in game"
+ },
+ {
+  "name": "MakeHuman community assets (shirts02): janexx_old_female_sweater",
+  "by": "janexx",
+  "url": "https://static.makehumancommunity.org/assets/assetpacks/shirts02.html",
+  "license": "CC BY 4.0",
+  "changed": "fitted to our own bodies, simplified to three levels, repacked into small atlases, recoloured in game"
+ },
+ {
+  "name": "MakeHuman community assets (skins02): jartur69_middleage_slavic_male_with_genitals_and_beard, jartur69_old_slavic_male_with_genitals_and_beard",
+  "by": "jartur69",
+  "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html",
+  "license": "CC0 1.0",
+  "changed": "fitted to our own bodies, simplified to three levels, repacked into small atlases, recoloured in game"
+ },
+ {
+  "name": "MakeHuman community assets (equipment03): punkduck_handbag01",
+  "by": "punkduck",
+  "url": "https://static.makehumancommunity.org/assets/assetpacks/equipment03.html",
+  "license": "CC BY 4.0",
+  "changed": "fitted to our own bodies, simplified to three levels, repacked into small atlases, recoloured in game"
+ },
+ {
+  "name": "MakeHuman community assets (hair03): punkduck_alpha7_curly",
+  "by": "punkduck",
+  "url": "https://static.makehumancommunity.org/assets/assetpacks/hair03.html",
+  "license": "CC BY 4.0",
+  "changed": "fitted to our own bodies, simplified to three levels, repacked into small atlases, recoloured in game"
+ },
+ {
+  "name": "MakeHuman community assets (pants02): punkduck_female_tight_jeans, punkduck_male_classic_jeans",
+  "by": "punkduck",
+  "url": "https://static.makehumancommunity.org/assets/assetpacks/pants02.html",
+  "license": "CC BY 4.0",
+  "changed": "fitted to our own bodies, simplified to three levels, repacked into small atlases, recoloured in game"
+ },
+ {
+  "name": "MakeHuman community assets (shoes02): punkduck_comfortable_sneakers, punkduck_running_shoes_01",
+  "by": "punkduck",
+  "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html",
+  "license": "CC BY 4.0",
+  "changed": "fitted to our own bodies, simplified to three levels, repacked into small atlases, recoloured in game"
+ },
+ {
+  "name": "MakeHuman community assets (shoes03): punkduck_female_half-boots, punkduck_female_knee_boots",
+  "by": "punkduck",
+  "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes03.html",
+  "license": "CC BY 4.0",
+  "changed": "fitted to our own bodies, simplified to three levels, repacked into small atlases, recoloured in game"
+ },
+ {
+  "name": "coat, belted",
+  "by": "3DGunsmith",
+  "url": "https://sketchfab.com/3d-models/4bc89e3be7fb4c11b3b1153e9ea384dd",
+  "license": "CC BY 4.0",
+  "changed": "re-posed and fitted to our bodies, linings removed, simplified, pictures repacked and recoloured"
+ },
+ {
+  "name": "coat, long",
+  "by": "nicoletabb",
+  "url": "https://sketchfab.com/3d-models/e31287fefdfb444aaae36ce68fa5ce16",
+  "license": "CC BY 4.0",
+  "changed": "re-posed and fitted to our bodies, linings removed, simplified, pictures repacked and recoloured"
+ },
+ {
+  "name": "peacoat",
+  "by": "Shaquille Horton-Mcglaston",
+  "url": "https://sketchfab.com/3d-models/83d077705836402eb86e713d3396f9be",
+  "license": "CC BY 4.0",
+  "changed": "re-posed and fitted to our bodies, linings removed, simplified, pictures repacked and recoloured"
+ },
+ {
+  "name": "jacket, zipped",
+  "by": "abbyrobb1417",
+  "url": "https://sketchfab.com/3d-models/0f3749cd30f143f9a3f2ae50fd8237e9",
+  "license": "CC BY 4.0",
+  "changed": "re-posed and fitted to our bodies, linings removed, simplified, pictures repacked and recoloured"
+ },
+ {
+  "name": "frock coat",
+  "by": "Digital Dressmaker",
+  "url": "https://sketchfab.com/3d-models/bb2d52721c394447904afa41f70ca56c",
+  "license": "CC BY 4.0",
+  "changed": "re-posed and fitted to our bodies, linings removed, simplified, pictures repacked and recoloured"
+ },
+ {
+  "name": "leather jacket",
+  "by": "Patrick Murray",
+  "url": "https://sketchfab.com/3d-models/8f9de2ea0e2349ddbc86ca1fde1a029b",
+  "license": "CC BY 4.0",
+  "changed": "re-posed and fitted to our bodies, linings removed, simplified, pictures repacked and recoloured"
+ },
+ {
+  "name": "backpack",
+  "by": "SmallpolyArt",
+  "url": "https://sketchfab.com/3d-models/d4b6b11d41ea401e98384401df735c12",
+  "license": "CC BY 4.0",
+  "changed": "re-posed and fitted to our bodies, linings removed, simplified, pictures repacked and recoloured"
+ },
+ {
+  "name": "MakeHuman community assets (hair01): toigo_blunt_bob",
+  "by": "MargaretToigo",
+  "url": "https://static.makehumancommunity.org/assets/assetpacks/hair01.html",
+  "license": "CC0 1.0",
+  "changed": "fitted to our own bodies, simplified to three levels, repacked into small atlases, recoloured in game"
+ }
+]

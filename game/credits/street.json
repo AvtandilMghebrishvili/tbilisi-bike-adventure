@@ -1,0 +1,107 @@
+[
+ {
+  "name": "Street Electric Boxes - Urban Tbilisi",
+  "by": "Nik",
+  "url": "https://sketchfab.com/3d-models/1d7c31e9970842cbaef2e339e8a4504a",
+  "license": "CC BY 4.0",
+  "changed": "wall and pavement cut away, thinned to 3000 triangles, picture reduced"
+ },
+ {
+  "name": "Back Alley Electric Boxes - Urban Tbilisi",
+  "by": "Nik",
+  "url": "https://sketchfab.com/3d-models/c6bf065ea05c40a393a4e3b7aa4e1258",
+  "license": "CC BY 4.0",
+  "changed": "wall and pavement cut away, thinned, picture reduced"
+ },
+ {
+  "name": "Electric box with graffiti",
+  "by": "Nik",
+  "url": "https://sketchfab.com/3d-models/743dc17a9b7e4fce8d586e2d230fa792",
+  "license": "CC BY 4.0",
+  "changed": "wall and pavement cut away, thinned, picture reduced"
+ },
+ {
+  "name": "Street Gas Meter",
+  "by": "Nik",
+  "url": "https://sketchfab.com/3d-models/d318d1765d4d4e268cc148cc0b231a23",
+  "license": "CC BY 4.0",
+  "changed": "wall and pavement cut away, thinned, picture reduced"
+ },
+ {
+  "name": "Street Lamp 01",
+  "by": "Poly Haven",
+  "url": "https://polyhaven.com/a/street_lamp_01",
+  "license": "CC0",
+  "changed": "thinned, packed in one atlas"
+ },
+ {
+  "name": "Street Lamp 02",
+  "by": "Poly Haven",
+  "url": "https://polyhaven.com/a/street_lamp_02",
+  "license": "CC0",
+  "changed": "thinned, packed in one atlas"
+ },
+ {
+  "name": "Utility Box 01",
+  "by": "Poly Haven",
+  "url": "https://polyhaven.com/a/utility_box_01",
+  "license": "CC0",
+  "changed": "thinned, packed in one atlas"
+ },
+ {
+  "name": "Utility Box 02",
+  "by": "Poly Haven",
+  "url": "https://polyhaven.com/a/utility_box_02",
+  "license": "CC0",
+  "changed": "thinned, packed in one atlas"
+ },
+ {
+  "name": "Trashbag",
+  "by": "Poly Haven",
+  "url": "https://polyhaven.com/a/trashbag",
+  "license": "CC0",
+  "changed": "thinned, packed in one atlas"
+ },
+ {
+  "name": "Cardboard Box 01",
+  "by": "Poly Haven",
+  "url": "https://polyhaven.com/a/cardboard_box_01",
+  "license": "CC0",
+  "changed": "thinned, packed in one atlas"
+ },
+ {
+  "name": "Fire Hydrant",
+  "by": "Poly Haven",
+  "url": "https://polyhaven.com/a/fire_hydrant",
+  "license": "CC0",
+  "changed": "thinned, packed in one atlas"
+ },
+ {
+  "name": "Concrete Road Barrier 02",
+  "by": "Poly Haven",
+  "url": "https://polyhaven.com/a/concrete_road_barrier_02",
+  "license": "CC0",
+  "changed": "thinned, packed in one atlas"
+ },
+ {
+  "name": "Metal Trash Can",
+  "by": "Poly Haven",
+  "url": "https://polyhaven.com/a/metal_trash_can",
+  "license": "CC0",
+  "changed": "thinned, packed in one atlas"
+ },
+ {
+  "name": "Paint001, PaintedMetal006, CorrugatedSteel005, Concrete034, Granite002A, Wood051, Plastic010, Metal046A, PaintedPlaster017, Cardboard002, Bricks076A, LeafSet005, Rubber004, Ground048",
+  "by": "ambientCG (Lennart Demes)",
+  "url": "https://ambientcg.com",
+  "license": "CC0",
+  "changed": "made neutral, stained, reduced to 512, stacked"
+ },
+ {
+  "name": "Noto Sans, Noto Sans Georgian (lettering drawn into the signs)",
+  "by": "The Noto Project Authors",
+  "url": "https://github.com/notofonts",
+  "license": "SIL OFL 1.1",
+  "changed": "rendered to a picture"
+ }
+]

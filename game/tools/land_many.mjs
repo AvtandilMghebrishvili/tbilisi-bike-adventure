@@ -1,0 +1,11 @@
+// The landing rule of main.js on thousands of random points, without a browser: node tools/land_many.mjs [n] [seed]
+import fs from 'fs'; import zlib from 'zlib'; import path from 'path'; const root = path.resolve(import.meta.dirname, '../site'), J = f => path.join(root, f), n = +(process.argv[2] || 2000), seed = +(process.argv[3] || 1);
+globalThis.fetch = async u => u.endsWith('.z.json') ? new Response(JSON.stringify(zlib.deflateSync(fs.readFileSync(J(u.slice(0, -7)))).toString('base64'))) : u.endsWith('.bin.json') ? new Response(JSON.stringify(fs.readFileSync(J(u.slice(0, -5))).toString('base64'))) : new Response(fs.readFileSync(J(u)));
+const World = await import(J('js/world.js')); await World.load(() => { }); World.index(); const { W, TS, nearest, along, floor, rand } = World, src = fs.readFileSync(J('js/main.js'), 'utf8'), a = src.indexOf('function spot('), b = src.indexOf('function land(');
+const { spot, housed, inLake } = new Function('W', 'TS', 'nearest', 'along', src.slice(a, b) + '\nreturn { spot, housed, inLake };')(W, TS, nearest, along), R = rand(seed * 7919), bad = {}; let ms = 0, far = 0, ok = 0;
+for (let i = 0; i < n; i++) {
+  const x = W.X0 + R() * (W.X1 - W.X0), z = W.Z0 + R() * (W.Z1 - W.Z0), t = performance.now(), s = spot(x, z), dt = performance.now() - t; ms = Math.max(ms, dt); const say = (k, v) => { (bad[k] ||= []).push([x | 0, z | 0, v]); }; if (!s) { say('no road', 0); continue; }
+  const c = Math.cos(s.a), q = Math.sin(s.a), y = floor(s.x, s.z, W.h(s.x, s.z) + 12).h, up = (W.h(s.x + q * 2, s.z + c * 2) - W.h(s.x - q * 2, s.z - c * 2)) / 4; let g = 0;
+  if (housed(s.x, s.z, .5)) g = say('in a wall', 0) || 1; else if (housed(s.x + q * 3, s.z + c * 3, .4)) g = say('wall ahead', 0) || 1; if (Math.abs(up) > .3) g = say('steep', up.toFixed(2)) || 1; if (inLake(s.x, s.z)) g = say('in a lake', 0) || 1; if (!(Math.abs(y - W.h(s.x, s.z)) < 9)) g = say('height', y - W.h(s.x, s.z)) || 1; if (Math.min(s.x - W.X0, W.X1 - s.x, s.z - W.Z0, W.Z1 - s.z) < 165) g = say('rim', 0) || 1; const l = Math.hypot(s.x - x, s.z - z); far = Math.max(far, l); if (!g) ok++;
+}
+console.log(ok, 'good of', n, 'slowest ms', ms | 0, 'farthest m', far | 0); for (const k in bad) console.log(k, bad[k].length, JSON.stringify(bad[k].slice(0, 6)));
