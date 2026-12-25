@@ -114,3 +114,4 @@ Areas (stay inside yours):
 - `w11tamar`: Tamarashvili Avenue from the hill crossing to the Gulf station: hippodrome corner, SOCAR, Gulf, coffee place and yard entrance, Institute of Physics (x -4900..-4350, z -3160..-2850).
 
 Nothing may stand on a street: `aside(x, z, m)`, `beside(line)`, `offStreets(outline)`, `onStreet(x, z, m)` in landmarks/stadium.js (call them in build(), when the streets have their widths); check with `node tools/onroad_test.mjs`.
+- Missions: `site/js/jobs.js` (words, places) and `site/js/missions.js`; after a change run `node tools/jobs_test.mjs`. See notes/missions.md.

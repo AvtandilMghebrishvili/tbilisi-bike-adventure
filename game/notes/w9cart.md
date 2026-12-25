@@ -1,4 +1,5 @@
 # Flying cart (w9cart)
+**Changed 25 Dec 2026:** no settings row any more; the button is always on the screen, see notes/missions.md.
 `site/js/cart.js`, asked for by `theCart(1)` in main.js only when `save.cart` is 1 (settings row in ui.js). Off: no file, no button, no keys. In dist/ all scripts are one file, so there it is only not run.
 - **Craft** (own design in the spirit of the film's cart, one seat): about 30k triangles, 3 textured materials + propeller smear + lantern; pictures from site/tex (`leaf-bark`, `leaf-barkn`, `wall-wood`), cloth painted on a canvas. Space: z forward, wheels on y = 0. Shapes: `Geo.tube/box/turned/wind/sheet`. Cloth moves in the vertex shader (`wind`).
 - **Rider** is `bike.rider`, moved into `cart.m.body` and back; `cart.pose` sets hands on the lever.

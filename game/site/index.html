@@ -16,6 +16,8 @@
 <div id="dial" class="hud r" aria-hidden="true"><svg viewBox="0 0 120 120"><g id="spokes"></g></svg><b id="kmh">0</b><i data-en="km/h">კმ/სთ</i></div>
 <button id="mini" class="hud r" data-go="map" data-label-en="Open the city map" aria-label="ქალაქის რუკა"><canvas width="360" height="420"></canvas></button>
 <div id="btns" class="hud r f">
+<button id="b-cart" data-label-en="Flying cart" aria-label="საფრენი ურემი" aria-pressed="false"><svg viewBox="0 0 24 24"><use href="#i-cart"/></svg></button>
+<button id="b-jobs" data-label-en="Missions" aria-label="მისიები"><svg viewBox="0 0 24 24"><use href="#i-jobs"/></svg></button>
 <button id="b-walk" class="ro" data-label-en="Get off or on" aria-label="ჩამოსვლა ან შეჯდომა"><svg viewBox="0 0 24 24"><use href="#i-walk"/></svg></button>
 <button id="b-bell" class="ro" data-label-en="Bell" aria-label="ზარი"><svg viewBox="0 0 24 24"><use href="#i-bell"/></svg></button>
 <button id="b-view" class="ro" data-label-en="First or third person" aria-label="საიდან უყურებ"><svg viewBox="0 0 24 24"><use href="#i-view"/></svg></button>
@@ -29,6 +31,8 @@
 <div id="thumb" hidden aria-hidden="true"><i></i></div>
 <div id="help" class="hud f"><p id="helptext"></p><button id="b-random" data-en="Surprise me">სადაც მოხვდება</button></div>
 <div id="attr" class="hud f r">© OpenStreetMap contributors</div>
+<button id="job" class="hud r" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l7 18-7-4-7 4z" fill="currentColor"/></svg><span><b></b><small></small></span><em></em></button>
+<div id="say" role="status" aria-live="polite" hidden><b></b><p></p><span></span></div>
 <div id="toast" role="status"></div>
 <div id="card" role="status" aria-live="polite"><i></i><div><small data-en="Found">ნაპოვნია</small><b></b><span></span></div></div>
 
@@ -39,6 +43,7 @@
 <button data-go="fly"><svg viewBox="0 0 24 24"><use href="#i-fly"/></svg><span data-en="Fly over the city">ქალაქის თავზე</span></button>
 <button data-go="map"><svg viewBox="0 0 24 24"><use href="#i-map"/></svg><span data-en="City plan">ქალაქის გეგმა</span></button>
 <button data-go="photo"><svg viewBox="0 0 24 24"><use href="#i-photo"/></svg><span data-en="Take a picture">სურათის გადაღება</span></button>
+<button data-go="jobs"><svg viewBox="0 0 24 24"><use href="#i-jobs"/></svg><span data-en="Missions">მისიები</span><small id="jc"></small></button>
 <button data-go="finds"><svg viewBox="0 0 24 24"><use href="#i-find"/></svg><span data-en="Finds">აღმოჩენები</span><small id="fc"></small></button>
 <button data-go="garage"><svg viewBox="0 0 24 24"><use href="#i-garage"/></svg><span data-en="Garage">ფარეხი</span></button>
 <button data-go="settings"><svg viewBox="0 0 24 24"><use href="#i-set"/></svg><span data-en="Settings">პარამეტრები</span></button>
@@ -47,6 +52,7 @@
 <footer><div class="langs" id="m-lang"></div><span>© OpenStreetMap contributors</span></footer></div></section>
 
 <section class="page" id="p-finds" hidden><div class="sheet"><button class="x" data-go="back" data-en="Close">დახურვა</button><h2 data-en="Finds">აღმოჩენები</h2><div id="fbar"><i></i></div><p id="fsum"></p><h3 data-en="Around town">ქალაქში</h3><ul id="flist-place" class="flist"></ul><h3 data-en="In the saddle">ველოსიპედით</h3><ul id="flist-deed" class="flist"></ul></div></section>
+<section class="page" id="p-jobs" hidden><div class="sheet"><button class="x" data-go="back" data-en="Close">დახურვა</button><h2 data-en="Missions">მისიები</h2><p id="jsum"></p><ul id="jlist"></ul></div></section>
 <section class="page" id="p-settings" hidden><div class="sheet"><button class="x" data-go="back" data-en="Close">დახურვა</button><h2 data-en="Settings">პარამეტრები</h2><div id="slist"></div></div></section>
 <section class="page" id="p-garage" hidden><div class="sheet"><button class="x" data-go="back" data-en="Close">დახურვა</button><h2 data-en="Garage">ფარეხი</h2><div id="gextra"></div><ul id="glist"></ul></div></section>
 <section class="page" id="p-controls" hidden><div class="sheet"><button class="x" data-go="back" data-en="Close">დახურვა</button><h2 data-en="How to ride">როგორ ვიარო</h2><div id="clist"></div></div></section>
@@ -55,7 +61,7 @@
 <section class="page" id="p-map" hidden><canvas id="mapc" tabindex="0" aria-label="რუკა"></canvas><div class="bar top"><h2 data-en="City plan">ქალაქის გეგმა</h2><button class="x" data-go="back" data-en="Close">დახურვა</button></div>
 <div id="mzoom"><button data-z="1.6" aria-label="+">+</button><button data-z=".625" aria-label="−">−</button><button data-z="me" data-label-en="Where am I" aria-label="სად ვარ"><svg viewBox="0 0 24 24"><use href="#i-me"/></svg></button></div>
 <div id="mtip" hidden><b></b><span></span><button id="m-go" data-en="Ride from here">აქედან ვიაროთ</button></div>
-<div id="mkey"><span><i class="k-me"></i><em data-en="You">შენ</em></span><span><i class="k-dock"></i><em data-en="Bike stand">სადგომი</em></span><span><i class="k-find"></i><em data-en="Something to find">საპოვნელი</em></span></div></section>
+<div id="mkey"><span><i class="k-me"></i><em data-en="You">შენ</em></span><span><i class="k-dock"></i><em data-en="Bike stand">სადგომი</em></span><span id="k-job" hidden><i></i><em data-en="Mission">მისია</em></span><span><i class="k-find"></i><em data-en="Something to find">საპოვნელი</em></span></div></section>
 
 <section class="page" id="p-photo" hidden><div id="pframe"></div><div class="bar top"><p id="phint"></p><button class="x" data-go="close" data-en="Close">დახურვა</button></div>
 <div id="pbar"><label><span data-en="Lens">ლინზა</span><input id="p-fov" type="range" min="14" max="95" step="1" value="58"></label><label><span data-en="Tilt">დახრა</span><input id="p-roll" type="range" min="-30" max="30" step="1" value="0"></label><div class="opts" id="p-hour"></div><div class="opts" id="p-frame"></div><button id="p-snap"><svg viewBox="0 0 24 24"><use href="#i-photo"/></svg><span data-en="Take it">გადაღება</span></button></div>
@@ -67,6 +73,8 @@
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <g id="i-wheel" fill="none" stroke="currentColor"><circle cx="50" cy="50" r="44" stroke-width="7"/><circle cx="50" cy="50" r="7" stroke-width="4"/><path stroke-width="2.4" d="M50 6v37M50 57v37M6 50h37M57 50h37M19 19l26 26M55 55l26 26M81 19L55 45M45 55L19 81"/></g>
+<g id="i-cart" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="16.500" r="4.500"/><path d="M10 12v9M5.500 16.500h9M3 12.500h12l4-5M19 7.500l-1.500-4.500M19 7.500l3.500-2.500M19 7.500l2 4M9 12.500V3l6 5"/></g>
+<g id="i-jobs" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3.500 7.500L12 3l8.500 4.500v9L12 21l-8.500-4.500zM3.500 7.500L12 12l8.500-4.500M12 12v9M7.700 5.300l8.500 4.500v3.400"/></g>
 <g id="i-menu" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h11M4 17h16"/></g>
 <g id="i-sun" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></g>
 <g id="i-radio" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9h16v11H4zM7 9l10-5"/><circle cx="9" cy="14.5" r="2.6"/><path d="M15 13h2.4M15 16.4h2.4"/></g>
