@@ -49,6 +49,25 @@ node dev.mjs
 - API გასაღებები (Sketchfab, Freesound, Mapillary) და რუკის ადმინის გასაღები. ნურც ჩაამატებ.
 - Sketchfab-ის, MakeHuman-ისა და სხვა წყაროების დაუმუშავებელი ჩამონატვირთები. მოდელებისა და ხმების თავიდან ასაწყობი სკრიპტები მათ `/home/user/assets`-ში ეძებს, ამიტომ იქამდე ხელახლა უნდა ჩამოიტვირთოს.
 
-## ლიცენზიები
+## შეგიძლია გამოიყენო
 
-გამოყენებული მასალის ნაწილი CC BY და ODbL ლიცენზიითაა და ავტორის მითითებას ითხოვს. სრული სია: `game/site/credits.json`.
+კოდი MIT ლიცენზიითაა: შეგიძლია გამოიყენო, შეცვალო და გაავრცელო, კომერციულადაც, თუ `LICENSE`-ის ტექსტს შეინარჩუნებ.
+
+რუკის მონაცემებს, მოდელებს, ტექსტურებსა და ხმებს საკუთარი ლიცენზიები აქვს (ODbL, CC BY, CC0 და სხვა) და ნაწილი ავტორის მითითებას ითხოვს. წესები: `THIRD_PARTY.md`, სრული სია: `game/site/credits.json`.
+
+## In English
+
+A 3D browser game: ride a bike or fly through the whole of Tbilisi. The repository also holds the "digitise Georgia" map site.
+
+To run the game you need Node.js 22 or newer and Python 3:
+
+```bash
+cd game
+npm ci
+node tools/dist.mjs
+python3 -m http.server 8000 -d dist
+```
+
+Then open http://localhost:8000. For the map site, run `node dev.mjs` in `georgia-map` and open http://localhost:8123.
+
+The code is under the MIT licence. Map data, models, textures and sounds keep their own licences; see `THIRD_PARTY.md`.
